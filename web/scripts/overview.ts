@@ -1,0 +1,30 @@
+// The few numbers behind the small drawings on the overview, worked out from the data files with the site's own code, so
+// that the first page need not fetch every score. Run after tools/build_data.py:  node scripts/overview.ts
+import { readFileSync, writeFileSync } from "node:fs";
+import { betTotals, kindOf, perBet, type Bets } from "../src/study/bets.ts";
+import { groupsOf, heldOut, hitsOf, marginOf, ordersOf, pairsOf, rowsOf, softmax, totalsOf, type Run } from "../src/study/score.ts";
+
+const at = (file: string) => new URL(`../public/data/${file}`, import.meta.url);
+const load = <T,>(file: string): T => JSON.parse(readFileSync(at(file), "utf8")) as T;
+const original = load<Run>("run-original.json"), rerun = load<Run>("run-rerun.json"), big = load<Run>("run-new4b.json"), bets = load<Bets>("bets.json");
+
+const film = (arm: string) => {
+  const row = rowsOf(original, arm).find((r) => r.prompt.id === "1-early-0")!;
+  return softmax(row.z).map((p, i) => ({ name: row.prompt.names[i], p })).sort((a, b) => b.p - a.p).slice(0, 5);
+};
+const base = marginOf(rowsOf(rerun, "unedited"));
+const gain = (arm: string) => marginOf(rowsOf(rerun, arm)) - base;
+const totals = (arm: string) => totalsOf(pairsOf(big.prompts).map((p) => ordersOf(rowsOf(big, arm), p)));
+const paid = (arm: string) => { const t = betTotals(bets.pairs, arm); return { paid: perBet(t.matched, 72), worst: perBet(t.worst, 72), best: perBet(t.best, 72), fish: t.fish }; };
+
+const overview = {
+  prompt: { before: film("unedited"), after: film("doubled") },
+  groups: { unedited: hitsOf(rowsOf(big, "unedited")), points: groupsOf(big).map((arm) => ({ arm, D: heldOut(rowsOf(big, arm)).D, hits: hitsOf(rowsOf(big, arm)) })).sort((a, b) => b.D - a.D) },
+  heads: { early: gain("10_E_2x"), late: gain("01_L_2x"), all: gain("doubled"), each: ["21.19", "22.11", "23.26", "24.29", "29.6", "29.11", "30.5", "35.25"].map((h) => ({ head: h, gain: gain(`${h}_2x`) })) },
+  swap: { before: totals("unedited"), after: totals("doubled") },
+  scale: { D: marginOf(rowsOf(big, "unedited")), hits: hitsOf(rowsOf(big, "unedited")) },
+  bets: { before: paid("top"), after: paid("target_1"), kinds: bets.pairs.map((p) => kindOf(p, "target_1")) },
+};
+export type Overview = typeof overview;
+writeFileSync(at("overview.json"), JSON.stringify(overview));
+console.log(JSON.stringify(overview).slice(0, 900));

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What pairwise accuracy misses: an interactive reader</title>
+    <meta name="description" content="A language model can prefer the right answer to one wrong answer and still choose a third. Work through every prompt, intervention and bet in Will Cook’s paper, beside its text." />
+    <link rel="canonical" href="https://wcook04.github.io/pairwise-accuracy-reader/" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f8f0e2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1526" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("pairwise-theme");
+          if (stored === "light" || stored === "dark") document.documentElement.setAttribute("data-theme", stored);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript><p>This site needs JavaScript. <a href="https://github.com/wcook04/pairwise-accuracy/blob/v1.9.0/paper/report.pdf">Read the paper as a PDF</a>.</p></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
