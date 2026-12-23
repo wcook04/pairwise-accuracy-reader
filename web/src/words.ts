@@ -10,14 +10,14 @@ export const PAGE = { map: "Overview", explore: "Figures", paper: "Paper", suppl
 export const FIGURES = ["prompt", "groups", "heads", "swap", "scale", "bets"] as const;
 export type FigureId = (typeof FIGURES)[number];
 
-/** Each figure's name, its line on the overview, and the words of that line printed in its colour. */
-export const FIGURE: Record<FigureId, { name: string; says: string; key: string; section: string }> = {
-  prompt: { name: "One prompt", says: "Qwen3-4B ranks Toy Story above Finding Nemo, but its first choice is Titanic.", key: "its first choice is Titanic", section: "1" },
-  groups: { name: "Twenty groups of heads", says: "In Qwen3-4B, the group with the largest margin ties for thirteenth in accuracy.", key: "ties for thirteenth in accuracy", section: "5" },
-  heads: { name: "The eight heads", says: "Doubling only the four earlier heads gives 92.5% of the increase in margin.", key: "92.5% of the increase", section: "3" },
-  swap: { name: "Swapped targets", says: "After doubling, even the best swaps give 45 correct answers. The unedited model had 46.", key: "even the best swaps give 45", section: "2, 7" },
-  scale: { name: "What the margin misses", says: "Multiplying every score by two doubles the margin and changes no answer.", key: "changes no answer", section: "2, 5" },
-  bets: { name: "Bets on food", says: "Without head 32.0 the model earns more, yet it repeats its bet in 61 of 72 pairs.", key: "repeats its bet in 61 of 72 pairs", section: "6, 7" },
+/** Each figure's name, and the sections of the paper it belongs to. */
+export const FIGURE: Record<FigureId, { name: string; section: string }> = {
+  prompt: { name: "One prompt", section: "1" },
+  groups: { name: "Twenty groups of heads", section: "5" },
+  heads: { name: "The eight selected heads", section: "3" },
+  swap: { name: "Matched and swapped targets", section: "2, 7" },
+  scale: { name: "Multiplying the scores", section: "2, 5" },
+  bets: { name: "Bets on food", section: "6, 7" },
 };
 
 export const MODEL = { original: "Qwen3-4B", rerun: "Qwen3-4B", new4b: "Qwen3-4B", new17b: "Qwen3-1.7B" } as const;

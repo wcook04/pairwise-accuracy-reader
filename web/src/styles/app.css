@@ -393,42 +393,10 @@ a.essay-switch__option:active {
   }
 }
 
-/* A phone or a narrow window: the texts and the views share the bar's width, and the views scroll
-   sideways inside it. Up to 45em the one-row bar does not fit (its tools ran off the right edge). */
-@media (max-width: 45em) {
-  :root {
-    /* Text switch, its padding and borders, navigation row and outer padding. */
-    --topbar-h: calc(2rem + 6px + 2.4rem + 7px);
-  }
-  .topbar {
-    height: auto;
-    min-height: var(--topbar-h);
-    flex-wrap: wrap;
-    row-gap: 0;
-    padding-top: 6px;
-  }
-
-  .topbar__views {
-    order: 3;
-    flex: 1 1 100%;
-    height: 2.4rem;
-    overflow-x: auto;
-  }
-}
-
-/* Search and More in sight on the narrowest windows. */
+/* On the narrowest phones the three pages, More and the day and night button share one row. */
 @media (max-width: 26em) {
-  .topbar__views { justify-content: space-between; }
-}
-
-@media (max-width: 24em) {
-  .topbar__views {
-    gap: 0;
-  }
-  .topbar__view {
-    padding-inline: 0.28rem;
-    font-size: var(--fs-sm);
-  }
+  .topbar { gap: 0.3rem; }
+  .essay-switch__option { padding-inline: 0.55rem; }
 }
 
 /* ---- Shared parts --------------------------------------------------------------------- */

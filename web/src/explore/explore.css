@@ -10,4 +10,3 @@
 .explore__page > * { flex: 1; min-width: 0; }
 /* The headline of a figure's page: what it finds, in the reading face. */
 .finding { font: 500 1.625rem/1.24 var(--font-serif); letter-spacing: -0.008em; text-wrap: balance; }
-.finding em { color: var(--tone); font-style: normal; }

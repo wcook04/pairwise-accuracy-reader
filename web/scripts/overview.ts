@@ -17,13 +17,18 @@ const gain = (arm: string) => marginOf(rowsOf(rerun, arm)) - base;
 const totals = (arm: string) => totalsOf(pairsOf(big.prompts).map((p) => ordersOf(rowsOf(big, arm), p)));
 const paid = (arm: string) => { const t = betTotals(bets.pairs, arm); return { paid: perBet(t.matched, 72), worst: perBet(t.worst, 72), best: perBet(t.best, 72), fish: t.fish }; };
 
+const [was, now] = ["unedited", "doubled"].map((arm) => rowsOf(big, arm));
+const right = (row: (typeof was)[number]) => hitsOf([row]) === 1;
+const example = bets.pairs.find((p) => p.grid === "1" && p.table === "1" && p.frame === "points" && p.favourite === "Pizza")!;
+
 const overview = {
+  changed: { both: was.filter((r, i) => right(r) && right(now[i])).length, corrected: was.filter((r, i) => !right(r) && right(now[i])).length, errors: was.filter((r, i) => right(r) && !right(now[i])).length, prompts: was.length },
   prompt: { before: film("unedited"), after: film("doubled") },
-  groups: { unedited: hitsOf(rowsOf(big, "unedited")), points: groupsOf(big).map((arm) => ({ arm, D: heldOut(rowsOf(big, arm)).D, hits: hitsOf(rowsOf(big, arm)) })).sort((a, b) => b.D - a.D) },
+  groups: { unedited: { D: marginOf(rowsOf(big, "unedited")), hits: hitsOf(rowsOf(big, "unedited")) }, points: groupsOf(big).map((arm) => ({ arm, D: marginOf(rowsOf(big, arm)), scaled: heldOut(rowsOf(big, arm)).D, hits: hitsOf(rowsOf(big, arm)) })).sort((a, b) => b.D - a.D) },
   heads: { early: gain("10_E_2x"), late: gain("01_L_2x"), all: gain("doubled"), each: ["21.19", "22.11", "23.26", "24.29", "29.6", "29.11", "30.5", "35.25"].map((h) => ({ head: h, gain: gain(`${h}_2x`) })) },
   swap: { before: totals("unedited"), after: totals("doubled") },
   scale: { D: marginOf(rowsOf(big, "unedited")), hits: hitsOf(rowsOf(big, "unedited")) },
-  bets: { before: paid("top"), after: paid("target_1"), kinds: bets.pairs.map((p) => kindOf(p, "target_1")) },
+  bets: { before: paid("top"), after: paid("target_1"), example: { best: example.optimal, before: example.bets.top, after: example.bets.target_1 }, kinds: bets.pairs.map((p) => kindOf(p, "target_1")) },
 };
 export type Overview = typeof overview;
 writeFileSync(at("overview.json"), JSON.stringify(overview));

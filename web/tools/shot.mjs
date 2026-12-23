@@ -2,14 +2,14 @@
 // where <json> is a list of { name, hash, w, h, dark, full, do: [step, ...] } and a step is one of
 //   {click:"css"} {hover:"css"} {key:"ArrowRight"} {drag:["css",dx,dy]} {wait:ms} {shot:"name"} {eval:"js expression, printed"}
 // `css` may be any Playwright selector, for example "text=Doubled". Console errors are printed.
-import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { mkdirSync, readdirSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
 const [out, list] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const root = join(homedir(), "Library/Caches/ms-playwright/chromium_headless_shell-1255");
-const folder = readdirSync(root).map((d) => join(root, d)).find((d) => existsSync(d) && readdirSync(d).some((f) => f.endsWith("headless-shell")));
+const folder = readdirSync(root).map((d) => join(root, d)).find((d) => statSync(d).isDirectory() && readdirSync(d).some((f) => f.endsWith("headless-shell")));
 const browser = await chromium.launch({ executablePath: join(folder, readdirSync(folder).find((f) => f.endsWith("headless-shell"))) });
 for (const { name, hash = "#/", w = 1440, h = 860, dark = false, full = false, do: steps = [] } of JSON.parse(list)) {
   const page = await browser.newPage({ viewport: { width: w, height: h }, colorScheme: dark ? "dark" : "light" });
