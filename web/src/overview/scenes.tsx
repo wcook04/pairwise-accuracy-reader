@@ -128,17 +128,17 @@ export function Which({ heads }: { heads: Overview["heads"] }) {
   const arms = [HEADS, LATE, EARLY, HEADS, EARLY];
   const beats: Beat[] = [
     { says: "This was measured in the first 48 rounds of the study. The model works from left to right: four of the eight heads come earlier, and four come later.", ms: 6800 },
-    { says: `Double only the four later heads. Compared with its rival, the secret word becomes ${times(heads.late)} times as probable as before, which is almost no change.`, ms: 4800 },
-    { says: `Double only the four earlier heads. Compared with its rival, the secret word becomes ${times(heads.early)} times as probable as before.`, ms: 5000 },
-    { says: `Double all eight, and the secret word becomes ${times(heads.all)} times as probable as before, compared with its rival. Doubling only the earlier four already made it ${times(heads.early)} times.`, ms: 6400 },
-    { says: "So, of the eight heads, the earlier four change the comparison with the rival the most. A guess can be correct without the clues, so the next step tests whether the guesses depend on them.", ms: 0 },
+    { says: `Double only the four late heads. Compared with its rival, the secret word becomes ${times(heads.late)} times as probable as before, which is almost no change.`, ms: 4800 },
+    { says: `Double only the four early heads. Compared with its rival, the secret word becomes ${times(heads.early)} times as probable as before.`, ms: 5000 },
+    { says: `Double all eight, and the secret word becomes ${times(heads.all)} times as probable as before, compared with its rival. Doubling only the early four already made it ${times(heads.early)} times.`, ms: 6400 },
+    { says: "So, of the eight heads, the early four change the comparison with the rival the most. A guess can be correct without the clues, so the next step tests whether the guesses depend on them.", ms: 0 },
   ];
   return (
     <Scene kind="which" beats={beats}>{(beat) => {
       const row = (name: string, from: number, v: number, after = false) => ({ name, after, ...(beat >= from && { x: Math.exp(v), says: `× ${times(v)}` }) });
       return <>
-        <Brain caption={<b>{["The eight picked heads", "Later four doubled", "Earlier four doubled", "All eight doubled", "The four earlier heads"][beat]}</b>} picked={HEADS} on={beat ? arms[beat] : []} off={HEADS.filter((h) => !arms[beat].includes(h))} sweep={beat} />
-        <div className="round__table"><Bars title="The secret word compared with its rival: how many times as probable as before" max={Math.exp(heads.all) * 1.25} rows={[row("Later four doubled", 1, heads.late), row("Earlier four doubled", 2, heads.early), row("All eight doubled", 3, heads.all, true)]} /></div>
+        <Brain caption={<b>{["The eight picked heads", "Late four doubled", "Early four doubled", "All eight doubled", "The four early heads"][beat]}</b>} picked={HEADS} on={beat ? arms[beat] : []} off={HEADS.filter((h) => !arms[beat].includes(h))} sweep={beat} />
+        <div className="round__table"><Bars title="The secret word compared with its rival: how many times as probable as before" max={Math.exp(heads.all) * 1.25} rows={[row("Late four doubled", 1, heads.late), row("Early four doubled", 2, heads.early), row("All eight doubled", 3, heads.all, true)]} /></div>
       </>;
     }}</Scene>
   );

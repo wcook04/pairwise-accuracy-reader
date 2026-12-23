@@ -58,7 +58,7 @@ export function changeOf(arm: string): Change {
   if (arm.startsWith("ctrl_")) return { heads: `the eight heads of control group ${Number(arm.slice(-2))}`, done: "doubled" };
   const known: Record<string, Change> = {
     doubled: { heads: "the eight selected heads", done: "doubled" }, zeroed: { heads: "the eight selected heads", done: "zeroed" },
-    E_2x: { heads: "the four earlier heads", done: "doubled" }, L_2x: { heads: "the four later heads", done: "doubled" },
+    E_2x: { heads: "the four early heads", done: "doubled" }, L_2x: { heads: "the four late heads", done: "doubled" },
     xor_specific_0x: { heads: "the heads chosen for the card-to-letter operation", done: "zeroed" }, naming_specific_0x: { heads: "the heads chosen for naming", done: "zeroed" }, random_knockout_0x: { heads: "a random group of heads", done: "zeroed" },
   };
   return known[arm] ?? { heads: "some heads", done: "changed" };

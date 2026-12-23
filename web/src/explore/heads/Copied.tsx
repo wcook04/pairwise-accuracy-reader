@@ -1,5 +1,5 @@
-// The four comparisons with activation patching: the margin when the later heads keep their own outputs, and when those
-// outputs are copied from a second run in which the earlier heads have the other setting.
+// The four comparisons with activation patching: the margin when the late heads keep their own outputs, and when those
+// outputs are copied from a second run in which the early heads have the other setting.
 import { AxisX, fmt, linear, Seg, useSize } from "../../chart";
 import { useTouch } from "../../phone";
 import type { Query } from "../../router";
@@ -16,7 +16,7 @@ export function Copied({ pairs, now, set }: { pairs: readonly Comparison[]; now:
   const choose = (k: number) => { const { early: e, late: l } = pairs[k].own.setting; set({ show: "copy", ...queryOf({ early: e, late: l, from: (3 - e) as Gain }) }); };
   return (
     <div className="hd-copied">
-      <Seg label="Outputs of the four later heads" value={from ? "copy" : "own"} options={[{ id: "own", label: "their own" }, { id: "copy", label: small ? "copied" : "copied from the second run" }]}
+      <Seg label="Outputs of the four late heads" value={from ? "copy" : "own"} options={[{ id: "own", label: "their own" }, { id: "copy", label: small ? "copied" : "copied from the second run" }]}
         onChange={(id) => set({ show: "copy", ...queryOf({ early, late, from: id === "own" ? undefined : ((3 - early) as Gain) }) })} />
       <div ref={box} style={{ height: H }}>
         {w > 0 && <svg width={w} height={H}>
@@ -47,5 +47,5 @@ export function Copied({ pairs, now, set }: { pairs: readonly Comparison[]; now:
     </div>
   );
 }
-/** Which heads are doubled, by the multiplier on the earlier four and on the later four. */
-const NAMES = [["None", "Later four"], ["Earlier four", "All eight"]] as const;
+/** Which heads are doubled, by the multiplier on the early four and on the late four. */
+const NAMES = [["None", "Late four"], ["Early four", "All eight"]] as const;

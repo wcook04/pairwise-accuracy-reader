@@ -99,7 +99,7 @@ describe("glossary", () => {
     expect(claimed(t.example).filter((n) => !printed.has(n) && !(n in computed))).toEqual([]);
   });
 
-  it("names the four later heads as the data does", () => {
+  it("names the four late heads as the data does", () => {
     const t = terms.find((x) => x.id === "head-output")!;
     for (const head of heads.new4b.late) expect(t.example).toContain(head);
   });

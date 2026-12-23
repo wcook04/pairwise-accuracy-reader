@@ -43,7 +43,7 @@ export function Overview() {
       <Step n={4} title="Results over 96 rounds" figure="groups" passage="5.2" scene={<Many cases={o.cases} rounds={o.rounds} groups={o.groups} />}>
         <p className="step__note">“In a typical round” is the geometric mean of the 96 rounds. The paper gives its natural logarithm, called the pairwise margin: {fmt(o.groups.unedited.D)} nats before and {fmt(o.groups.points[0].D)} after.</p>
       </Step>
-      <Step n={5} title="Effect of the earlier and later heads" figure="heads" passage="3.2" scene={<Which heads={o.heads} />}>
+      <Step n={5} title="Effect of the earlier and late heads" figure="heads" passage="3.2" scene={<Which heads={o.heads} />}>
         <p className="step__note">In the 96 new rounds, doubling all eight made the secret word {fmt(Math.exp(o.groups.points[0].D - o.groups.unedited.D), 1)} times as probable as before, compared with its rival. In the first {o.first.prompts} rounds it also gave more correct guesses: {o.first.after}, up from {o.first.before}. In the new rounds it did not.</p>
       </Step>
       <Step n={6} title="Swapping the two correct answers" figure="swap" passage="2.3" scene={<UsesClue round={o.round} swap={o.swap} />} />

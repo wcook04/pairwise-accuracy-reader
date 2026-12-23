@@ -1,49 +1,49 @@
-paper	abstract	text	We test whether increasing the log odds of the correct answer over one rival also improves
-paper	1.1	text	One of our prompts gives the clues cowboy, pixar, rescue and sixteen films. The correct an
-paper	1.2	figure	Figure 1. Pairwise and top-1 accuracy on the original 48 prompts. (a,b) Doubling eight hea
-paper	1.3	text	Related work. Wang et al. [2] compare the logits of two names to study indirect object ide
-paper	1.4	text	Choice of metric. We rank groups of heads by log odds and top-1 accuracy. On 96 new prompt
+paper	abstract	text	Some studies of language models measure the effect of an intervention by the log odds of t
+paper	1.1	text	Consider a prompt that gives three clues, cowboy, pixar, rescue, and a list of sixteen fil
+paper	1.2	figure	Figure 1. Pairwise and top-1 accuracy on the original 48 prompts (Section 2). (a) The sixt
+paper	1.3	text	Related work. Several studies of the components of language models compare two answers. Wa
+paper	1.4	text	Choice of metric. The log odds can be summarized in two ways. Pairwise accuracy counts the
 paper	1.5	links	Supplementary methods and results Code and data Original experiments
-paper	2.1	text	In The Chameleon, three players give clues to a secret word determined by a dice roll and 
-paper	2.2	text	Metrics. We score each complete answer by summing its token log probabilities. The target 
-paper	2.3	text	Original and swapped targets. A model that predicts Finding Nemo on both prompts gets one 
-paper	2.4	figure	Figure 2. Predictions scored against original and swapped targets. Bold predictions are co
-paper	2.5	equation	If we swap each pair of targets independently with probability 1/2 [9], the expected count
-paper	2.6	text	On the original 48 prompts, doubling raised M from 33 to 38 (Table 1) and C from 4 to 5. O
-paper	2.7	equation	Pairwise margin. Let pa​(h) be the probability of answer a on prompt h after normalizing o
-paper	2.8	table	Table 1. Results for Qwen3-4B on the original 48 prompts. Wins and hits count prompts. Bot
-paper	3.1	text	Head selection. On a separate task, Qwen3-4B used clues to identify a word and a code card
-paper	3.2	text	Doubling the selected heads. We multiplied the eight heads’ contributions to the residual 
-paper	3.3	text	Patching the later heads. We ran each prompt twice, with and without doubling the earlier 
-paper	3.4	figure	Figure 3. Effects of single-head interventions and activation patching on D. (a) We zero o
-paper	3.5	text	Patching results. Copying the later outputs from the run with the earlier heads doubled in
-paper	3.6	text	Sensitivity to the baseline. Before patching, Titanic led Toy Story by only 4.07 × 10−7 na
-paper	4.1	text	We scored 96 prompts from six new boards (four rolls each). The answers and complete clue 
-paper	4.2	text	Heads and controls. We kept the 4B heads. In 1.7B we ranked heads by gradient on the origi
-paper	4.3	figure	Figure 4. Change in the pairwise margin on each new board. (a,b) Lines span the controls. 
-paper	4.4	text	Qwen3-4B. D rose by 1.516 nats (best control, 0.303). Five corrections and seven new error
-paper	4.5	text	Qwen3-1.7B. D rose by 0.790 nats (best control, 0.131). One Sports roll accounted for the 
-paper	4.6	table	Table 2. Changes in pairwise wins and top-1 hits. Early four denotes the first four heads 
-paper	5.1	text	Doubling all sixteen log scores doubles D without changing any prediction. We use temperat
-paper	5.2	text	Rankings. After scaling, the selected group still ranks first by margin in both models (Ta
+paper	2.1	text	Our prompts come from The Chameleon, a party game [6]. A round uses a board, a list of six
+paper	2.2	text	Metrics. For each prompt, we score every complete answer by summing the log probabilities 
+paper	2.3	text	Original and swapped targets. A correct prediction does not by itself show that the model 
+paper	2.4	figure	Figure 2. The same predictions scored against original and swapped targets. Predictions th
+paper	2.5	equation	Suppose that we swap each pair of targets independently with probability 1/2 [9]. The expe
+paper	2.6	text	On the original 48 prompts, doubling the outputs of eight selected heads (Section 3) incre
+paper	2.7	equation	Pairwise margin. We summarize the margins of a pair of prompts by their mean. Let pa​(h) b
+paper	2.8	table	Table 1. Results for Qwen3-4B on the original 48 prompts. We set the outputs of the eight 
+paper	3.1	text	Head selection. We selected the eight heads on a separate task, in which Qwen3-4B used clu
+paper	3.2	text	Doubling the selected heads. We doubled the selected heads by multiplying their contributi
+paper	3.3	text	Patching the late heads. The late heads read a residual stream to which the early heads ha
+paper	3.4	figure	Figure 3. Effects of single-head interventions and activation patching on D. (a) Change in
+paper	3.5	text	Patching results. We first copied the late heads’ outputs from the run with the early head
+paper	3.6	text	Sensitivity to the baseline. The correction to Toy Story depends on scores that were almos
+paper	4.1	text	On the original prompts, doubling the eight heads increased both D and the number of top-1
+paper	4.2	text	Heads and controls. In Qwen3-4B we used the same eight heads as before. In Qwen3-1.7B we s
+paper	4.3	figure	Figure 4. Change in the pairwise margin and in correct predictions on each new board. (a,b
+paper	4.4	text	Qwen3-4B. Doubling the selected heads increased D by 1.516 nats, compared with 0.303 nats 
+paper	4.5	text	Qwen3-1.7B. Doubling the selected heads increased D by 0.790 nats, compared with 0.131 nat
+paper	4.6	table	Table 2. Changes in pairwise wins and top-1 hits. Each row compares two settings on the sa
+paper	5.1	text	A larger margin can reflect higher confidence alone. For example, multiplying all sixteen 
+paper	5.2	text	Rankings. After scaling, doubling the selected group increases D by 0.326 nats in Qwen3-4B
 paper	5.3	figure	Figure 5. Top-1 accuracy of each group against its rank by scaled margin. (a,b) Each point
-paper	5.4	text	Disagreement between rankings. Geng et al. [20] compare circuit faithfulness with behavior
-paper	5.5	table	Table 3. Changes after temperature scaling (nats). Lower log loss is better. The explorato
-paper	5.6	text	Leave-one-board-out results. Both selected groups ranked first by scaled margin in all six
-paper	6.1	text	We test whether a higher payout reflects adaptation to the payoff rules [21]. We pair two 
-paper	6.2	text	Task and expected payout. The model bets on one of sixteen foods. In one example, Pizza ha
-paper	6.3	table	Table 4. Expected payouts under the two rules. Raising the payment for a miss changes the 
-paper	6.4	text	Intervention. We zeroed each of 224 Qwen3-4B heads separately at the final prompt token. O
-paper	6.5	figure	Figure 6. Bets before and after ablating head 32.0. (a) Switching from Fish to Pizza earns
-paper	6.6	text	Results. Optimal bets rose from 41 to 63 out of 144 (Table 5). Comparing only Pizza and Ca
-paper	6.7	table	Table 5. Optimal bets and payouts on the held-out pairs. Hits and Fish count bets. Both an
-paper	7.1	text	For each pair we score the same predictions in both orders. Summing the larger totals give
-paper	7.2	figure	Figure 7. Observed results and bounds over within-pair assignments. (a) Best order allows 
-paper	7.3	text	Clue task. In 4B the best assignment gave 51/96 before doubling and 45/96 afterwards. The 
-paper	7.4	text	Betting task. The lower bound after ablation (2.691) exceeds the upper bound before ablati
-paper	7.5	text	Effect of removing the distractor. The model chose Fish 45 times before ablation and never
-paper	7.6	text	Limitations. We tested two models in one family on hand-written prompts. Head selection di
-paper	7.7	text	Recommendation. When the goal is to improve answer selection, report top-1 accuracy across
+paper	5.4	text	Disagreement between rankings. We also measure how often the two metrics disagree when we 
+paper	5.5	table	Table 3. Changes from the unedited model after temperature scaling (nats). Lmatch​ is the 
+paper	5.6	text	Leave-one-board-out results. We repeated both rankings six times, leaving out one board ea
+paper	6.1	text	In the second task, the best answer depends on a payoff rule. A higher average payout does
+paper	6.2	text	Task and expected payout. On each prompt, the model bets on one of sixteen foods. The prom
+paper	6.3	table	Table 4. Expected payouts under the two rules. When an incorrect bet pays 3 instead of 0, 
+paper	6.4	text	Intervention. We first searched for a head that affects the bets. On 144 discovery prompts
+paper	6.5	figure	Figure 6. Bets before and after ablating head 32.0. (a) Bets on one held-out pair, with th
+paper	6.6	text	Results. Ablating head 32.0 increased the number of optimal bets from 41 to 63 of 144 (Tab
+paper	6.7	table	Table 5. Optimal bets and payouts on the held-out pairs. Hits is the number of optimal bet
+paper	7.1	text	Random assignment gives the average over all ways of swapping the targets within pairs. We
+paper	7.2	figure	Figure 7. Observed results and bounds over within-pair assignments. (a) Number of correct 
+paper	7.3	text	Clue task. In Qwen3-4B, the best assignment gave 51 of 96 correct answers before doubling 
+paper	7.4	text	Betting task. The lower bound after ablation (2.691) is higher than the upper bound before
+paper	7.5	text	Effect of removing the distractor. The unedited model bet on Fish 45 times, and after abla
+paper	7.6	text	Limitations. We tested two models from one family on prompts that we wrote by hand, and we
+paper	7.7	text	Recommendation. When the goal of an intervention is to improve the model’s answers, we rec
 paper	7.8	links	Supplementary results Reproduction code AI tools assisted with design, experiments, analys
 paper	ref.1	ref	[1] An Yang et al. Qwen3 Technical Report. 2025.
 paper	ref.2	ref	[2] Kevin Wang et al. Interpretability in the Wild: A Circuit for Indirect Object Identifi
@@ -69,91 +69,91 @@ paper	ref.21	ref	[21] Dominic Behling. Counterfactual Preference Perturbation Lo
 paper	ref.22	ref	[22] Jingcheng Niu et al. Llama See, Llama Do: A Mechanistic Perspective on Contextual Ent
 paper	ref.23	ref	[23] Jan Sobotka, Mustafa O. Karabag and Ufuk Topcu. Why Do LLMs Struggle in Strategic Pla
 paper	ref.24	ref	[24] Mustafa O. Karabag, Jan Sobotka and Ufuk Topcu. Do LLMs Strategically Reveal, Conceal
-supplement	S1.1	text	Qwen3-4B head selection. We selected the 4B heads on a separate task covering seven topics
+supplement	S1.1	text	Qwen3-4B head selection. We selected the heads in Qwen3-4B on a separate task covering sev
 supplement	S1.2	text	We call the prompt that supplies the activation the donor and the one we intervene on the 
-supplement	S1.3	text	Qwen3-1.7B head selection. We multiplied each head’s output by a scalar at every prefix po
-supplement	S1.4	text	Layer-matched controls. We sampled 19 groups per model, matching head counts by layer. Gro
+supplement	S1.3	text	Qwen3-1.7B head selection. In Qwen3-1.7B we first estimated the effect of doubling each he
+supplement	S1.4	text	Layer-matched controls. For each model we sampled 19 control groups with the same number o
 supplement	S1.5	text	Head selection for the betting task. In 4B we ablated 224 heads individually on 144 Food p
-supplement	S1.6	text	Scoring and overlap between prompt sets. We scored each name from its leading space throug
-supplement	S1.7	text	Notation for heads and groups. We index layer.head from zero (4B in Table S10). In 1.7B th
+supplement	S1.6	text	Scoring and overlap between prompt sets. The score of a name is the sum of log probabiliti
+supplement	S1.7	text	Notation for heads and groups. We write heads as layer.head, with both indices starting at
 supplement	S1.8	text	Differences between runs. We used PyTorch 2.15 for clues, MLX for Food and bfloat16 on App
-supplement	S2.1	figure	Figure S1. Change in the pairwise margin on each roll. Each row represents a roll, averagi
+supplement	S2.1	figure	Figure S1. Change in the pairwise margin on each roll. Each row gives the change in D afte
 supplement	S2.2	table	Table S1. Results by topic and after omitting each topic. Changes are relative to the uned
-supplement	S2.3	text	Controls. For each of the 19 control groups we matched the number of heads per layer and f
-supplement	S2.4	text	Sensitivity to clue order. Reversing the clues gives a second pair with the same targets. 
-supplement	S3.1	table	Table S2. The seven predictions that changed after doubling. Bold names mark the five corr
+supplement	S2.3	text	Controls. The 19 control groups have the same number of heads in each layer as the selecte
+supplement	S2.4	text	Sensitivity to clue order. Each roll gives two pairs with the same targets, one for each c
+supplement	S3.1	table	Table S2. The seven predictions that changed after doubling. Bold names are the five corre
 supplement	S3.2	text	Pairs of correct predictions. For Potatoes, Toy Story and Rapunzel, the model had already 
-supplement	S3.3	text	Comparisons with all fifteen alternatives. Across 48 × 15 = 720 comparisons, the target ga
-supplement	S3.4	text	Changes in log loss. The ten prompts the model still answered incorrectly accounted for 0.
+supplement	S3.3	text	Comparisons with all fifteen alternatives. We also compared the target with each of the fi
+supplement	S3.4	text	Changes in log loss. Log loss decreased by 0.913 nats. Most of this reduction, 0.677 nats,
 supplement	S3.5	table	Table S3. Rerun on the original prompts. Wins count pairwise wins, Hits count top-1 hits a
-supplement	S3.6	text	For 8/19 controls, pairwise wins and top-1 hits moved in opposite directions. We also zero
-supplement	S4.1	text	We asked Qwen3-4B to answer with a letter instead of an item name. We assigned A through P
-supplement	S4.2	table	Table S4. Accuracy and log loss with letter answers. We break ties in grid order. Split cr
-supplement	S4.3	text	Doubling corrected 24 answers and introduced no new errors. The score with split credit ro
-supplement	S4.4	equation	Decomposition of log loss. For a matched pair, let xa​,xb​ be the two target-minus-rival m
-supplement	S4.5	text	The last term is nonnegative by convexity and can rise if one margin improves much more th
-supplement	S4.6	table	Table S5. Doubled minus unedited, in nats. The outside-pair, equal-margin and imbalance te
-supplement	S4.7	text	For names, most of the 0.913-nat improvement came from assigning more probability to the t
-supplement	S5.1	equation	The main text uses counts of correct answers. For a general score, let sij​ score predicti
+supplement	S3.6	text	For 8/19 control groups, the numbers of pairwise wins and top-1 hits changed in opposite d
+supplement	S4.1	text	To test whether the results depend on the answer format, we asked Qwen3-4B to answer with 
+supplement	S4.2	table	Table S4. Accuracy and log loss with letter answers. For Hits, ties are broken in grid ord
+supplement	S4.3	text	Doubling corrected 24 predictions and introduced no new errors, and accuracy with split cr
+supplement	S4.4	equation	Decomposition of log loss. To explain why log loss can increase while accuracy improves, w
+supplement	S4.5	text	The last term is nonnegative by convexity. It can increase when one of the two margins inc
+supplement	S4.6	table	Table S5. Change in log loss after doubling, by term (nats). The outside-pair, equal-margi
+supplement	S4.7	text	For names, most of the 0.913-nat reduction occurs because the model assigns more probabili
+supplement	S5.1	equation	The main text applies random assignment to counts of correct answers. The same calculation
 supplement	S5.2	text	For log scores M−C=D. For payouts M−C=A. The matching benefit (M−C)/2 is the interaction i
-supplement	S5.3	text	Target probability. Here R is half the mean probability of the two targets combined. Movin
+supplement	S5.3	text	Target probability. If the score is the probability of the target, then R is half of the m
 supplement	S5.4	equation	Log loss. For a prompt with target t, rival r and margin x=log(pt​/pr​), the mean loss ove
-supplement	S5.5	equation	At fixed pt​+pr​, this loss grows with ∣x∣ even if the model favours the target. We scale 
-supplement	S5.6	text	The second derivative averages the score variances under the fitted distributions. If any 
-supplement	S5.7	text	Leave-one-topic-out scaling. We rescale each held-out margin before averaging. The four ma
-supplement	S5.8	text	Mean rank and rank benefit. For target rank r (averaging ties), the fraction of alternativ
-supplement	S5.9	table	Table S6. Mean target rank (1 is best). Place ranks the change in benefit against 19 contr
+supplement	S5.5	equation	If pt​+pr​ is fixed, this loss increases with ∣x∣, even when the model favours the target.
+supplement	S5.6	text	The second derivative of LF​ is an average of score variances under the fitted distributio
+supplement	S5.7	text	Leave-one-topic-out scaling. We fit the temperature without the held-out topic and rescale
+supplement	S5.8	text	Mean rank and rank benefit. We also use a measure that does not depend on temperature at a
+supplement	S5.9	table	Table S6. Mean target rank (1 is best). The three Δ columns give the change in rank with t
 supplement	S6.1	table	Table S7. Results for all interventions on the 96 new prompts. Table S3 defines the column
-supplement	S6.2	table	Table S8. Changes by board. Higher raw D, lower held-out loss and more hits out of sixteen
-supplement	S6.3	text	Pairwise comparisons of groups (Figure 5 of the main paper). We compared the selected grou
-supplement	S6.4	text	Sensitivity to repeated clues. In 4B, D rose on 21 of 24 rolls. Keeping both orders togeth
-supplement	S6.5	text	Leave-one-board-out results. We fitted temperatures on four boards to score the fifth (Fig
-supplement	S6.6	text	Changes in individual predictions. Each model gained or lost a hit on twelve prompts. Pair
-supplement	S6.7	text	Four-head and eight-head interventions. In 4B, the baseline, early four and all eight gave
+supplement	S6.2	table	Table S8. Changes by board. Entries are changes in the unscaled margin D, in the held-out 
+supplement	S6.3	text	Pairwise comparisons of groups (Figure 5 of the main paper). The 190 comparisons consist o
+supplement	S6.4	text	Sensitivity to repeated clues. In 4B, D increased on 21 of 24 rolls. As in Section S2, we 
+supplement	S6.5	text	Leave-one-board-out results. We repeated the analysis six times, each time without one of 
+supplement	S6.6	text	Changes in individual predictions. In each model, doubling changed whether the top-1 predi
+supplement	S6.7	text	Four-head and eight-head interventions. In 4B, the unedited model gave 46 hits, doubling t
 supplement	S7.1	text	Patching procedure. We scored all sixteen answers to each prompt in one uncached forward p
-supplement	S7.2	text	Interaction. We measure how much doubling the late heads changes the effect of doubling th
-supplement	S7.3	figure	Figure S2. Decomposition of the interaction (0.166 nats) in both patching directions. In t
+supplement	S7.2	text	Interaction. The interaction measures how much the effect of doubling the early heads chan
+supplement	S7.3	figure	Figure S2. Decomposition of the interaction (0.166 nats) in both patching directions. Each
 supplement	S7.4	equation	Doubling with fixed head outputs. Let u(g) be a head’s output when all eight heads have mu
-supplement	S7.5	text	If we hold the outputs fixed at their original values, doubling gives 2Wu(1). We also trie
-supplement	S7.6	table	Table S9. Doubling and patching on the same 48 prompts. The first digit marks early doubli
-supplement	S7.7	text	Near ties. Across four comparisons, six predictions changed, including two corrections and
+supplement	S7.5	text	The first term is the direct effect of doubling the original output, and the second arises
+supplement	S7.6	table	Table S9. Doubling and patching on the same 48 prompts. In the two-digit codes, the first 
+supplement	S7.7	text	Near ties. Patching the late heads in both directions, with and without doubling them, giv
 supplement	S8.1	equation	Direct logit attribution. For 4B, let r enter the final RMS normalization (d=2560, ϵ=10−6)
-supplement	S8.2	text	This measures the direct contribution to a logit in the unedited model [12]. The effect of
-supplement	S8.3	table	Table S10. The first two numerical columns give changes in D, then the change in hits at d
-supplement	S8.4	text	Head 35.25 contributed most directly to the logit difference between the target and rival 
-supplement	S8.5	text	Clues generated after corrected guesses. When the model lacked the secret word, we also as
-supplement	S8.6	text	Informed speakers. On each of three boards we tested two secret words and two opening clue
-supplement	S8.7	table	Table S11. Each row describes 24 draws. The first two counts refer to the first proposal. 
-supplement	S8.8	text	Across the twelve contexts, the probability mass on first-token variants of the secret ros
-supplement	S9.1	text	Either Pizza or Cake had 54 tickets and paid 4. Across pairs we varied the favourite, word
-supplement	S9.2	text	Linear readout and output projection. At each block we trained a ridge classifier to predi
-supplement	S9.3	table	Table S12. Pair columns count both decisions right on all diagnostic pairs, pairs with two
-supplement	S9.4	text	At block 28, chosen in advance, the classifier got both bets right on four pairs without p
+supplement	S8.2	text	This measures the direct contribution to a logit in the unedited model [12]. Removing a he
+supplement	S8.3	table	Table S10. Interventions, direct logit attribution and attention for each selected head. T
+supplement	S8.4	text	A large direct contribution does not imply a large effect on D. Head 35.25 has the largest
+supplement	S8.5	text	Clues generated after corrected guesses. We also tested whether the clue that the model gi
+supplement	S8.6	text	Informed speakers. In this test the model is told the secret word and gives a clue to it. 
+supplement	S8.7	table	Table S11. Clues given by the informed speaker, in 24 draws per setting. The first two col
+supplement	S8.8	text	Across the twelve contexts, doubling the eight heads increased the mean probability of the
+supplement	S9.1	text	In every pair, either Pizza or Cake was the favourite, the food with 54 tickets and a priz
+supplement	S9.2	text	Linear readout and output projection. We then asked whether the optimal bet can be read fr
+supplement	S9.3	table	Table S12. Optimal bets predicted from the internal states at each block. Hits counts opti
+supplement	S9.4	text	At block 28, which we chose in advance, the classifier predicted both optimal bets in four
 supplement	S9.5	text	Head discovery and held-out interventions. We tested 224 heads in blocks 29–35 on 144 prom
-supplement	S9.6	table	Table S13. Discovery scores and layer-matched controls. Block and head indices start at ze
-supplement	S9.7	text	On three held-out grids, we scored all sixteen names through turn end without a leading sp
+supplement	S9.6	table	Table S13. The three selected heads and their control heads. Mean is the mean increase in 
+supplement	S9.7	text	On three held-out grids, we scored all sixteen names through the end of the turn, without 
 supplement	S9.8	text	Swapped bets. For bets a0​,a3​ with ticket shares ta0​​,ta3​​, matched minus swapped payou
-supplement	S9.9	text	If we allow swaps across layouts with the same favourite, each favourite occurs in 36 pair
-supplement	S9.10	text	Predicting the bets after ablation. The entire net gain of 53.34 came from the 45 prompts 
-supplement	S10.1	figure	Figure S3. Distractor choices across four boards. Each row counts distractor bets in 48 de
-supplement	S10.2	text	The second 4B Food test included 12 discovery and 36 validation prompts. Random assignment
-supplement	S10.3	table	Table S14. Each card has 24 pairs. Dist. counts choices of the named distractor. DLA is he
-supplement	S10.4	text	Restricting the choices to three foods on 16 prompts reduced Fish choices from nine to zer
-supplement	S10.5	text	We selected head 16.6 in 1.7B using 24 of the 48 Food prompts. We held out the other three
-supplement	S10.6	table	Table S15. Clean → delete head 16.6 on 24 pairs per card. Parentheses give the counts from
-supplement	S11.1	equation	We compare how accurately an observer could infer the prompt from one sampled answer of ea
+supplement	S9.9	text	The maximum is higher if bets can also be swapped between layouts with the same favourite.
+supplement	S9.10	text	Predicting the bets after ablation. The total payout increased by 53.34, and all of this n
+supplement	S10.1	figure	Figure S3. Distractor choices across four boards. Each row gives the number of bets on the
+supplement	S10.2	text	To test whether these results depend on the board, we repeated the experiment on Food and 
+supplement	S10.3	table	Table S14. Bets of Qwen3-4B on four boards, with 24 pairs per board. Dist. is the number o
+supplement	S10.4	text	We also tested simpler versions of the task on 16 prompts per board. When the prompt liste
+supplement	S10.5	text	In Qwen3-1.7B we selected head 16.6 on 24 of the 48 Food prompts and held out the other th
+supplement	S10.6	table	Table S15. Bets of Qwen3-1.7B before and after ablating head 16.6, with 24 pairs per board
+supplement	S11.1	equation	The number of hits depends only on the highest-scoring answer. As a complementary measure,
 supplement	S11.2	text	Net is the mean of d(P∥Q)−d(Q∥P) across pairs, comparing each intervention with its own un
 supplement	S11.3	text	Proof of the Bayes formula. The finite randomization criterion, in Bayes form by minimax, 
 supplement	S11.4	text	The affine term has the same expectation under both channels since the posterior mean is a
 supplement	S11.5	text	Computation. On each affine segment of the source curve BQ​, the difference BP​−BQ​ is con
-supplement	S11.6	text	Sensitivity to numerical tolerance. An edit wins at tolerance τ if d(P∥Q)>τ and d(Q∥P)≤τ. 
-supplement	S11.7	table	Table S16. Counts in the order wins, losses, both gaps above tolerance, and both gaps with
-supplement	S12.1	figure	Figure S4. Log loss and pairwise margin under temperature scaling. (a) Raising inverse tem
-supplement	S12.2	text	Scaling methods. We use the baseline temperature (fixed) or fit one per intervention (refi
-supplement	S12.3	table	Table S17. Changes after doubling eight heads, by scaling method. All changes use each fit
-supplement	S12.4	text	In 4B, log loss under random assignment falls after standardization. It also falls when we
-supplement	S12.5	table	Table S18. Rank of the selected eight among twenty groups after omitting a board. Ranks us
-supplement	S12.6	text	Without Astronomy the change in 4B rank benefit falls from +0.052 to −0.031 places. Withou
+supplement	S11.6	text	Sensitivity to numerical tolerance. Since the calculation is numerical, we compare both ga
+supplement	S11.7	table	Table S16. Comparison of the edited and unedited output channels at five tolerances. Each 
+supplement	S12.1	figure	Figure S4. Log loss and pairwise margin under temperature scaling. (a) Mean log loss on th
+supplement	S12.2	text	Scaling methods. We compare three ways of scaling the scores before computing D and log lo
+supplement	S12.3	table	Table S17. Changes after doubling eight heads, by scaling method. Each change is relative 
+supplement	S12.4	text	The selected group ranks first by D and by loss under all three methods. In contrast, the 
+supplement	S12.5	table	Table S18. Rank of the selected eight among twenty groups after omitting a board. Each row
+supplement	S12.6	text	The rankings by rank benefit and by hits depend more on the choice of boards (Table S18). 
 supplement	ref.1	ref	[1] János Kramár et al. AtP*: An Efficient and Scalable Method for Localizing LLM Behaviou
 supplement	ref.2	ref	[2] Paul Michel, Omer Levy and Graham Neubig. Are Sixteen Heads Really Better than One? Ne
 supplement	ref.3	ref	[3] Chujie Zheng et al. Large Language Models Are Not Robust Multiple Choice Selectors. IC

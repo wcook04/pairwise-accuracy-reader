@@ -23,7 +23,7 @@ describe("the settings", () => {
     expect(settingOf({ early: "x", from: "x" })).toEqual({ early: 2, late: 2 });
     for (const m of all) expect(settingOf(queryOf(m.setting))).toEqual(m.setting);
   });
-  it("section 3: doubling the earlier heads gives 92.5% of the increase", () => {
+  it("section 3: doubling the early heads gives 92.5% of the increase", () => {
     const base = D({ early: 1, late: 1 }), all = D({ early: 2, late: 2 }) - base, early = D({ early: 2, late: 1 }) - base;
     expect(all).toBeCloseTo(3.068, 3);
     expect(early).toBeCloseTo(2.838, 3);

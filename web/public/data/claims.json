@@ -81,24 +81,26 @@
    "says": "The pairwise margin is how much higher the model scores the correct answer than the rival. On the first prompts, doubling the output of the eight selected attention heads raised it by 3.072 nats. Doubling any of the 19 control groups, picked for comparison, raised it by 0.809 nats at most.",
    "passages": [
     "S2.3",
-    "S2.1"
+    "S2.1",
+    "3.1"
    ],
    "figure": "heads"
   },
   {
    "id": "four",
-   "name": "Effect of four earlier heads",
-   "says": "The pairwise margin is how much higher the model scores the correct answer than the rival. Doubling the output of only the four earlier attention heads of the selected eight gave 92.5% of the increase in margin from doubling all eight. Doubling only the four later heads raised it by 0.065 nats.",
+   "name": "Effect of four early heads",
+   "says": "The pairwise margin is how much higher the model scores the correct answer than the rival. Doubling the output of only the four earlier attention heads of the selected eight gave 92.5% of the increase in margin from doubling all eight. Doubling only the four late heads raised it by 0.065 nats.",
    "passages": [
     "3.2",
-    "3.4"
+    "3.4",
+    "3.1"
    ],
    "figure": "heads"
   },
   {
    "id": "respond",
-   "name": "Patching the four later heads",
-   "says": "The study doubled the output of the four earlier attention heads in one run, then copied the outputs of the four later heads from that run into an unedited run. This is activation patching. It raised the pairwise margin by 0.519 nats. The reverse copy lowered it by 0.517 nats.",
+   "name": "Patching the four late heads",
+   "says": "The study doubled the output of the four earlier attention heads in one run, then copied the outputs of the four late heads from that run into an unedited run. This is activation patching. It raised the pairwise margin by 0.519 nats. The reverse copy lowered it by 0.517 nats.",
    "passages": [
     "3.5",
     "3.3"
@@ -145,7 +147,8 @@
    "passages": [
     "5.3",
     "5.2",
-    "abstract"
+    "abstract",
+    "S6.1"
    ],
    "figure": "groups"
   },
@@ -467,7 +470,7 @@
    "from": "stand",
    "to": "four",
    "word": "because",
-   "why": "Doubling just the four earlier heads gives nearly all of the increase that doubling all eight gives.",
+   "why": "Doubling just the four early heads gives nearly all of the increase that doubling all eight gives.",
    "by": "paper",
    "at": "3.2"
   },
@@ -483,7 +486,7 @@
    "from": "four",
    "to": "respond",
    "word": "but",
-   "why": "Doubling the later heads alone has little effect. Patching shows that their outputs change when the earlier heads are doubled, and that this change raises the margin.",
+   "why": "Doubling the late heads alone has little effect. Patching shows that their outputs change when the early heads are doubled, and that this change raises the margin.",
    "by": "paper",
    "at": "3.5"
   },
@@ -491,7 +494,7 @@
    "from": "respond",
    "to": "titanic",
    "word": "for example",
-   "why": "On this prompt, copying the outputs of the later heads was enough to change the answer from Titanic to Toy Story.",
+   "why": "On this prompt, copying the outputs of the late heads was enough to change the answer from Titanic to Toy Story.",
    "by": "paper",
    "at": "3.5"
   },

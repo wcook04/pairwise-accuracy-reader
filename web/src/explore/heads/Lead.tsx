@@ -78,7 +78,7 @@ export function Lead({ heads, layers, four, now, base, own, head, clues, set, st
         <g className="hd-second" style={{ opacity: second }} aria-hidden={!from}>
           {second > 0 && <>
             <line className="hd-stream" x1={inW * 0.2} x2={end} y1={upper} y2={upper} />
-            <text x={small ? 0 : inW * 0.2} y={upper - 9 * u} className="hd-second__name">Second run on the same prompt, earlier heads {strength}</text>
+            <text x={small ? 0 : inW * 0.2} y={upper - 9 * u} className="hd-second__name">Second run on the same prompt, early heads {strength}</text>
             {heads.map((d) => { const x0 = at.get(d.id)!, isLate = d.group === "late"; return (
               <g key={d.id}>
                 <line className="hd-wire" x1={x0 + chipAt + chip * 0.3} x2={x0 + chipAt + chip * 0.3} y1={upper} y2={upperHead} strokeWidth={1.5 * u} />
@@ -143,7 +143,7 @@ export function Lead({ heads, layers, four, now, base, own, head, clues, set, st
       </svg>
       {spans.map((s) => (
         <div key={s.group} className={laneW < 860 * u ? "hd-ctrl hd-ctrl--mid hd-ctrl--stack" : "hd-ctrl hd-ctrl--mid"} style={{ left: (s.a + s.b) / 2, top: stream + 43 * u + feet }}>
-          <Seg label={s.group === "early" ? "Four earlier heads" : "Four later heads"} value={String(s.group === "early" ? early : late)} options={GAINS} onChange={(id) => chosen({ [s.group]: Number(id) as Gain })} />
+          <Seg label={s.group === "early" ? "Four early heads" : "Four late heads"} value={String(s.group === "early" ? early : late)} options={GAINS} onChange={(id) => chosen({ [s.group]: Number(id) as Gain })} />
         </div>
       ))}
     </div>

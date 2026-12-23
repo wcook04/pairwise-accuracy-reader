@@ -1,6 +1,6 @@
 // The settings of Figure 3 and what each one gives, from the second run of the 48 prompts (`rerun`).
-// A setting is the multiplier on the four earlier heads, the one on the four later heads, and the run the later
-// heads' outputs are taken from. `from` is the earlier heads' multiplier in that second run.
+// A setting is the multiplier on the four early heads, the one on the four late heads, and the run the later
+// heads' outputs are taken from. `from` is the early heads' multiplier in that second run.
 import type { Query } from "../../router";
 import type { Heads } from "../../study/load";
 import { hitsOf, marginOf, rowsOf, type Row, type Run } from "../../study/score";
@@ -19,7 +19,7 @@ export const queryOf = ({ early, late, from }: Setting): Query => {
   return { early: plain ? undefined : early === 2 ? "2" : none ? "1" : undefined, late: !plain && late === 2 ? "2" : undefined, from: from && String(from) };
 };
 
-/** The later heads' outputs differ from their own only when the second run has the other setting. */
+/** The late heads' outputs differ from their own only when the second run has the other setting. */
 export const copies = (s: Setting): boolean => s.from !== undefined && s.from !== s.early;
 const OWN = [["unedited", "01_L_2x"], ["10_E_2x", "doubled"]] as const;
 export function armOf(s: Setting): string {
@@ -27,7 +27,7 @@ export function armOf(s: Setting): string {
   return `${s.early - 1}${s.late - 1}_clamp_L_to_${s.from! - 1}${s.late - 1}`;
 }
 export const nameOf = (s: Setting): string => {
-  const own = s.early === 2 ? (s.late === 2 ? "All eight" : "Earlier four") : s.late === 2 ? "Later four" : "None";
+  const own = s.early === 2 ? (s.late === 2 ? "All eight" : "Early four") : s.late === 2 ? "Late four" : "None";
   return copies(s) ? `${own}, copied` : own;
 };
 

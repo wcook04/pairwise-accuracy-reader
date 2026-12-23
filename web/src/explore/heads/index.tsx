@@ -44,26 +44,26 @@ function steps(f: Figure, show: Shown): Step[] {
     const second = ordinary((3 - now.setting.early) as Gain), first = ordinary(now.setting.early), { copied } = f.pairs.find((p) => p.own.arm === own.arm)!;
     return [
       task, measured,
-      { name: "Activation patching", says: <>An <b>attention head</b> is a component of the model that reads the running result and adds its output to it. The four later heads read a result that already contains what the four earlier heads added. The study copies outputs to measure how much of the earlier heads’ effect passes through the later ones.</> },
-      { name: "Patched outputs", says: <>Each prompt is run twice. In this run the four earlier heads are {first}, and in the second run {second}. The outputs of the four later heads in this run are replaced with their outputs from the second run. This is called <b>activation patching</b>.</> },
+      { name: "Activation patching", says: <>An <b>attention head</b> is a component of the model that reads the running result and adds its output to it. The four late heads read a result that already contains what the four early heads added. The study copies outputs to measure how much of the early heads’ effect passes through the late ones.</> },
+      { name: "Patched outputs", says: <>Each prompt is run twice. In this run the four early heads are {first}, and in the second run {second}. The outputs of the four late heads in this run are replaced with their outputs from the second run. This is called <b>activation patching</b>.</> },
       { name: "Result", says: <>With their own outputs the mean margin is {fmt(own.D, 3)} nats. With the copied outputs it is {fmt(copied.D, 3)}, a change of {fmt(copied.D - own.D, 3, true)}.</> },
-      { name: "Interpretation", says: <>If the later heads did not respond to the earlier ones, copying their outputs would change nothing. The change shows that part of the earlier heads’ effect on the margin passes through these four later heads. The study did not test other groups of later heads.</> },
+      { name: "Interpretation", says: <>If the late heads did not respond to the early ones, copying their outputs would change nothing. The change shows that part of the early heads’ effect on the margin passes through these four late heads. The study did not test other groups of late heads.</> },
     ];
   }
   return [
     task, measured,
     { name: "Intervention", says: <>The model works through {layers} layers in order, each with {perLayer} <b>attention heads</b>. A head reads the running result and adds its output to it. The study tested {TRIED} heads beforehand and chose the eight that had the largest effect on the model’s answers. Four are in layers {span("early")} and four in layers {span("late")}. <b>Doubling</b> a head multiplies its output by 2. <b>Zeroing</b> a head multiplies its output by 0.</> },
-    { name: "Result", says: <>Doubling all eight raised the mean margin by {fmt(gain.eight, 3)} nats. Doubling the earlier four alone raised it by {fmt(gain.early, 3)}, which is {percent(share)} of that, and the later four alone by {fmt(gain.late, 3)}.</> },
-    { name: "Interpretation", says: <>Doubling the earlier four alone gave {percent(share)} of the increase, so of the eight heads these change the margin the most. The largest margin did not come with the most correct answers: with all eight doubled {f.four[3].hits} of {base.rows.length} answers were correct, and with the earlier four doubled {f.four[2].hits}.</> },
+    { name: "Result", says: <>Doubling all eight raised the mean margin by {fmt(gain.eight, 3)} nats. Doubling the early four alone raised it by {fmt(gain.early, 3)}, which is {percent(share)} of that, and the late four alone by {fmt(gain.late, 3)}.</> },
+    { name: "Interpretation", says: <>Doubling the early four alone gave {percent(share)} of the increase, so of the eight heads these change the margin the most. The largest margin did not come with the most correct answers: with all eight doubled {f.four[3].hits} of {base.rows.length} answers were correct, and with the early four doubled {f.four[2].hits}.</> },
   ];
 }
 function finding({ now, base, own }: Figure) {
   const { early, late, from } = now.setting;
   const go = (a: Measured, name = "mean pairwise margin") => `the ${name} from ${fmt(a.D)} to ${fmt(now.D)} nats`;
-  if (copies(now.setting)) return <>Copying the later heads’ outputs {now.D > own.D ? "raises" : "lowers"} {go(own, "mean margin")}.</>;
+  if (copies(now.setting)) return <>Copying the late heads’ outputs {now.D > own.D ? "raises" : "lowers"} {go(own, "mean margin")}.</>;
   if (from) return <>Copying from a run with the same setting leaves the mean pairwise margin at {fmt(now.D)} nats.</>;
   if (early === 1 && late === 1) return <>The unedited model has a mean pairwise margin of {fmt(base.D)} nats over the {base.rows.length} prompts.</>;
-  return <>Doubling {early === 2 ? (late === 2 ? "all eight heads" : "the four earlier heads") : "the four later heads"} raises {go(base)}.</>;
+  return <>Doubling {early === 2 ? (late === 2 ? "all eight heads" : "the four early heads") : "the four late heads"} raises {go(base)}.</>;
 }
 
 const leadExplain = ({ now, base, own, scores }: Figure): Explanation => ({
@@ -72,7 +72,7 @@ const leadExplain = ({ now, base, own, scores }: Figure): Explanation => ({
   example: copies(now.setting)
     ? `Copying alone changes the margin by ${fmt(now.D - own.D, 3, true)} nats, from ${fmt(own.D, 3)} to ${fmt(now.D, 3)}. ${now.hits} of ${now.rows.length} answers are correct with the copy and ${own.hits} without it.`
     : `With ${now.name === "None" ? "no heads" : now.name === "All eight" ? "all eight heads" : `the ${now.name.toLowerCase()} heads`} doubled, the mean margin is ${fmt(now.D)} nats and ${now.hits} of ${now.rows.length} answers are correct. In the unedited model the margin is ${fmt(base.D)} and ${base.hits} answers are correct.`,
-  care: `A larger margin does not have to mean more correct answers. Doubling all eight heads gives the largest margin, and doubling the earlier four gives the most correct answers. The study scored these prompts twice. This figure uses the second run. In the first the unedited model had a mean margin of 7.08 nats. As a check on the method, the study copied the unedited model’s own outputs into it, and all ${scores} scores came out the same.`,
+  care: `A larger margin does not have to mean more correct answers. Doubling all eight heads gives the largest margin, and doubling the early four gives the most correct answers. The study scored these prompts twice. This figure uses the second run. In the first the unedited model had a mean margin of 7.08 nats. As a check on the method, the study copied the unedited model’s own outputs into it, and all ${scores} scores came out the same.`,
 });
 
 function headTitle(h: Head) {
@@ -86,10 +86,10 @@ function headSub(h: Head, direct: boolean) {
   return `${h.id} is head ${place} of layer ${layer}, counting from 0. Each row changes one head and leaves the others as they are.`;
 }
 const copiedExplain = ({ pairs: [{ own, copied }] }: Figure): Explanation => ({
-  shows: "Four comparisons, one for each setting of the eight heads. In each, the second run has the other setting of the earlier heads: doubled where this run has them normal, and normal where this run has them doubled.",
-  read: "The open circle is the mean margin when the later heads keep their own outputs. The filled circle is the mean margin when their outputs are copied from the second run. The line between them is the effect of copying alone.",
-  example: `With no heads doubled the margin is ${fmt(own.D, 3)} nats. With the later heads’ outputs copied from the run in which the earlier four are doubled it is ${fmt(copied.D, 3)}.`,
-  care: "Copying changes four outputs only. What the earlier heads add still reaches the scores by every other route.",
+  shows: "Four comparisons, one for each setting of the eight heads. In each, the second run has the other setting of the early heads: doubled where this run has them normal, and normal where this run has them doubled.",
+  read: "The open circle is the mean margin when the late heads keep their own outputs. The filled circle is the mean margin when their outputs are copied from the second run. The line between them is the effect of copying alone.",
+  example: `With no heads doubled the margin is ${fmt(own.D, 3)} nats. With the late heads’ outputs copied from the run in which the early four are doubled it is ${fmt(copied.D, 3)}.`,
+  care: "Copying changes four outputs only. What the early heads add still reaches the scores by every other route.",
 });
 const rowsExplain = (h: Head): Explanation => ({
   shows: "The study zeroed and then doubled each head alone, with the other seven unchanged, to see how much the margin depends on it. The direct effect (direct logit attribution) is what the head’s own output adds to the correct answer’s score over the rival’s. A logit is a score before it is turned into a probability.",
@@ -141,7 +141,7 @@ function Body({ q, set, panel = false }: ViewProps & { panel?: boolean }) {
   const f = useFigure(q), { heads, layers, four, pairs, now, base, own, head } = f;
   const asked: Shown = now.setting.from ? "copy" : (SHOWN.find((s) => s.id === q.show)?.id ?? "each");
   const show = panel && asked !== "copy" ? "each" : asked;
-  // The tab opens on the copied outputs. Leaving it gives the later heads their own outputs again.
+  // The tab opens on the copied outputs. Leaving it gives the late heads their own outputs again.
   const open = (id: Shown) => set(id === "copy" ? { show: id, ...queryOf({ ...now.setting, from: (3 - now.setting.early) as Gain }) } : { show: id === "each" ? undefined : id, ...queryOf({ ...now.setting, from: undefined }) });
   return (
     <div className={panel ? "hd hd--panel" : "hd"}>
@@ -152,7 +152,7 @@ function Body({ q, set, panel = false }: ViewProps & { panel?: boolean }) {
         </Fig>
         <div className="hd__pick"><Seg<Shown> label="Show" shown={false} value={show} options={panel ? SHORT : SHOWN} onChange={open} /></div>
         {show === "answers" ? <Prompts {...f} />
-          : show === "copy" ? <Fig className="hd-each" title="The mean margin with the later heads’ own outputs and with copied outputs" explain={copiedExplain(f)}><Copied pairs={pairs} now={now} set={set} /></Fig>
+          : show === "copy" ? <Fig className="hd-each" title="The mean margin with the late heads’ own outputs and with copied outputs" explain={copiedExplain(f)}><Copied pairs={pairs} now={now} set={set} /></Fig>
           : <Fig className="hd-each" title={show === "direct" ? directTitle(head) : headTitle(head)} sub={panel ? "Zeroing multiplies a head’s output by 0, and doubling multiplies it by 2. Each row changes one head." : headSub(head, show === "direct")} explain={rowsExplain(head)}><Rows heads={heads} head={head.id} set={set} more={show === "direct"} /></Fig>}
       </div>
     </div>

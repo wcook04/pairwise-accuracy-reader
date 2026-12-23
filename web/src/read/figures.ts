@@ -25,7 +25,7 @@ export const BESIDE: Record<DocId, Record<string, Beside | null>> = {
     "3.2": ["heads", BOTH],
     "3.3": ["heads", { early: "2" }],
     "3.4": ["heads", { head: "21.19" }],
-    // The later heads' outputs come from the run with the earlier heads doubled.
+    // The late heads' outputs come from the run with the early heads doubled.
     "3.5": ["heads", { from: "2" }],
     "4.1": ["prompt", { set: "new4b" }],
     "4.2": ["groups", { m: "new4b", g: "ctrl_53001" }],

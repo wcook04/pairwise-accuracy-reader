@@ -19,7 +19,7 @@ from pathlib import Path
 PAPER = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else Path.home() / "src/pairwise-accuracy"
 WEB = Path(__file__).resolve().parents[1] / "web"
 OUT = WEB / "public/data"
-REPO = "https://github.com/wcook04/pairwise-accuracy/blob/v1.10.2/"
+REPO = "https://github.com/wcook04/pairwise-accuracy/blob/v1.11.0/"
 STUDY = "https://github.com/wcook04/chameleon-active-design/blob/v0.1.1/"
 DOCS = {"paper": ("report", ""), "supplement": ("supplement", "S")}
 NAMED = {"fig": "Figure", "tab": "Table", "sec": "Section", "app": "Section", "eq": "Eq."}
@@ -241,7 +241,7 @@ class Doc:
         open_ = None  # the passage of text that is being read
         head = ""
         i = 0
-        token = re.compile(r"\\begin\{(abstract|figure|table|equation|thebibliography)\}(\[H\])?|\\\[|\\(section|paragraph)\{|\n[ \t]*\n|\\noindent\s*\\textbf\{")
+        token = re.compile(r"\\begin\{(abstract|figure|table|equation|thebibliography)\}(\[[^\]]*\])?|\\\[|\\(section|paragraph)\{|\n[ \t]*\n|\\noindent\s*\\textbf\{")
 
         def text(t, parts):
             t = self.inline(t.strip()).strip() if t.strip() else ""
@@ -605,19 +605,23 @@ def pages(d):
             ours += w
             owner += [p] * len(w)
     match = difflib.SequenceMatcher(None, ours, theirs, autojunk=False)
-    votes = {}
     found = [False] * len(ours)
     for a, b, n in match.get_matching_blocks():
         for k in range(n):
             found[a + k] = True
-            if n > 2:
-                votes.setdefault(owner[a + k]["id"], []).append(at[b + k])
     for sec in d.sections:
         for p in sec["passages"]:
-            v = votes.get(p["id"])
-            if not v:
+            # LaTeX sets figures and tables before or after the text around them, so the order of the words is no guide.
+            # The page is the one with most of the runs of three words that the passage begins with, or else holds.
+            mine = [w for w, o in zip(ours, owner) if o is p]
+            for part in (mine[:24], mine):
+                runs = {tuple(part[k:k + 3]) for k in range(len(part) - 2)}
+                on = Counter(at[k] for k in range(len(theirs) - 2) if tuple(theirs[k:k + 3]) in runs)
+                if on:
+                    break
+            else:
                 raise SystemExit(f"no page for {p['id']}")
-            p["page"] = Counter(v[:12]).most_common(1)[0][0]
+            p["page"] = on.most_common(1)[0][0]
     # A PDF gives a table column by column, and a heading or a drawing's words among the text. A word that is on the
     # passage's own pages, and was not used for another, is found there whatever its order.
     left = Counter(zip(at, theirs))
@@ -626,7 +630,8 @@ def pages(d):
     moved = 0
     for k, w in enumerate(ours):
         if not found[k]:
-            for page in (owner[k]["page"], owner[k]["page"] + 1, owner[k]["page"] - 1):
+            # A page of figures and tables can stand between the two parts of a paragraph.
+            for page in (owner[k]["page"], owner[k]["page"] + 1, owner[k]["page"] - 1, owner[k]["page"] + 2):
                 if left[page, w] > 0:
                     left[page, w] -= 1
                     found[k] = True

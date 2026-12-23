@@ -630,7 +630,8 @@
   "here": "The paper changes how much some heads add to the residual stream. Every later layer then reads the changed numbers.",
   "passages": [
    "paper:3.2",
-   "supplement:S8.1"
+   "supplement:S8.1",
+   "paper:3.1"
   ],
   "figure": null,
   "sources": [
@@ -686,7 +687,7 @@
    "result vector"
   ],
   "plain": "The numbers that an attention head produces at one token. They are multiplied by a fixed table of learned numbers, called the output projection, and the result is added to the residual stream.",
-  "example": "In one test, the study copied the outputs of the four later heads (29.6, 29.11, 30.5 and 35.25) from one run into another.",
+  "example": "In one test, the study copied the outputs of the four late heads (29.6, 29.11, 30.5 and 35.25) from one run into another.",
   "here": "The paper records and copies the numbers just before the output projection. Elhage et al. use “output” for the numbers after it. Doubling either one doubles what the head adds to the residual stream.",
   "passages": [
    "paper:3.3",
@@ -811,8 +812,8 @@
    "causal mediation analysis"
   ],
   "plain": "Copying the output of one part of a model from one run into another run, and measuring how the result changes. The run that supplies the output is the donor. The run that receives it is the recipient.",
-  "example": "Copying the four later heads’ outputs from the run with the earlier heads doubled into the unedited run raised D, the average margin, by 0.519 nats and corrected Titanic to Toy Story.",
-  "here": "The literature often calls the two runs clean and corrupted, or base and source. The paper says donor and recipient. To select heads, the donor was a different prompt. To test the later heads, it was the same prompt with the earlier heads doubled.",
+  "example": "Copying the four late heads’ outputs from the run with the early heads doubled into the unedited run raised D, the average margin, by 0.519 nats and corrected Titanic to Toy Story.",
+  "here": "The literature often calls the two runs clean and corrupted, or base and source. The paper says donor and recipient. To select heads, the donor was a different prompt. To test the late heads, it was the same prompt with the early heads doubled.",
   "passages": [
    "paper:3.1",
    "paper:3.3",
@@ -849,8 +850,8 @@
    "interaction effect"
   ],
   "plain": "How much the effect of one change depends on whether a second change is also made. It is 0 when the effect of the first change is the same with and without the second.",
-  "example": "Doubling the four later heads as well made the effect of doubling the four earlier heads 0.166 nats larger.",
-  "here": "The paper calculates this for D, the average margin. It is a different quantity from the change caused by copying the later heads’ outputs.",
+  "example": "Doubling the four late heads as well made the effect of doubling the four early heads 0.166 nats larger.",
+  "here": "The paper calculates this for D, the average margin. It is a different quantity from the change caused by copying the late heads’ outputs.",
   "passages": [
    "supplement:S7.2",
    "supplement:S7.3",

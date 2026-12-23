@@ -28,7 +28,7 @@ export function armName(arm: string): string {
   if (arm.startsWith("ctrl_")) return `Control group ${Number(arm.slice(-2))}`;
   const single = /^(\d+\.\d+)_([02])x$/.exec(arm);
   if (single) return `Head ${single[1]} ${single[2] === "2" ? "doubled" : "zeroed"}`;
-  return ({ unedited: "Unedited", doubled: "Eight heads doubled", zeroed: "Eight heads zeroed", E_2x: "Four earlier heads doubled", L_2x: "Four later heads doubled", "10_E_2x": "Four earlier heads doubled", "01_L_2x": "Four later heads doubled" } as Record<string, string>)[arm] ?? arm;
+  return ({ unedited: "Unedited", doubled: "Eight heads doubled", zeroed: "Eight heads zeroed", E_2x: "Four early heads doubled", L_2x: "Four late heads doubled", "10_E_2x": "Four early heads doubled", "01_L_2x": "Four late heads doubled" } as Record<string, string>)[arm] ?? arm;
 }
 export const TOPIC: Record<string, string> = { food: "Food", movies: "Movies", countries: "Countries", fairy_tales: "Fairy Tales", musicals: "Musicals", animals: "Animals", astronomy: "Astronomy", elements: "Elements", instruments: "Instruments", landmarks: "Landmarks", sports: "Sports" };
 export const topicName = (id: string): string => TOPIC[id] ?? id;
