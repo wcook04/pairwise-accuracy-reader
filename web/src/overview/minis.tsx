@@ -41,10 +41,10 @@ export function Marks({ before }: Overview["prompt"]) {
 
 export function Groups({ unedited, points }: Overview["groups"]) {
   const [selected, ...controls] = points, D = Math.max(...controls.map((p) => p.D)), hits = Math.max(...controls.map((p) => p.hits));
-  const names = ["Unedited model", "Selected group doubled", "Control group with the highest value"];
+  const names = (best: string) => ["Unedited model", "Selected group doubled", `Control group with the ${best}`];
   return <>
-    <Bars title="Mean pairwise margin, in nats (96 prompts)" max={selected.D * 1.12} rows={[unedited.D, selected.D, D].map((x, i) => ({ name: names[i], x, says: fmt(x), is: i === 1 ? "after" : undefined }))} />
-    <Bars title="Correct answers, out of 96 prompts" max={hits * 1.12} rows={[unedited.hits, selected.hits, hits].map((x, i) => ({ name: names[i], x, says: String(x), is: i === 1 ? "after" : undefined }))} />
+    <Bars title="Mean pairwise margin, in nats (96 prompts)" max={selected.D * 1.12} rows={[unedited.D, selected.D, D].map((x, i) => ({ name: names("largest margin")[i], x, says: fmt(x), is: i === 1 ? "after" : undefined }))} />
+    <Bars title="Correct answers, out of 96 prompts" max={hits * 1.12} rows={[unedited.hits, selected.hits, hits].map((x, i) => ({ name: names("most correct answers")[i], x, says: String(x), is: i === 1 ? "after" : undefined }))} />
   </>;
 }
 

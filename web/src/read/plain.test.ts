@@ -41,6 +41,17 @@ const ALLOWED: Record<string, string[]> = {
   "supplement:S9.10": ["0.3704"], // 53.34/144
 };
 
+/** A note may hold <i>, <sub> and <sup>, without attributes. Each is closed in its own paragraph, in the right order. */
+const wellFormed = (note: string): boolean =>
+  note.split("\n\n").every((paragraph) => {
+    const open: string[] = [];
+    for (const [, close, name] of paragraph.matchAll(/<(\/?)(i|sub|sup)>/g)) {
+      if (!close) open.push(name!);
+      else if (open.pop() !== name) return false;
+    }
+    return open.length === 0 && !/[<>]/.test(paragraph.replace(/<\/?(?:i|sub|sup)>/g, ""));
+  });
+
 describe("plain.json", () => {
   it("explains every passage of text, every equation, table and figure", () => {
     expect(required.map((p) => p.key).filter((key) => !plain[key]?.note.trim())).toEqual([]);
@@ -63,6 +74,13 @@ describe("plain.json", () => {
   });
   it("lists no allowed number that its note does not use", () => {
     expect(Object.entries(ALLOWED).flatMap(([key, list]) => list.filter((n) => !numbers(plain[key]?.note ?? "").includes(n)).map((n) => `${key} ${n}`))).toEqual([]);
+  });
+  it("uses no tag but <i>, <sub> and <sup>, and closes each one", () => {
+    expect(Object.entries(plain).filter(([, { note }]) => !wellFormed(note)).map(([key]) => key)).toEqual([]);
+  });
+  it("finds a wrong tag, an unclosed tag and tags closed in the wrong order", () => {
+    expect(wellFormed("<i>s<sub>i</sub></i> and 2<sup>12</sup>")).toBe(true);
+    for (const bad of ["<b>x</b>", "<i>x", "x</i>", "<i>s<sub>i</i></sub>", "<i class='a'>x</i>", "a < b"]) expect(wellFormed(bad)).toBe(false);
   });
   it("says “the study”, never “we”", () => {
     expect(Object.entries(plain).filter(([, { note }]) => /\b(?:we|our|ours|us|ourselves)\b/i.test(note)).map(([key]) => key)).toEqual([]);

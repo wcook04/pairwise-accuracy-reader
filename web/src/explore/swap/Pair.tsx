@@ -1,6 +1,6 @@
 // One pair, worked in full: two prompts, the model's two answers, which never move, and the two targets, which change places.
 import { useLayoutEffect, useRef, type RefObject } from "react";
-import { ARM, pairOf, reading, type Chosen } from "./state";
+import { pairOf, reading, type Chosen } from "./state";
 
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -49,7 +49,7 @@ export function Pair({ c, onSwap }: { c: Chosen; onSwap(): void }) {
 export function PairTable({ c }: { c: Chosen }) {
   const row = (arm: "unedited" | "doubled") => {
     const side = c.study[arm], o = side.orders[c.at], { answers } = pairOf({ study: c.study, side }, c.at);
-    return <tr key={arm} data-now={arm === c.arm || undefined}><th scope="row">{ARM[arm]}</th><td>{answers[0]}</td><td>{answers[1]}</td><td><b>{o.kept}</b></td><td><b>{o.swapped}</b></td></tr>;
+    return <tr key={arm} data-now={arm === c.arm || undefined}><th scope="row">{arm === "unedited" ? "Unedited" : "Doubled"}</th><td>{answers[0]}</td><td>{answers[1]}</td><td><b>{o.kept}</b></td><td><b>{o.swapped}</b></td></tr>;
   };
   return (
     <table className="sw-table">

@@ -8,6 +8,10 @@ export type SetId = "original" | "new4b" | "new17b";
 /** The pair each set opens on: the films of Figure 2, and in the new sets the one pair that swapping improves after doubling. */
 const OPENS: Record<SetId, string> = { original: "1-early", new4b: "4-late", new17b: "17-early" };
 
+/** What stands beside the pair: the pair before and after doubling, every pair, or the coin toss. */
+export const SEES = ["pair", "pairs", "random"] as const;
+export type See = (typeof SEES)[number];
+
 export interface Chosen {
   set: SetId;
   study: Study;
@@ -17,7 +21,7 @@ export interface Chosen {
   at: number;
   flips: Flips;
   total: number;
-  random: boolean;
+  see: See;
 }
 
 export function useChosen(q: ViewProps["q"]): Chosen {
@@ -28,7 +32,7 @@ export function useChosen(q: ViewProps["q"]): Chosen {
   const find = (key?: string) => study.pairs.findIndex((p) => p.key === key);
   const at = find(q.pair) < 0 ? find(OPENS[set]) : find(q.pair);
   const flips = decode(q.flip, study.pairs.length);
-  return { set, study, side, arm, at, flips, total: correct(side.orders, flips), random: q.see === "random" };
+  return { set, study, side, arm, at, flips, total: correct(side.orders, flips), see: SEES.find((x) => x === q.see) ?? "pair" };
 }
 
 export const ARM: Record<Arm, string> = { unedited: "Unedited", doubled: "Eight heads doubled" };
@@ -44,14 +48,15 @@ export function pairOf({ study, side }: Pick<Chosen, "study" | "side">, i: numbe
 
 export function headline(c: Chosen): string {
   const { study, side, flips, total, arm } = c, t = side.totals, n = study.run.prompts.length, k = flips.filter(Boolean).length;
-  const who = arm === "doubled" ? "After doubling, the model" : "The unedited model";
-  if (k === 0 || k === flips.length) return `${who} has ${t.matched} correct answers out of ${n} against the matched targets and ${t.swapped} against the swapped targets.`;
+  const who = `${arm === "doubled" ? "After" : "Before"} doubling`, has = (x: number) => `${who}, ${x} of the model’s ${n} answers are correct`;
+  if (k === 0 || k === flips.length) return `${has(t.matched)}. Marked against the target of the paired prompt instead, ${t.swapped} are correct.`;
   const most = total === t.best, before = study.unedited.totals.matched;
-  return `${who} has ${total} correct answer${s(total)} out of ${n} with the targets of ${k} pair${s(k)} swapped.${most ? ` No choice of swaps gives more.${arm === "doubled" && t.best < before ? ` The unedited model has ${before} against the matched targets.` : ""}` : ""}`;
+  return `${has(total)} with the targets of ${k} pair${s(k)} swapped.${most ? ` No choice of swaps gives more.${arm === "doubled" && t.best < before ? ` Before doubling, ${before} are correct with no swaps.` : ""}` : ""}`;
 }
-export function meaning({ side: { totals: t } }: Chosen): string {
-  const d = t.matched - t.swapped;
-  return `The matched count is ${d ? `${Math.abs(d)} ${d > 0 ? "higher than" : "lower than"}` : "the same as"} the swapped count. The two would be equal if the model gave one answer to both prompts of every pair.`;
+export function meaning({ study, side: { totals: t } }: Chosen): string {
+  const d = t.matched - t.swapped, share = d / study.run.prompts.length;
+  const here = share > 0.3 ? `the counts differ by ${d}, so many answers depend on the clue that changes` : d > 0 ? `the counts differ by ${d}, so only a few answers depend on the clue that changes` : d < 0 ? `the swapped count is higher by ${-d}, so the counts do not show that the answers depend on the clue that changes` : "the counts are the same, so they do not show that the answers depend on the clue that changes";
+  return `A model that gave the same answer to both prompts of every pair would have the same count both times. Here ${here}.`;
 }
 /** What the pair in hand shows, said in full. */
 export function reading(c: Chosen): string {
@@ -68,7 +73,7 @@ export function sameAnswer(c: Chosen): number {
 }
 /** What doubling did to the two counts of this set. */
 export function result({ study: { unedited: { totals: a }, doubled: { totals: b } } }: Chosen): string {
-  const x = a.matched - a.swapped, y = b.matched - b.swapped, named = [a.matched + a.swapped, b.matched + b.swapped];
-  return `Doubling changed the matched count from ${a.matched} to ${b.matched} and the swapped count from ${a.swapped} to ${b.swapped}, so the difference went from ${half(x)} to ${half(y)}. The model answered with one of the two targets of a pair ${named[1]} times, ${named[1] < named[0] ? "down" : "up"} from ${named[0]}.${b.best < a.matched ? ` Even with the better marking chosen for every pair, the doubled model has ${b.best} correct answers. The unedited model has ${a.matched} as matched.` : ""}`;
+  const x = a.matched - a.swapped, y = b.matched - b.swapped;
+  return `Doubling changed the matched count from ${a.matched} to ${b.matched} and the swapped count from ${a.swapped} to ${b.swapped}, so the difference went from ${half(x)} to ${half(y)}.${b.best < a.matched ? ` Whichever pairs are swapped, the doubled model has at most ${b.best} correct answers. That is fewer than the ${a.matched} of the unedited model with no swaps.` : ""}`;
 }
 export const modelOf = (set: SetId): string => MODEL[set];

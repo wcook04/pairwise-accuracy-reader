@@ -10,8 +10,8 @@ import type { FigureView, ViewProps } from "../views";
 import { Card, Short } from "./Card";
 import { Cloud } from "./Cloud";
 import { HeadMap, headsOf } from "./HeadMap";
-import { against, SELECTED } from "./measures";
-import { cap, digitsOf, exampleOf, headline, inText, meaning, nameOf, placeWords, said, some, useChosen, type Chosen, type ModelId } from "./state";
+import { against, fieldOf, SELECTED } from "./measures";
+import { cap, digitsOf, exampleOf, headline, inText, meaning, placeWords, said, some, useChosen, type Chosen, type ModelId } from "./state";
 import { Triangle } from "./Triangle";
 import "./groups.css";
 
@@ -41,7 +41,7 @@ function explain(c: Chosen): Explanation {
   return {
     shows: <>The study doubled eight attention heads at a time and scored the same {field.n} prompts after each edit. One point is one group of eight heads. There are twenty: the selected group and 19 control groups.</>,
     read: <>A point further right has a larger pairwise margin, so the target scores further above the rival on average. A point higher up has more correct answers. The dashed line is the number of correct answers of the unedited model. If a larger margin always came with more correct answers, each point would be higher than every point to its left.</>,
-    example: <>{cap(inText(g.arm))} has a pairwise margin of {g.margin.toFixed(d).replace("-", "−")} nats, {placeWords(g.places.margin)} of the twenty, and {g.hits} correct answers, {placeWords(g.places.hits)}. {some(side.above)} of the other groups gave more correct answers and {some(side.below).toLowerCase()} gave fewer.</>,
+    example: <>{cap(inText(g.arm))} has a pairwise margin of {g.margin.toFixed(d).replace("-", "−")} nats, {placeWords(g.places.margin)} of the twenty, and {g.hits} correct answers, {placeWords(g.places.hits)}. {some(side.above)} of the other groups gave more correct answers and {some(side.below).toLowerCase()} gave fewer. A prompt on which the target scores higher than the rival is called a pairwise win. {cap(inText(g.arm))} has {g.wins} pairwise wins, {placeWords(g.places.wins)} of the twenty, and the unedited model has {field.unedited.wins}.</>,
     care: <>The twenty points are not twenty independent experiments. Some control groups share heads, and all groups were scored on the same prompts. Both models are from one family, and the prompts were written by hand.</>,
   };
 }
@@ -49,9 +49,9 @@ function explainPairs(c: Chosen): Explanation {
   const { groups, tally } = c.field;
   return {
     shows: <>Twenty groups make 190 pairs of groups. In each pair, one group has the larger pairwise margin. The square shows whether that group also gave more correct answers.</>,
-    read: <>The groups are in order of margin, and number 1 has the largest. The row is the group with the larger margin, and the column is the other group. In a dark square, the group with the larger margin gave fewer correct answers.</>,
+    read: <>The groups are in order of margin, and number 1 has the largest. The row is the group with the larger margin, and the column is the other group. In the squares that the key calls “fewer correct answers”, the group with the larger margin gave fewer correct answers.</>,
     example: <>The first square of the top row: {said(groups[0], groups[1], digitsOf(c)).replace(/^./, (s) => s.toLowerCase())}</>,
-    care: <>The {tally.fewer} dark squares are not {tally.fewer} independent results. Each group is in 19 pairs, some control groups share heads, and all groups were scored on the same prompts.</>,
+    care: <>These {tally.fewer} squares are not {tally.fewer} independent results. Each group is in 19 pairs, some control groups share heads, and all groups were scored on the same prompts.</>,
   };
 }
 
@@ -60,7 +60,8 @@ function Pairs({ f: { c, over, onOver, compare } }: { f: Figure }) {
   const pair = over.length === 2 ? [find(over[0]), find(over[1])] : !over.length && c.h ? [c.g, c.h] : null;
   const one = over.length === 1 ? find(over[0]) : c.g, side = against(c.field, one.arm);
   return (
-    <Fig level={3} title={<>In {c.field.tally.fewer} of the 190 pairs of groups, the one with the larger margin gave fewer correct answers</>} explain={explainPairs(c)}>
+    <Fig level={3} title={<>In {c.field.tally.fewer} of the 190 pairs of groups, the one with the larger margin gave fewer correct answers</>} explain={explainPairs(c)}
+      sub={`The margins are ${c.raw ? "as measured. After" : "after temperature scaling. As measured"}${c.raw ? " temperature scaling" : ""}, the number is ${fieldOf(c.run, !c.raw, c.omit).tally.fewer}.`}>
       <Triangle c={c} over={over} onOver={onOver} onChoose={compare} />
       <p className="gr__said" aria-live="polite">
         {pair ? said(pair[0], pair[1], digitsOf(c)) : <>The outlined squares compare {inText(one.arm)} with each other group. {some(side.above)} of the 19 gave more correct answers.</>}
@@ -79,26 +80,33 @@ function More({ f: { c, over, set } }: { f: Figure }) {
         <HeadMap c={c} over={over} />
       </section>
       <section>
-        <h3>Omit one board (a set of sixteen answers)</h3>
+        <h3>Leave out one board</h3>
+        <p>A board is a list of sixteen possible answers on one topic. Leaving out its prompts shows whether the result depends on that topic.</p>
         <Seg label="Board omitted" shown={false} value={c.omit ?? "none"} options={[{ id: "none", label: "None" }, ...c.topics.map((id) => ({ id, label: topicName(id) }))]} onChange={(id) => set({ omit: id === "none" ? undefined : id })} />
-      </section>
-      <section>
-        <h3>Margin with or without temperature scaling</h3>
-        <Seg label="Margin" shown={false} value={c.raw ? "raw" : "scaled"} options={[{ id: "scaled", label: "After temperature scaling" }, { id: "raw", label: "As scored" }]} onChange={(x) => set({ x: x === "raw" ? x : undefined })} />
-        <p>The number that multiplies a group’s scores on one board is fitted on its scores on the other boards.</p>
       </section>
     </div>
   );
 }
 
+/** Which margin the axis shows, with the reason for temperature scaling when it is chosen. */
+function Margin({ f: { c, set } }: { f: Figure }) {
+  const of = (raw: boolean) => fmt(fieldOf(c.run, raw, c.omit).groups.find((g) => g.arm === c.g.arm)!.margin, raw ? 2 : digitsOf({ m: c.m, raw }));
+  return (
+    <div className="gr__margin">
+      <Seg label="Margin" value={c.raw ? "raw" : "scaled"} options={[{ id: "raw", label: "As measured" }, { id: "scaled", label: "After temperature scaling" }]} onChange={(x) => set({ x: x === "scaled" ? x : undefined })} />
+      {!c.raw && <p>Multiplying every score by one number above 1 raises the margin and changes no answer. <b>Temperature scaling</b> removes this effect: it multiplies the scores of each group by the one number that makes its probabilities fit the correct answers best. The number for each board is fitted on the other boards. The margins become smaller. For {inText(c.g.arm)}, {of(true)} nats becomes {of(false)}.</p>}
+    </div>
+  );
+}
+
 const Tabs = ({ f: { c, side, set } }: { f: Figure }) => (
-  <Seg<Side> label="Shown beside the drawing" shown={false} value={side} options={[{ id: "group", label: nameOf(c.g.arm) }, { id: "pairs", label: "All pairs of groups" }, { id: "more", label: "Heads and scaling" }]}
+  <Seg<Side> label="Shown beside the drawing" shown={false} value={side} options={[{ id: "group", label: "The chosen group" }, { id: "pairs", label: "Every two groups compared" }, { id: "more", label: "Where the heads are, and leaving out a board" }]}
     onChange={(see) => set({ see: see === "group" ? undefined : see, h: see === "pairs" ? c.h?.arm : undefined })} />
 );
 const Beside = ({ f, short }: { f: Figure; short?: boolean }) => <div className="gr__side">{f.side === "group" ? short ? <Short c={f.c} /> : <><Card c={f.c} /><section className="gr__tall"><h4>The layer and number of each of its eight heads</h4><HeadMap c={f.c} over={f.over} /></section></> : f.side === "pairs" ? <Pairs f={f} /> : <More f={f} />}</div>;
 
 function Method({ c }: { c: Chosen }) {
-  const e = exampleOf(c.run), name = (r: Row) => r.prompt.names[r.top], x = (r: Row) => fmt(r.margin, 1);
+  const e = exampleOf(c.run), { layers, heads } = useHeads()[c.m], name = (r: Row) => r.prompt.names[r.top], x = (r: Row) => fmt(r.margin, 1);
   return (
     <div className="gr__method">
       <section>
@@ -108,11 +116,10 @@ function Method({ c }: { c: Chosen }) {
       <section>
         <h3>The two measurements</h3>
         <p>The <b>pairwise margin</b> is how much higher the model scores the target than the rival. A margin of 1 nat means that the target is 2.7 times as probable as the rival. <b>Top-1 accuracy</b> counts the prompts where the target scores highest of all sixteen. The study measures both, because the margin compares only two of the sixteen answers.</p>
-        <p>The chart shows the margin {c.raw ? "as scored, without" : "after"} <b>temperature scaling</b>. Temperature scaling multiplies all scores of a group by one number, so that a group does not have a larger margin only because its scores are further apart. It changes no answer.</p>
       </section>
       <section>
         <h3>The edit</h3>
-        <p>An <b>attention head</b> is one of the model’s units that carry information from earlier words to later ones. <b>Doubling</b> multiplies a head’s output by two. The study doubled eight heads at a time. The <b>selected group</b> is eight heads {c.m === "new4b" ? "with the largest effect on the model’s answers in a separate task" : "that raised the margin most, one at a time, on earlier prompts"}. The 19 <b>control groups</b> are eight heads picked at random from the same layers, for comparison.</p>
+        <p>{MODEL[c.m]} works through the text in {layers} stages, called <b>layers</b>. Each layer has {heads} <b>attention heads</b>, units that carry information from earlier words to later ones. <b>Doubling</b> multiplies a head’s output by two. The study doubled eight heads at a time. The <b>selected group</b> is eight heads {c.m === "new4b" ? "with the largest effect in a separate task, where the model found a word from clues and used a code card to turn it into a letter" : "that raised the margin most when each was doubled alone, on 48 earlier prompts"}. The 19 <b>control groups</b> are eight heads picked at random from the same layers, for comparison.</p>
       </section>
       <section>
         <h3>One prompt before and after the edit</h3>
@@ -129,9 +136,8 @@ function Page(props: ViewProps) {
       <Method c={c} />
       <Fig title={<Title c={c} />} explain={explain(c)} sub={meaning(c)}>
         <div className="gr__grid">
-          {f.model}<Tabs f={f} />
-          <Cloud c={c} over={f.over} onOver={f.onOver} onChoose={f.choose} />
-          <Beside f={f} />
+          <div className="gr__lead">{f.model}<Cloud c={c} over={f.over} onOver={f.onOver} onChoose={f.choose} /><Margin f={f} /></div>
+          <div className="gr__beside"><Tabs f={f} /><Beside f={f} /></div>
         </div>
       </Fig>
     </div>
@@ -143,8 +149,9 @@ function Panel(props: ViewProps) {
   return (
     <div className="gr gr--panel">
       <Fig title={<Title c={c} />} explain={explain(c)} controls={f.model}
-        sub="The pairwise margin is how much higher the model scores the correct answer, the target, than the rival, which would be correct if one clue were different. Each point is the model after doubling the output of one group of eight attention heads.">
+        sub="One point is the model after doubling the output of one group of eight attention heads.">
         <Cloud c={c} over={f.over} onOver={f.onOver} onChoose={f.choose} />
+        <Margin f={f} />
         <Tabs f={f} />
         <Beside f={f} short />
       </Fig>

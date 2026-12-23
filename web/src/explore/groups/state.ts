@@ -9,6 +9,7 @@ export type ModelId = "new4b" | "new17b";
 export interface Chosen {
   m: ModelId;
   run: Run;
+  /** The margin as measured, which the figure opens on. `x=scaled` in the address asks for the margin after temperature scaling. */
   raw: boolean;
   omit?: string;
   topics: string[];
@@ -26,7 +27,7 @@ export function useChosen(q: ViewProps["q"]): Chosen {
   const m: ModelId = q.m === "new17b" ? "new17b" : "new4b";
   const run = m === "new4b" ? big : small;
   const topics = topicsOf(rowsOf(run, "unedited"));
-  const omit = topics.find((t) => t === q.omit), raw = q.x === "raw";
+  const omit = topics.find((t) => t === q.omit), raw = q.x !== "scaled";
   const arms = groupsOf(run);
   const g = arms.find((a) => a === q.g) ?? SELECTED, h = arms.find((a) => a === q.h && a !== g);
   const field = fieldOf(run, raw, omit);
@@ -34,9 +35,9 @@ export function useChosen(q: ViewProps["q"]): Chosen {
   return { m, run, raw, omit, topics, field, g: find(g), h: h ? find(h) : undefined };
 }
 
-export const nameOf = (arm: string): string => (arm === SELECTED ? "Selected group" : armName(arm).replace("Control", "Control group"));
+export const nameOf = (arm: string): string => (arm === SELECTED ? "Selected group" : armName(arm));
 /** The same in the middle of a sentence. */
-export const inText = (arm: string): string => (arm === SELECTED ? "the selected group" : armName(arm).replace("Control", "control group"));
+export const inText = (arm: string): string => (arm === SELECTED ? "the selected group" : armName(arm).replace("Control", "control"));
 export const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
 
 export function ordinal(n: number): string {

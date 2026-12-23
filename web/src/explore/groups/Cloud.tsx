@@ -73,12 +73,12 @@ export function Cloud({ c, over, onOver, onChoose }: Props) {
             </g>
           )}
           <AxisY scale={Y} ticks={yTicks} title={<><tspan className="gr__more">Correct answers out of {field.n} ↑</tspan><tspan dx="0.6em">top-1 accuracy</tspan></>} x={left} x1={right} y0={top} />
-          <AxisX scale={X} ticks={xTicks} title={<><tspan className="gr__more">Pairwise margin in nats →</tspan>{wide && <tspan dx="0.6em">{c.raw ? "as scored" : "after temperature scaling"}</tspan>}</>} format={(x) => x.toFixed(xDigits).replace("-", "−")} y={foot} x0={left} x1={right} />
+          <AxisX scale={X} ticks={xTicks} title={<><tspan className="gr__more">Pairwise margin in nats →</tspan>{wide && <tspan dx="0.6em">{c.raw ? "as measured" : "after temperature scaling"}</tspan>}</>} format={(x) => x.toFixed(xDigits).replace("-", "−")} y={foot} x0={left} x1={right} />
           <g className="gr__key" transform={`translate(${w}, ${wide ? top - 14 : top - 2.3 * em})`}>
-            <text textAnchor="end">One control group</text>
-            <circle className="gr__dot" cx={-6.95 * em} cy={-0.3 * em} r={r * 0.8} />
+            <text textAnchor="end">One control group, doubled</text>
+            <circle className="gr__dot" cx={-10.35 * em} cy={-0.3 * em} r={r * 0.8} />
           </g>
-          {!wide && <g className="gr__unedited" transform={`translate(0, ${top - 2.3 * em})`}><line x1={0} x2={1.7 * em} y1={-0.3 * em} y2={-0.3 * em} /><text x={2.1 * em}>Unedited model: {field.unedited.hits}</text></g>}
+          {!wide && <g className="gr__unedited" transform={`translate(0, ${top - 2.3 * em})`}><line x1={0} x2={1.7 * em} y1={-0.3 * em} y2={-0.3 * em} /><text x={2.1 * em}>Unedited: {field.unedited.hits}</text></g>}
           <g className="gr__unedited" style={{ transform: `translateY(${ref2}px)` }}>
             <line x1={left} x2={right} />
             {wide ? <><text x={right + 10} y={-0.25 * em}>Unedited model</text><text x={right + 10} y={0.95 * em}>{field.unedited.hits} correct</text></>

@@ -3,7 +3,7 @@ import { Fig, fmt, Seg, type Explanation } from "../../chart";
 import type { FigureView, ViewProps } from "../views";
 import { Pair, PairTable } from "./Pair";
 import { Scale } from "./Scale";
-import { ARM, half, headline, meaning, modelOf, pairOf, result, sameAnswer, useChosen, type Chosen, type SetId } from "./state";
+import { ARM, half, headline, meaning, modelOf, pairOf, result, sameAnswer, useChosen, type Chosen, type See, type SetId } from "./state";
 import { encode, split, type Arm } from "./swaps";
 import { Tiles } from "./Tiles";
 import "./swap.css";
@@ -29,7 +29,7 @@ function explain(c: Chosen): Explanation {
   const { study, side } = c, t = side.totals, { answers, targets } = pairOf(c, c.at);
   return {
     shows: <>The {study.run.prompts.length} prompts form {study.pairs.length} pairs. The two prompts of a pair differ in one clue and have different targets. The study marks the model’s two answers twice, first against the matched targets and then with the two targets swapped. The model is not run again, and its answers do not change.</>,
-    read: <>An answer is correct when it is the same as the target beside it. In the squares, the first number is the count against the matched targets and the second is the count against the swapped targets. In the chart, the distance between the two marks of a model is larger when its answers depend more on the clue that changes.</>,
+    read: <>An answer is correct when it is the same as the target beside it. Under “Show all pairs”, the first number of a square is the count against the matched targets and the second is the count against the swapped targets. In the chart, the bar between the two marks of a model is longer when its answers depend more on the clue that changes.</>,
     example: <>For the targets {targets[0]} and {targets[1]}, the model answered {answers[0]} and {answers[1]}. That is {side.orders[c.at].kept} correct against the matched targets and {side.orders[c.at].swapped} against the swapped targets. Over all pairs the counts are {t.matched} and {t.swapped}.</>,
     care: <>A low count against the swapped targets is not a fault of the model. An answer that is correct for its own prompt is always incorrect for the other prompt. The largest total chooses the better marking for each pair after seeing the answers, so it is a limit and could not be used as a method.</>,
   };
@@ -50,7 +50,7 @@ function Method({ f: { c, show } }: { f: Figure }) {
       </section>
       <section>
         <h3>Why the answers are marked twice</h3>
-        <p>A model can be correct without using the clue that changes. {twin && <>For the pair <button type="button" onClick={() => show(same)}>{twin.targets.join(" and ")}</button>, the model{c.arm === "doubled" ? " after doubling" : ""} answered {twin.answers[0]} to both prompts. One of these answers is correct, with matched or with swapped targets. </>}If the model gave one answer to both prompts of every pair, the two counts would be equal. Their difference therefore measures how far the answers depend on the clue that changes.</p>
+        <p>A model can be correct without using the clue that changes. {twin && <>For the pair <button type="button" onClick={() => show(same)}>{twin.targets.join(" and ")}</button>, the clues are <i>{twin.a.prompt.clues.join(", ")}</i> and <i>{twin.b.prompt.clues.join(", ")}</i>. The model{c.arm === "doubled" ? " after doubling" : ""} answered {twin.answers[0]} to both prompts. One of these answers is correct, with matched or with swapped targets. </>}If the model gave one answer to both prompts of every pair, the two counts would be equal. Their difference therefore measures how far the answers depend on the clue that changes.</p>
       </section>
       <section>
         <h3>The edit</h3>
@@ -67,20 +67,19 @@ function Method({ f: { c, show } }: { f: Figure }) {
 function Random({ c }: { c: Chosen }) {
   const { M, R, B } = split(c.study), { unedited: u, doubled: d } = c.study, f = (x: number) => (Number.isInteger(x) ? fmt(x, 0, true) : fmt(x, 1, true));
   return (
-    <p className="sw-random">
-      The bars show the chance of each total when a coin decides, for each pair, whether its targets are swapped (<b>random assignment</b>). The average total is halfway between the matched and the swapped count. The <b>matching benefit</b> is the matched count minus this average: {half(u.totals.benefit)} for the unedited model and {half(d.totals.benefit)} after doubling.
-      {" "}Doubling changed the matched count by {f(M)} <small>(ΔM)</small>. This is the change of {f(R)} in the average under random assignment <small>(ΔR)</small> plus the change of {f(B)} in the matching benefit <small>(ΔB)</small>.
-    </p>
+    <div className="sw-random"><h3>A coin toss for each pair</h3><p>
+      In <b>random assignment</b>, the toss of a coin decides for each pair whether its targets are swapped. The bars in the chart show the chance of each total. The average total is halfway between the matched and the swapped count. The <b>matching benefit</b> is the matched count minus this average: {half(u.totals.benefit)} for the unedited model and {half(d.totals.benefit)} after doubling.
+    </p><p>Doubling changed the matched count by {f(M)} <small>(ΔM)</small>. This is the change of {f(R)} in the average under random assignment <small>(ΔR)</small> plus the change of {f(B)} in the matching benefit <small>(ΔB)</small>.</p></div>
   );
 }
 
-function Totals({ f: { c, set } }: { f: Figure }) {
+const Totals = ({ c }: { c: Chosen }) => <section className="sw-totals"><h3>Correct answers of the model before and after doubling</h3><Scale c={c} /></section>;
+
+function Side({ f: { c, set, press, flips } }: { f: Figure }) {
   return (
-    <section className="sw-totals">
-      <header><h3>Correct answers of the model before and after doubling</h3>
-        <button type="button" className="control" aria-pressed={c.random} onClick={() => set({ see: c.random ? undefined : "random" })}>Random assignment</button></header>
-      <Scale c={c} />
-      {c.random && <Random c={c} />}
+    <section className="sw-side">
+      <Seg<See> label="Shown beside the pair" shown={false} value={c.see} options={[{ id: "pair", label: "This pair" }, { id: "pairs", label: `Show all ${c.study.pairs.length} pairs` }, { id: "random", label: "Swap by coin toss" }]} onChange={(see) => set({ see: see === "pair" ? undefined : see })} />
+      {c.see === "pair" ? <div><h3>This pair before and after doubling</h3><PairTable c={c} /></div> : c.see === "pairs" ? <Tiles c={c} onPress={press} onFlips={flips} /> : <Random c={c} />}
     </section>
   );
 }
@@ -92,11 +91,11 @@ function Page(props: ViewProps) {
       <Method f={f} />
       <Fig title={<span className="finding">{headline(c)}</span>} sub={meaning(c)} explain={explain(c)}>
         <div className="sw__controls">{f.prompts}{f.model}</div>
-        <div className="sw__grid">
-          <section><h3>One pair of prompts</h3><Pair c={c} onSwap={f.swap} /><PairTable c={c} /></section>
-          <section><h3>All {c.study.pairs.length} pairs: {c.total} correct answers</h3><Tiles c={c} onPress={f.press} onFlips={f.flips} /></section>
+        <div className="sw__grid" data-see={c.see}>
+          <Pair c={c} onSwap={f.swap} />
+          <Side f={f} />
+          <Totals c={c} />
         </div>
-        <Totals f={f} />
       </Fig>
     </div>
   );
@@ -107,10 +106,11 @@ function Panel(props: ViewProps) {
   return (
     <div className="sw sw--panel">
       <Fig title={<span className="finding">{headline(c)}</span>} explain={explain(c)}
-        sub={`The two prompts of a pair differ in one clue. The study marks the model’s answers against their own targets, then with the two targets of each pair swapped. ${meaning(c)}`}>
+        sub="Matched: each answer is marked against the target of its own prompt. Swapped: it is marked against the target of the paired prompt.">
         <div className="sw__controls">{f.prompts}{f.model}</div>
         <Pair c={c} onSwap={f.swap} />
-        <Totals f={f} />
+        <Side f={f} />
+        <Totals c={c} />
       </Fig>
     </div>
   );

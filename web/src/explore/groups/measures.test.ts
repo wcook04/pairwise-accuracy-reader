@@ -5,6 +5,7 @@ import type { HeadGroups } from "../../study/load";
 import type { Run } from "../../study/score";
 import { against, fieldOf, SELECTED } from "./measures";
 import { layersOf } from "./HeadMap";
+import { inText, nameOf } from "./state";
 
 const load = <T,>(file: string): T => JSON.parse(readFileSync(new URL(`../../../public/data/${file}`, import.meta.url), "utf8")) as T;
 const big = load<Run>("run-new4b.json"), small = load<Run>("run-new17b.json");
@@ -14,6 +15,11 @@ describe("the twenty groups", () => {
   it("190 comparisons", () => {
     expect(fieldOf(big, false).tally).toEqual({ more: 129, fewer: 47, same: 14 });
     expect(fieldOf(small, false).tally).toEqual({ more: 148, fewer: 25, same: 17 });
+  });
+  it("the margins as measured (Table S7), with the selected group first in both models", () => {
+    const [b, s] = [fieldOf(big, true), fieldOf(small, true)];
+    expect([b.unedited.margin, b.groups[0].margin, s.unedited.margin, s.groups[0].margin].map((x) => x.toFixed(2))).toEqual(["4.08", "5.59", "0.47", "1.26"]);
+    expect([b.groups[0].arm, s.groups[0].arm]).toEqual([SELECTED, SELECTED]);
   });
   it("the selected group in 4B: first by margin, thirteenth by hits, fifth by wins, 12 controls above it", () => {
     const g = selected(big);
@@ -41,4 +47,8 @@ describe("the twenty groups", () => {
       for (const control of Object.values(set.controls)) expect(count(control)).toEqual(count(set.selected));
     }
   });
+});
+
+it("names a group once, at the start of a sentence and within it", () => {
+  expect([nameOf("ctrl_53014"), inText("ctrl_53014"), inText(SELECTED)]).toEqual(["Control group 14", "control group 14", "the selected group"]);
 });

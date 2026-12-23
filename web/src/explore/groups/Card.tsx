@@ -2,14 +2,13 @@
 import { fmt } from "../../chart";
 import { toFigure } from "../../router";
 import { rowsOf } from "../../study/score";
-import { count, cap, digitsOf, placeWords, type Chosen } from "./state";
+import { count, cap, digitsOf, nameOf, placeWords, type Chosen } from "./state";
 
 export function Facts({ c }: { c: Chosen }) {
   const { g, field: { unedited: u } } = c, d = digitsOf(c);
   const rows = [
     ["Pairwise margin, nats", fmt(u.margin, d), fmt(g.margin, d), g.places.margin],
     ["Correct answers (top-1)", u.hits, g.hits, g.places.hits],
-    ["Pairwise wins (target above rival)", u.wins, g.wins, g.places.wins],
   ] as const;
   return (
     <table className="gr__table">
@@ -43,13 +42,14 @@ export function Changes({ c }: { c: Chosen }) {
   const s = (n: number) => (n === 1 ? "" : "s"), [up, down] = [g.gained.length, g.lost.length];
   return (
     <div className="gr__changes">
-      <p>{up + down} of the {c.field.n} prompts changed between correct and incorrect. Each line gives the clues and the model’s answer before and after doubling. The <em>target</em> is blue.</p>
+      <p>{up + down} of the {c.field.n} prompts changed between correct and incorrect. The <em>target</em> is blue.</p>
+      <p className="gr__heads"><span>Clues</span><span>Answer before → answer after</span></p>
       {list(`${cap(count(up))} answer${s(up)} became correct`, "+", g.gained)}
       {list(`${cap(count(down))} answer${s(down)} became incorrect`, "−", g.lost)}
     </div>
   );
 }
 
-export const Card = ({ c }: { c: Chosen }) => <div className="gr__card"><Facts c={c} /><Changes c={c} /></div>;
-/** Beside the paper there is room for the three measures alone. */
-export const Short = ({ c }: { c: Chosen }) => <div className="gr__card"><Facts c={c} /><p className="gr__note">After doubling, {count(c.g.gained.length)} answer{c.g.gained.length === 1 ? "" : "s"} became correct and {count(c.g.lost.length)} became incorrect.</p></div>;
+export const Card = ({ c }: { c: Chosen }) => <div className="gr__card"><h3>{nameOf(c.g.arm)}</h3><Facts c={c} /><Changes c={c} /></div>;
+/** Beside the paper there is room for the two measures alone. */
+export const Short = ({ c }: { c: Chosen }) => <div className="gr__card"><h3>{nameOf(c.g.arm)}</h3><Facts c={c} /><p className="gr__note">After doubling, {count(c.g.gained.length)} answer{c.g.gained.length === 1 ? "" : "s"} became correct and {count(c.g.lost.length)} became incorrect.</p></div>;
