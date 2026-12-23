@@ -31,7 +31,7 @@ export function Overview() {
     <div className="over">
       <header className="over__top">
         <h1>{PAPER}</h1>
-        <p>Researchers change parts of a language model to find out what those parts do. They often judge a change by comparing the probabilities of two words. In this paper from December 2026, Will Cook tested a change in a guessing game. It made the correct word more probable compared with one wrong word, and the model gave fewer correct guesses. This page explains the study in nine short steps.</p>
+        <p>Researchers change parts of a language model to find out what those parts do. They often judge a change by comparing the probabilities of two words. In this paper from December 2026, Will Cook multiplied the outputs of eight components of a model by two, and tested the model on a guessing game. The correct word became more probable compared with one wrong word, but the model gave fewer correct guesses. This page explains the study in nine short steps.</p>
       </header>
       <Step n={1} title="The game" scene={<Round data={o.round[0]} />}>
         <p className="step__note">Any player can be the Chameleon, and three to eight people can play. In the full game the Chameleon also has to say a clue, and the players then vote on who the Chameleon is. The study uses only the model’s guess, and its clues were written for the study. <a href={RULES}>Rules from the publisher (PDF)</a></p>

@@ -54,7 +54,7 @@ function steps(f: Figure, show: Shown): Step[] {
     task, measured,
     { name: "Intervention", says: <>The model works through {layers} layers in order, each with {perLayer} <b>attention heads</b>. A head reads the running result and adds its output to it. The study tested {TRIED} heads beforehand and chose the eight that had the largest effect on the model’s answers. Four are in layers {span("early")} and four in layers {span("late")}. <b>Doubling</b> a head multiplies its output by 2. <b>Zeroing</b> a head multiplies its output by 0.</> },
     { name: "Result", says: <>Doubling all eight raised the mean margin by {fmt(gain.eight, 3)} nats. Doubling the earlier four alone raised it by {fmt(gain.early, 3)}, which is {percent(share)} of that, and the later four alone by {fmt(gain.late, 3)}.</> },
-    { name: "Interpretation", says: <>Most of the increase comes from the earlier four heads, so the margin helps to find which heads have an effect. The largest margin did not come with the most correct answers: with all eight doubled {f.four[3].hits} of {base.rows.length} answers were correct, and with the earlier four doubled {f.four[2].hits}.</> },
+    { name: "Interpretation", says: <>Doubling the earlier four alone gave {percent(share)} of the increase, so of the eight heads these change the margin the most. The largest margin did not come with the most correct answers: with all eight doubled {f.four[3].hits} of {base.rows.length} answers were correct, and with the earlier four doubled {f.four[2].hits}.</> },
   ];
 }
 function finding({ now, base, own }: Figure) {

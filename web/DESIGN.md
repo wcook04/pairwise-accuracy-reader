@@ -78,6 +78,8 @@ This replaces any earlier instruction about words. The site explains. It never a
    definitions, each with the paper it comes from, are in `public/data/glossary.json`. A page’s wording agrees with that file.
 4. **Assume nothing.** The reader has not seen another page, the paper, or any paper. Order: the task, one example worked in full with its names and numbers, what
    was measured, what was changed, what happened, what it means. No step is skipped because it seems obvious.
+   **Name the quantity and its two values, never the position of a mark.** No: “Oxygen went above it.” Yes: “The probability of Oxygen rose from 30% to 59%.”
+   No: “has an effect”, “hardly changes”, “helps”. Yes: what was counted or measured, and the number.
 5. **Say why each measurement was made** in one sentence before showing it.
    **And end by saying what the result means.** Every step of the overview has a last sentence that says what follows from the result, what it cannot show, or what the
    next step tests because of it. A before-and-after table or a ranking shows it. A figure ends on “Interpretation”. State it as a fact with its numbers, never as a hook.

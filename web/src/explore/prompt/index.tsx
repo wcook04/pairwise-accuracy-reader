@@ -87,16 +87,16 @@ function Change({ s, panel }: { s: State; panel?: boolean }) {
   const options: Option<string>[] = [{ id: "zeroed", label: "Multiplied by 0" }, { id: "unedited", label: "Unchanged" }, { id: "doubled", label: "Multiplied by 2" }];
   if (!usual) options.push({ id: s.arm, label: `${capital(s.change.heads.replace(/^the (eight heads of )?/, ""))} ${s.change.done}` });
   const second = [before.top, row.top, row.ri].find((i) => i !== row.ti)!;
-  const went = (i: number) => pct(p0[i]) === pct(p[i]) ? <>stayed at {pct(p[i])}</> : <>went from {pct(p0[i])} to {pct(p[i])}</>;
+  const went = (i: number) => pct(p0[i]) === pct(p[i]) ? <>stayed at {pct(p[i])}</> : <>{p[i] > p0[i] ? "rose" : "fell"} from {pct(p0[i])} to {pct(p[i])}</>;
   const test = (was: boolean, is: boolean) => was === is ? `still ${is ? "passes" : "fails"}` : is ? "failed before and now passes" : "passed before and now fails";
   return (
     <section className="change" aria-label="The change to the model">
-      {!panel && <p>The study changed the model to see whether it would answer better. It took eight of the model’s {(size.layers * size.heads).toLocaleString("en-GB")} <b>attention heads</b>, components that each add a list of numbers to the model’s running calculation, and multiplied their outputs by two, which is called <b>doubling</b>. It also tried multiplying them by zero, called <b>zeroing</b>.
+      {!panel && <p>The study changed the model to see whether it would give more correct answers. It took eight of the model’s {(size.layers * size.heads).toLocaleString("en-GB")} <b>attention heads</b>, components that each add a list of numbers to the model’s running calculation, and multiplied their outputs by two, which is called <b>doubling</b>. It also tried multiplying them by zero, called <b>zeroing</b>.
         {s.arm.startsWith("ctrl_") ? <> The setting shown doubles a control group, eight heads drawn from the same layers, for comparison.</> : !usual && <> The setting shown changes {s.change.heads} only.</>}</p>}
       <div>
         <Seg label="Outputs of the eight heads" value={s.arm} options={options} onChange={s.setArm} />
         <p aria-live="polite">{s.edited
-          ? <><Name part="target">{prompt.target}</Name> {went(row.ti)}, and <Name part={partOf(s)(second)}>{prompt.names[second]}</Name> {went(second)}. The pairwise test {test(before.win, row.win)}. The top‑1 test {test(before.hit, row.hit)}.</>
+          ? <>The probability of <Name part="target">{prompt.target}</Name> {went(row.ti)}, and that of <Name part={partOf(s)(second)}>{prompt.names[second]}</Name> {went(second)}. The pairwise test {test(before.win, row.win)}. The top‑1 test {test(before.hit, row.hit)}.</>
           : <>The probabilities shown are those of the model with nothing changed.</>}</p>
       </div>
     </section>

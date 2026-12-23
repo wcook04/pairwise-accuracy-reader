@@ -21,13 +21,13 @@ export function Marking({ round: [a, b], film, rounds }: { round: Overview["roun
   const guess = best(film.names, film.before), at = (n: string) => percent(film.before[film.names.indexOf(n)], 0), [TOP, OTHER, PAIR, WHY, CHANCE] = [1, 2, 3, 4, 5], all = rounds.hits.before.length, top = count(rounds.hits.before), above = count(rounds.wins.before);
   const beats: Beat[] = [
     { says: `This is the same round. The model’s guess is ${guess}, the word with the highest probability.`, ms: 4800 },
-    { says: `One way to score it: is the secret word at the top? ${a.target} is second, so the guess is wrong.`, ms: 5400 },
-    { says: `Another way: ignore ${guess}, and compare the secret word with one chosen word. Here that is ${b.target}, called the rival.`, ms: 6000 },
-    { says: `${a.target} has ${at(a.target)} and ${b.target} has ${at(b.target)}. The secret word is higher, so this counts as correct.`, ms: 5600 },
+    { says: `One way to score it: does the secret word have the highest probability? ${a.target} has the second‑highest, so the guess is wrong.`, ms: 5400 },
+    { says: `Another way: ignore ${guess}, and compare the probabilities of the secret word and one chosen word. Here that is ${b.target}, called the rival.`, ms: 6000 },
+    { says: `${a.target} has ${at(a.target)} and ${b.target} has ${at(b.target)}. The secret word is more probable than its rival, so this counts as correct.`, ms: 5600 },
     { says: `The study does not pick the rival after seeing the guess. It is the secret word of a paired round, where the first clue is ${b.clues[0]} in place of ${a.clues[0]}.`, ms: 7000 },
-    { says: "The model is not told the secret word, and only the scoring uses it. The second way is still much easier: random guesses would be correct in half of the rounds. The first way, they would be correct in 1 of 16.", ms: 9000 },
+    { says: "The model is not told the secret word, and only the scoring uses it. The second way is still much easier: random guesses would be scored correct in half of the rounds. The first way, they would be scored correct in 1 of 16.", ms: 9000 },
     { says: "So the same round is scored wrong the first way and correct the second way.", ms: 5000 },
-    { says: "Studies of language models often compare two words, as in the second way. It cannot show whether the guess itself is correct, so this study uses both ways.", ms: 0 },
+    { says: "Studies of language models often compare two words, as in the second way. That does not show whether the model’s guess is correct, so this study uses both ways.", ms: 0 },
   ];
   return (
     <Scene kind="marking" beats={beats}>{(beat) => {
@@ -37,8 +37,8 @@ export function Marking({ round: [a, b], film, rounds }: { round: Overview["roun
         {beat === CHANCE ? <div className="round__table"><Bars title={`Rounds scored correct, out of ${all} later rounds`} max={all} rows={[{ name: "First way, random guesses", x: all / 16, says: String(all / 16) }, { name: "First way, the model", x: top, says: String(top), after: true }, { name: "Second way, random guesses", x: all / 2, says: String(all / 2) }, { name: "Second way, the model", x: above, says: String(above), after: true }]} /></div> : <div className="round__table" data-waiting={beat === WHY || undefined}>
           <Chances title={LIST} names={film.names} p={film.before} is={{ [a.target]: "target", [guess]: "third", ...(beat >= OTHER && { [b.target]: "rival" as const }) }} label={beat >= OTHER ? [a.target, b.target] : [a.target]} only={beat >= OTHER && beat <= WHY ? [a.target, b.target] : undefined} />
           <div className="marks">
-            {beat >= TOP && <Mark name={<>Is the secret word at the top?<small>top‑1 accuracy</small></>} right={false} />}
-            {beat >= PAIR && beat !== WHY && <Mark name={<>Is it above its rival?<small>pairwise accuracy</small></>} right />}
+            {beat >= TOP && <Mark name={<>Does the secret word have the highest probability?<small>top‑1 accuracy</small></>} right={false} />}
+            {beat >= PAIR && beat !== WHY && <Mark name={<>Is it more probable than its rival?<small>pairwise accuracy</small></>} right />}
           </div>
         </div>}
       </>;
@@ -55,12 +55,12 @@ export function Changing({ cases: { film, element }, looks }: { cases: Overview[
     { says: "Inside are 1,152 small units called attention heads, drawn here as dots.", ms: 4200 },
     { says: "Each head looks back at parts of the text and passes on 128 numbers. This one looks mostly at the clues.", ms: 6400 },
     { says: "This one looks mostly at the sixteen words.", ms: 4000 },
-    { says: "In an earlier test, the study changed the numbers from 42 heads, one head at a time. It picked the eight that had the largest effect on the model’s answers.", ms: 6800 },
+    { says: "In an earlier test, the study copied the numbers of one head from one text into another, for 42 heads in turn. It picked the eight that most raised the probability of the first text’s answer, compared with the second’s.", ms: 9600 },
     { says: "It multiplied the numbers from these eight heads by two. Nothing else in the model was changed.", ms: 5200 },
-    { says: `The same clues go in. Now ${film.target} goes from ${at(film, "before", film.target)} to ${at(film, "after", film.target)}, and the guess is correct.`, ms: 6400 },
+    { says: `The same clues go in. The probability of ${film.target} is now ${at(film, "after", film.target)}, up from ${at(film, "before", film.target)}. It is the highest of the sixteen, so the guess is correct.`, ms: 6400 },
     { says: `Here is another round, with the unchanged model. The secret word is ${element.target}. The model guesses ${was}, which is correct.`, ms: 5800 },
-    { says: `Double the same eight heads, and the model guesses ${now}. The guess is now wrong.`, ms: 5600 },
-    { says: "The same change corrected one round and made another wrong. Two rounds are too few to say whether it helps, so the next step counts the correct guesses in 96.", ms: 0 },
+    { says: `Double the same eight heads. Now ${now} has the highest probability, ${at(element, "after", now)}, and ${element.target} has ${at(element, "after", element.target)}. So the model guesses ${now}, which is wrong.`, ms: 7600 },
+    { says: "The same change corrected one round and made another wrong. Two rounds are too few to say whether doubling gives more correct guesses, so the next step counts them in 96 rounds.", ms: 0 },
   ];
   return (
     <Scene kind="changing" beats={beats}>{(beat) => {
@@ -85,25 +85,26 @@ const Side = ({ card, doubled, name = MODEL }: { card: ReactNode; doubled?: bool
 const nth = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2 && n !== 12 ? "nd" : n % 10 === 3 && n !== 13 ? "rd" : "th"}`;
 export function Many({ cases: { film, element }, rounds, groups }: { cases: Overview["cases"]; rounds: Overview["rounds"]; groups: Overview["groups"] }) {
   const { before, after } = rounds.hits, [selected, ...controls] = groups.points, more = controls.filter((c) => c.hits > selected.hits).length, turned = (to: string) => [...after].filter((c, i) => c === to && before[i] !== to).length;
-  const ratio = (when: "before" | "after") => film[when][film.names.indexOf(film.target)] / film[when][film.names.indexOf(film.rival)], gap = (when: "before" | "after") => element[when][element.names.indexOf(element.target)] / element[when][element.names.indexOf(element.rival)], say = (x: number) => fmt(x, x < 10 ? 1 : 0), [AFTER, ALL, NOW, WHY, OTHERS, MEANS] = [1, 2, 4, 5, 6, 7], tied = controls.some((c) => c.hits === selected.hits);
+  const ratio = (when: "before" | "after") => film[when][film.names.indexOf(film.target)] / film[when][film.names.indexOf(film.rival)], gap = (when: "before" | "after") => element[when][element.names.indexOf(element.target)] / element[when][element.names.indexOf(element.rival)], say = (x: number) => fmt(x, x < 10 ? 1 : 0), third = best(element.names, element.after), big = (x: number) => Math.round(x).toLocaleString("en-GB"), at = (when: "before" | "after", n: string) => { const p = element[when][element.names.indexOf(n)]; return percent(p, p < 0.005 ? 2 : 0); }, [AFTER, ALL, NOW, WHY, RIVAL, OTHERS, MEANS] = [1, 2, 4, 5, 6, 7, 8], tied = controls.some((c) => c.hits === selected.hits);
   const beats: Beat[] = [
-    { says: `The comparison with the rival can also say by how much the secret word is above it. In the unchanged model, ${film.target} was ${say(ratio("before"))} times as probable as ${film.rival}.`, ms: 5600 },
+    { says: `The comparison with the rival can also give a number: how many times as probable the secret word is as its rival. In the unchanged model, ${film.target} was ${say(ratio("before"))} times as probable as ${film.rival}.`, ms: 5600 },
     { says: `With the eight heads doubled, it is ${say(ratio("after"))} times as probable.`, ms: 4400 },
-    { says: `The study then used 96 new rounds. In a typical one, the secret word went from ${times(groups.unedited.D)} to ${times(selected.D)} times as probable as its rival.`, ms: 6400 },
+    { says: `The study then used 96 new rounds. In a typical one, the secret word was ${times(groups.unedited.D)} times as probable as its rival in the unchanged model, and ${times(selected.D)} times with the eight heads doubled.`, ms: 7600 },
     { says: `Now count the correct guesses. The unchanged model is correct in ${count(before)} of the 96 rounds.`, ms: 5800 },
     { says: `With the eight heads doubled, it is correct in ${count(after)} rounds: ${turned("1")} guesses became correct and ${turned("0")} became wrong.`, ms: 6000 },
-    { says: `In the ${element.target} round, the guess became wrong. ${element.target} went from ${say(gap("before"))} to ${say(gap("after"))} times as probable as its rival, ${element.rival}, but a third word, ${best(element.names, element.after)}, went above it.`, ms: 7600 },
-    { says: `The study also doubled 19 other groups of eight heads, picked at random. None raised the secret word as much compared with its rival, but ${more} of them gave more correct guesses than the picked eight.`, ms: 7600 },
-    { says: `This is the paper’s main result. By the comparison with the rival, the picked eight are the best of the twenty groups. By correct guesses, ${more} groups are better, so the two scores choose different heads.`, ms: 0 },
+    { says: `The ${element.target} round is one of the ${turned("0")} that became wrong. The doubling raised the probability of ${third} from ${at("before", third)} to ${at("after", third)}, and lowered that of ${element.target} from ${at("before", element.target)} to ${at("after", element.target)}. ${third} now has the highest probability, so the model guesses ${third}.`, ms: 9600 },
+    { says: `The comparison with the rival does not include ${third}. The probability of the rival, ${element.rival}, fell from ${at("before", element.rival)} to ${at("after", element.rival)}. So ${element.target} is now ${big(gap("after"))} times as probable as its rival, up from ${say(gap("before"))}, in a round where the guess became wrong.`, ms: 10400 },
+    { says: `The study also doubled 19 other groups of eight heads, picked at random. The picked eight made the secret word ${times(selected.D)} times as probable as its rival, the highest number of the twenty groups. But ${more} of the others gave more correct guesses.`, ms: 7600 },
+    { says: `This is the paper’s main result. The picked eight are first of the twenty groups when scored against the rival, and ${tied ? "tied for " : ""}${nth(more + 1)} when scored by correct guesses. A study that chose heads by the first score would pick these eight, although ${more} other groups give more correct guesses.`, ms: 0 },
   ];
   return (
     <Scene kind="many" beats={beats}>{(beat) => <>
-      <Side doubled={beat === AFTER || beat >= NOW} card={beat === ALL ? "before and after" : beat >= OTHERS ? "twenty groups doubled in turn" : beat === AFTER || beat >= NOW ? "eight heads doubled" : "unchanged"} />
+      <Side doubled={beat === AFTER || beat === NOW || beat >= OTHERS} card={beat === ALL || beat === WHY || beat === RIVAL ? "before and after" : beat >= OTHERS ? "twenty groups doubled in turn" : beat === AFTER || beat >= NOW ? "eight heads doubled" : "unchanged"} />
       <div className="round__table">
         {beat <= AFTER ? <Bars key="one" title={`How many times as probable ${film.target} is as ${film.rival}`} max={ratio("after") * 1.4} rows={[{ name: "Unchanged", x: ratio("before"), says: `${say(ratio("before"))} times` }, { name: "Eight heads doubled", ...(beat === AFTER && { x: ratio("after"), says: `${say(ratio("after"))} times` }), after: true }]} />
           : beat === ALL ? <Bars key="all" title="How many times as probable the secret word is as its rival, in a typical round of the 96" max={Math.exp(selected.D) * 1.45} rows={[{ name: "Unchanged", x: Math.exp(groups.unedited.D), says: `${times(groups.unedited.D)} times` }, { name: "Eight heads doubled", x: Math.exp(selected.D), says: `${times(selected.D)} times`, after: true }]} />
           : beat <= NOW ? <><Squares title="Correct guesses, one square for each round" say="Correct guesses" now={beat === NOW ? after : before} was={beat === NOW ? before : undefined} /><Key changes={beat === NOW} /></>
-          : beat === WHY ? <Chances title={`The ${element.target} round, eight heads doubled`} names={element.names} p={element.after} is={{ [element.target]: "target", [element.rival]: "rival", [best(element.names, element.after)]: "third" }} label={[element.target, element.rival]} />
+          : beat === WHY || beat === RIVAL ? <Change title={`Probabilities in the ${element.target} round`} rows={[...(beat === WHY ? [{ name: <span data-is="third">{third}</span>, note: "the guess after doubling", from: at("before", third), to: at("after", third), way: "higher" as const }] : []), { name: <span data-is="target">{element.target}</span>, note: "secret word", from: at("before", element.target), to: at("after", element.target), way: "lower" as const }, ...(beat === RIVAL ? [{ name: <span data-is="rival">{element.rival}</span>, note: "the rival", from: at("before", element.rival), to: at("after", element.rival), way: "lower" as const }, { name: `${element.target} compared with ${element.rival}`, note: "how many times as probable", from: `${say(gap("before"))} times`, to: `${big(gap("after"))} times`, way: "higher" as const }] : [])]} />
           : beat === MEANS ? <Ranks rows={[{ name: "Secret word compared with its rival", place: 1, says: "1st" }, { name: "Correct guesses", place: more + 1, says: `${tied ? "tied for " : ""}${nth(more + 1)}` }]} />
           : <Stacks unedited={groups.unedited.hits} selected={selected.hits} controls={controls.map((c) => c.hits)} />}
       </div>
@@ -127,10 +128,10 @@ export function Which({ heads }: { heads: Overview["heads"] }) {
   const arms = [HEADS, LATE, EARLY, HEADS, EARLY];
   const beats: Beat[] = [
     { says: "This was measured in the first 48 rounds of the study. The model works from left to right: four of the eight heads come earlier, and four come later.", ms: 6800 },
-    { says: "Double only the four later heads. The secret word’s probability hardly changes compared with its rival.", ms: 4800 },
+    { says: `Double only the four later heads. Compared with its rival, the secret word becomes ${times(heads.late)} times as probable as before, which is almost no change.`, ms: 4800 },
     { says: `Double only the four earlier heads. Compared with its rival, the secret word becomes ${times(heads.early)} times as probable as before.`, ms: 5000 },
-    { says: `Double all eight, and the secret word becomes ${times(heads.all)} times as probable as before, compared with its rival. Most of the effect comes from the earlier four.`, ms: 6400 },
-    { says: "So the comparison with the rival shows which of the eight heads have the most effect: the earlier four. A guess can be correct without the clues, so the next step tests whether the guesses depend on them.", ms: 0 },
+    { says: `Double all eight, and the secret word becomes ${times(heads.all)} times as probable as before, compared with its rival. Doubling only the earlier four already made it ${times(heads.early)} times.`, ms: 6400 },
+    { says: "So, of the eight heads, the earlier four change the comparison with the rival the most. A guess can be correct without the clues, so the next step tests whether the guesses depend on them.", ms: 0 },
   ];
   return (
     <Scene kind="which" beats={beats}>{(beat) => {
@@ -150,9 +151,9 @@ export function UsesClue({ round, swap }: { round: Overview["round"]; swap: Over
     { says: `This step checks that the model uses the clues. These two rounds differ in one clue. Suppose that the model ignores that clue and guesses ${b.target} both times.`, ms: 6400 },
     { says: "Then one of its two guesses is correct.", ms: 3600 },
     { says: "Swap the two secret words, and still one is correct. For a model that ignores the clue, the swap makes no difference.", ms: 6000 },
-    { says: `Now the real guesses. In the 96 rounds, ${swap.before.matched} are correct. Keep the guesses and swap the secret words, and only ${swap.before.swapped} are. So the model often uses the clue.`, ms: 7200 },
-    { says: `With the eight heads doubled, it is ${swap.after.matched} and ${swap.after.swapped}. The model still often uses the clue.`, ms: 5800 },
-    { says: `The difference between the two counts rose from ${apart(swap.before)} to ${apart(swap.after)}, and two fewer guesses are correct. A larger difference therefore does not mean more correct guesses, so the paper reports both.`, ms: 0 },
+    { says: `Now the real guesses. In the 96 rounds, ${swap.before.matched} are correct. Keep the guesses and swap the secret words, and ${swap.before.swapped} are. A model that ignored the clue would have the same count both times, so this model uses the clue in many rounds.`, ms: 9600 },
+    { says: `With the eight heads doubled, ${swap.after.matched} are correct, and ${swap.after.swapped} after the swap. The model still uses the clue in many rounds.`, ms: 5800 },
+    { says: `The difference between the two counts rose from ${apart(swap.before)} to ${apart(swap.after)}, but the number of correct guesses fell from ${swap.before.matched} to ${swap.after.matched}. A larger difference therefore does not mean more correct guesses, so the paper reports both.`, ms: 0 },
   ];
   return (
     <Scene kind="clue" beats={beats}>{(beat) => {
@@ -191,11 +192,11 @@ export function Scaling({ film, groups }: { film: Overview["cases"]["film"]; gro
   const ratio = (p: readonly number[]) => fmt(p[film.names.indexOf(film.target)] / p[film.names.indexOf(film.rival)], 1), most = Math.max(...controls.map((c) => c.scaled));
   const beats: Beat[] = [
     { says: `Here is the ${film.target} round again, in the unchanged model. ${film.target} is ${ratio(film.before)} times as probable as its rival, ${film.rival}.`, ms: 5600 },
-    { says: "Now square every probability, and scale them to add up to 100% again. The probabilities are now further apart, and their order is the same.", ms: 6000 },
+    { says: "Now square every probability, and scale them to add up to 100% again. The highest probabilities rise and the lowest ones fall, and their order stays the same.", ms: 6000 },
     { says: `${film.target} is now ${ratio(after)} times as probable as its rival.`, ms: 4200 },
-    { says: `But ${guess} is still at the top, so the guess is still ${guess}. The ratio to the rival is larger, and the guess is the same.`, ms: 6400 },
-    { says: "The study allowed for this. It evened out the probabilities of each version of the model until they fitted the correct answers best. After that, the picked eight still raised the secret word the most compared with its rival.", ms: 9600 },
-    { says: "So spreading the probabilities apart does not explain all of the increase. The eight heads make the secret word more probable compared with its rival, and the model still gives fewer correct guesses.", ms: 0 },
+    { says: `But ${guess} still has the highest probability, so the guess is still ${guess}. ${film.target} became more probable compared with its rival, and the guess did not change.`, ms: 6400 },
+    { says: `The study allowed for this. It evened out the probabilities of each version of the model, by the amount that fitted the correct answers best. After that, the picked eight still gave the highest number of the twenty groups: the secret word was ${times(selected.scaled)} times as probable as its rival.`, ms: 11000 },
+    { says: "So the calculation shown here, which raises high probabilities and lowers low ones, does not explain all of the increase in this comparison. Doubling the eight heads makes the secret word more probable compared with its rival, and the model still gives fewer correct guesses.", ms: 0 },
   ];
   return (
     <Scene kind="scaling" beats={beats}>{(beat) => <>
@@ -221,9 +222,9 @@ export function Betting({ bets }: { bets: Overview["bets"] }) {
     { says: `Now suppose that a wrong guess pays 3 points. Then ${example.best[1]} pays most, because of its larger prize.`, ms: 5600 },
     { says: `The model guesses ${example.before[0]} in both cases, although only 2 of the 100 tickets say Fish.`, ms: 5000 },
     { says: `The study then multiplied the numbers from one attention head by zero. It is a different head from the eight. Now the model guesses ${example.after[0]} in both cases.`, ms: 6800 },
-    { says: `The study used 72 pairs of rounds. In each pair, only the payment for a wrong guess differs. With that head at zero, the model earns more on average.`, ms: 6800 },
-    { says: `But in ${same} of the 72 pairs it makes the same guess in both rounds, although the best guess is different.`, ms: 6000 },
-    { says: `The average payment rose because the model stopped guessing Fish. Both guesses of a pair are the best ones in only ${after.optimal} of 72 pairs, so a higher payment does not show that the model takes the payments into account.`, ms: 0 },
+    { says: `The study used 72 pairs of rounds. In each pair, only the payment for a wrong guess differs. With that head at zero, the average payment for a guess rises from ${fmt(before.paid)} to ${fmt(after.paid)} points.`, ms: 6800 },
+    { says: `But in ${same} of the 72 pairs it makes the same guess in both rounds, although the guess that pays most on average is different.`, ms: 6000 },
+    { says: `The average payment rose because the model stopped guessing Fish. The model gives the guess that pays most in both rounds of a pair in only ${after.optimal} of the 72 pairs, so a higher payment does not show that the model takes the payments into account.`, ms: 0 },
   ];
   return (
     <Scene kind="betting" beats={beats}>{(beat) => {
@@ -257,8 +258,8 @@ export function Advice({ rounds, changed, groups }: { rounds: Overview["rounds"]
   const both = (from: number, to: number, a: string, b: string) => [{ name: "Secret word compared with its rival", note: "how many times as probable, in a typical round", from: `${times(from)} times`, to: `${times(to)} times`, way: "higher" as const }, { name: "Correct guesses", note: "out of 96", from: count(a), to: count(b), way: count(b) > count(a) ? "higher" as const : "lower" as const }];
   const { hits, wins, small } = rounds, [TOP, FIXED, BROKEN, SMALL, MEANS] = [1, 2, 3, 4, 5];
   const beats: Beat[] = [
-    { says: `The doubling made the secret word more probable compared with its rival, on average. The yes‑or‑no score from step 2 did not change: the secret word is above its rival in ${count(wins.before)} of the 96 rounds before, and in ${count(wins.after)} after.`, ms: 7200 },
-    { says: `The paper recommends that a report also says how often the guess is correct. That is ${count(hits.before)} before, and ${count(hits.after)} after.`, ms: 6000 },
+    { says: `The doubling made the secret word more probable compared with its rival, on average. The yes‑or‑no score from step 2 did not change: the secret word is more probable than its rival in ${count(wins.before)} of the 96 rounds before the doubling, and in ${count(wins.after)} after.`, ms: 7200 },
+    { says: `The paper recommends that a report also says how often the guess is correct. Here that is ${count(hits.before)} rounds before the doubling, and ${count(hits.after)} after.`, ms: 6000 },
     { says: `It should say how many guesses the change made correct. Here there are ${changed.corrected}.`, ms: 4600 },
     { says: `It should also say how many guesses the change made wrong. Here there are ${changed.errors}.`, ms: 4600 },
     { says: `In a smaller model, Qwen3‑1.7B, doubling eight heads gave more correct guesses: ${count(small.after)}, up from ${count(small.before)}. The study tested only these two models.`, ms: 6400 },
@@ -272,14 +273,14 @@ export function Advice({ rounds, changed, groups }: { rounds: Overview["rounds"]
         <div className="advice seat" data-model="">
           <Player model pose="speak" />
           <div><h3>The report<small>{less ? "Qwen3‑1.7B" : MODEL}, eight heads doubled</small></h3><ol>
-            {!less && <li data-on="">Secret word above its rival<b>{count(wins.before)} → {count(wins.after)}</b></li>}
+            {!less && <li data-on="">Secret word more probable than its rival<b>{count(wins.before)} → {count(wins.after)}</b></li>}
             <li data-on={beat >= TOP || undefined}>Correct guesses<b>{beat >= TOP && <>{count(g.before)} → {count(g.after)}</>}</b></li>
             <li data-on={beat >= FIXED || undefined}>Guesses that became correct<b>{beat >= FIXED && turned("1")}</b></li>
             <li data-on={beat >= BROKEN || undefined}>Guesses that became wrong<b>{beat >= BROKEN && turned("0")}</b></li>
           </ol></div>
         </div>
         <div className="round__table">
-          {beat === 0 ? <><Squares title="Secret word above its rival, one square for each round" say="Rounds where the secret word is more probable than its rival" now={wins.after} /><p className="key"><span><i data-in="" />above its rival</span><span><i />below its rival</span></p></>
+          {beat === 0 ? <><Squares title="Secret word more probable than its rival, one square for each round" say="Rounds where the secret word is more probable than its rival" now={wins.after} /><p className="key"><span><i data-in="" />more probable than its rival</span><span><i />less probable than its rival</span></p></>
             : <><Squares title={`Correct guesses${less ? ", Qwen3‑1.7B" : ""}, one square for each round`} say="Correct guesses" now={g.after} was={g.before} show={beat === FIXED ? "gained" : beat === BROKEN ? "lost" : undefined} /><Key changes /></>}
         </div>
       </>;
