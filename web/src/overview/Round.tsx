@@ -10,11 +10,13 @@ import "./round.css";
 
 type Data = Overview["round"][number];
 const CARDS = 1, DICE = 2, SECRET = 3, CLUES = 4, MODEL = 5, GUESS = 6, WRONG = 7;
+/** Milliseconds from the roll until the square is lit. */
+const FOUND = 1700;
 const beats = (target: string, guess: string): readonly { says: string; ms: number }[] => [
   { says: "The Chameleon is a party game. There are sixteen words on the table, and one of them is the secret word.", ms: 4600 },
   { says: "Three players get a code card. The fourth player is the Chameleon and gets no code card.", ms: 4600 },
-  { says: `Two dice are rolled. The code card says that this roll means square ${SQUARE}.`, ms: 4800 },
-  { says: `${SQUARE} is ${target}, so three players know the secret word. The Chameleon does not.`, ms: 4800 },
+  { says: `Two dice are rolled. The code card says that this roll means square ${SQUARE}, which is ${target}.`, ms: 6400 },
+  { says: "Three players now know the secret word. The Chameleon does not.", ms: 4000 },
   { says: `Each of the three gives a clue, one word about ${target}.`, ms: 5000 },
   { says: "The Chameleon has to guess the secret word from the clues. In this study, the Chameleon is a language model called Qwen3‑4B.", ms: 5200 },
   { says: `The model gives each film a probability. ${guess} has the highest, so ${guess} is its guess.`, ms: 5400 },
@@ -34,7 +36,7 @@ function fly(stage: HTMLElement, words: string, from: Element, to: Element, wait
 
 export function Round({ data: { names, clues, target, p } }: { data: Data }) {
   const top = p.indexOf(Math.max(...p)), guess = names[top], steps = beats(target, guess), last = steps.length - 1;
-  const [beat, setBeat] = useState(0), [playing, setPlaying] = useState(false), stage = useRef<HTMLDivElement>(null), before = useRef(0);
+  const [beat, setBeat] = useState(0), [read, setRead] = useState(false), [playing, setPlaying] = useState(false), stage = useRef<HTMLDivElement>(null), before = useRef(0);
 
   useEffect(() => {
     const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); if (!reducedMotion()) setPlaying(true); } }, { threshold: 0.6 });
@@ -58,13 +60,21 @@ export function Round({ data: { names, clues, target, p } }: { data: Data }) {
       ends.push(() => deal.cancel());
     });
     const square = all(".round__word");
-    if (beat === SECRET) all(".seat__code").forEach((code) => ends.push(fly(box, SQUARE, code, square[names.indexOf(target)])));
+    if (beat === DICE) all(".seat__card:not([data-chameleon])").forEach((card) => ends.push(fly(box, target, square[names.indexOf(target)], card, FOUND)));
     if (beat === GUESS) ends.push(fly(box, guess, square[top], all(".seat__says")[3], 1500));
     return () => ends.forEach((end) => end?.());
   }, [beat, guess, names, target, top]);
 
+  // The dice land, the square lights up, and its word reaches the three cards, which then name it.
+  useEffect(() => {
+    if (beat !== DICE || reducedMotion()) return;
+    const timer = setTimeout(() => setRead(true), FOUND + 800);
+    return () => { clearTimeout(timer); setRead(false); };
+  }, [beat]);
+  const known = beat > DICE || (beat === DICE && (read || reducedMotion()));
+
   const go = (to: number) => { setPlaying(false); setBeat(to); };
-  const says = (i: number): string => i === 3 ? (beat >= GUESS ? guess : beat >= SECRET ? "?" : "") : beat >= CLUES ? clues[i] : beat === SECRET ? target : "";
+  const says = (i: number): string => i === 3 ? (beat >= GUESS ? guess : beat >= SECRET ? "?" : "") : beat >= CLUES ? clues[i] : "";
   const pose = (i: number): PoseName => beat === CLUES && i < 3 ? "speak" : i === 3 && beat >= GUESS ? "speak" : beat >= DICE ? "look" : "idle";
   return (
     <div className="round" ref={stage} data-beat={beat}>
@@ -74,10 +84,10 @@ export function Round({ data: { names, clues, target, p } }: { data: Data }) {
           const words = says(i);
           return (
             <div key={i} className="seat" data-model={i === 3 || undefined} style={{ "--i": i } as React.CSSProperties}>
-              <span className="seat__says" data-shown={words !== "" || undefined} data-thought={beat === SECRET || (i === 3 && beat < GUESS) || undefined} data-wrong={(i === 3 && beat >= WRONG) || undefined}><span key={words}>{words}</span></span>
+              <span className="seat__says" data-shown={words !== "" || undefined} data-thought={(i === 3 && beat < GUESS) || undefined} data-wrong={(i === 3 && beat >= WRONG) || undefined}><span key={words}>{words}</span></span>
               <Player model={i === 3} pose={pose(i)} />
               <b className="seat__name">{name}</b>
-              <span className="seat__card" data-shown={beat >= CARDS || undefined} data-chameleon={i === 3 || undefined}>{i === 3 ? "Chameleon" : <>Code card<span className="seat__code" data-shown={beat >= DICE || undefined}>{ROLL.join(", ")} → {SQUARE}</span></>}</span>
+              <span className="seat__card" data-shown={beat >= CARDS || undefined} data-chameleon={i === 3 || undefined}>{i === 3 ? "Chameleon" : known ? <>Secret word<b className="seat__secret">{target}</b></> : "Code card"}</span>
             </div>
           );
         })}
@@ -87,7 +97,7 @@ export function Round({ data: { names, clues, target, p } }: { data: Data }) {
         <div className="round__board">
           {COLUMNS.map((c) => <span key={c} className="round__edge" data-on={beat === DICE && c === SQUARE[0] || undefined}>{c}</span>)}
           {names.map((name, i) => {
-            const secret = beat >= SECRET && name === target, chosen = beat >= GUESS && i === top;
+            const secret = beat >= DICE && name === target, chosen = beat >= GUESS && i === top;
             return [
               i % 4 === 0 && <span key={`row-${i}`} className="round__edge round__edge--row" data-on={beat === DICE && String(i / 4 + 1) === SQUARE[1] || undefined}>{i / 4 + 1}</span>,
               <span key={name} className="round__word" data-secret={secret || undefined} data-guess={chosen || undefined} style={{ "--p": beat >= GUESS ? p[i] : 0 } as React.CSSProperties}>
