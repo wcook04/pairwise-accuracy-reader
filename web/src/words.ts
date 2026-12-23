@@ -25,7 +25,7 @@ export const PROMPTS = { original: "48 original prompts", rerun: "48 original pr
 
 /** A change to the model, in words. */
 export function armName(arm: string): string {
-  if (arm.startsWith("ctrl_")) return `Control ${Number(arm.slice(-2))}`;
+  if (arm.startsWith("ctrl_")) return `Control group ${Number(arm.slice(-2))}`;
   const single = /^(\d+\.\d+)_([02])x$/.exec(arm);
   if (single) return `Head ${single[1]} ${single[2] === "2" ? "doubled" : "zeroed"}`;
   return ({ unedited: "Unedited", doubled: "Eight heads doubled", zeroed: "Eight heads zeroed", E_2x: "Four earlier heads doubled", L_2x: "Four later heads doubled", "10_E_2x": "Four earlier heads doubled", "01_L_2x": "Four later heads doubled" } as Record<string, string>)[arm] ?? arm;

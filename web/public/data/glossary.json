@@ -1,0 +1,1390 @@
+[
+ {
+  "id": "language-model",
+  "term": "Language model",
+  "also": [
+   "LM",
+   "large language model (LLM)"
+  ],
+  "plain": "A program that reads a piece of text and gives a probability to every possible next piece. It learns to do this by predicting what comes next in a very large amount of text. It can write an answer by adding one piece at a time.",
+  "example": "The paper studies two language models of the same family, Qwen3-4B and Qwen3-1.7B.",
+  "here": "In the main tests the models do not write an answer. The study reads the probabilities they give to sixteen listed answers.",
+  "passages": [
+   "paper:abstract",
+   "paper:1.1",
+   "paper:7.6"
+  ],
+  "figure": "prompt",
+  "sources": [
+   {
+    "cite": "Jurafsky and Martin, 2026",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+    "where": "Section 7.5",
+    "says": "A language model gives a probability to every possible next word, given the words before it."
+   },
+   {
+    "cite": "Yang et al., 2025",
+    "url": "https://arxiv.org/abs/2505.09388",
+    "where": "Table 1",
+    "says": "Lists the Qwen3 models with their numbers of layers and heads, including the two used here."
+   }
+  ]
+ },
+ {
+  "id": "token",
+  "term": "Token",
+  "also": [
+   "subword"
+  ],
+  "plain": "A piece of text, such as a word or part of a word. A language model reads and predicts text one token at a time.",
+  "example": "In one version of the task the answer is a letter from A to P, and a space followed by the letter is a single token.",
+  "here": "A name can take several tokens. The main results score the whole name. Some of the choices of which heads to change use only the first token, or the first token at which two names differ.",
+  "passages": [
+   "paper:2.2",
+   "supplement:S1.3",
+   "supplement:S4.1",
+   "supplement:S1.6"
+  ],
+  "figure": null,
+  "sources": [
+   {
+    "cite": "Jurafsky and Martin, 2026",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/2.pdf",
+    "where": "Section 2.4",
+    "says": "Tokenisation cuts text into units, many of them whole words and others frequent parts of words."
+   }
+  ]
+ },
+ {
+  "id": "prompt",
+  "term": "Prompt",
+  "also": [
+   "input",
+   "context"
+  ],
+  "plain": "The text given to a language model as its input. The model predicts what comes after it.",
+  "example": "One prompt contains the dice roll, the clues cowboy, pixar, rescue and the names of sixteen films.",
+  "here": "The study counts results by prompt, with 48 original prompts and 96 new ones. Prompts come in pairs that differ in the secret word and one clue.",
+  "passages": [
+   "paper:1.1",
+   "paper:2.1",
+   "paper:4.1"
+  ],
+  "figure": "prompt",
+  "sources": [
+   {
+    "cite": "Jurafsky and Martin, 2026",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/1.pdf",
+    "where": "Section 1.2.1",
+    "says": "A prompt is the text a user gives a language model, which then continues it token by token."
+   }
+  ]
+ },
+ {
+  "id": "board",
+  "term": "Board and roll",
+  "also": [
+   "Topic Card",
+   "grid"
+  ],
+  "plain": "A board is a list of sixteen words or names on one topic, set out in a grid. A roll of the dice picks one of the sixteen as the secret word. This comes from the game The Chameleon, in which players give clues to the secret word.",
+  "example": "The new tests use six boards with four rolls each, and one of the boards is Sports.",
+  "here": "The game calls the board a Topic Card. In the paper one roll gives four prompts: two secret words, each with the clue that identifies it placed first or last.",
+  "passages": [
+   "paper:2.1",
+   "paper:4.1",
+   "paper:4.5"
+  ],
+  "figure": "prompt",
+  "sources": [
+   {
+    "cite": "Big Potato Games, The Chameleon rulebook",
+    "url": "https://www.bsbwlibrary.org/wp-content/uploads/2025/02/The-Chameleon.pdf",
+    "where": "“How to play The Chameleon”",
+    "says": "The dice lead to a coordinate on a code card, and that coordinate locates the secret word on the Topic Card."
+   }
+  ]
+ },
+ {
+  "id": "log-probability",
+  "term": "Log probability",
+  "also": [
+   "logprob",
+   "log-likelihood",
+   "log score"
+  ],
+  "plain": "The natural logarithm of a probability. It is 0 when the probability is 1, and it becomes more negative as the probability gets smaller. Adding the log probabilities of the tokens in an answer gives the log probability of the whole answer, which the paper calls the answer’s score.",
+  "example": "For the clues cowboy, pixar, rescue, the unedited model’s log probability is −1.08 for Titanic and −1.45 for Toy Story, so Titanic is the more probable answer.",
+  "here": "The sum runs from the space before the name to the token that ends the answer.",
+  "passages": [
+   "paper:2.2",
+   "paper:1.2",
+   "supplement:S1.6"
+  ],
+  "figure": "prompt",
+  "sources": [
+   {
+    "cite": "Jurafsky and Martin, 2026",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+    "where": "Section 3.1.3, “Log probabilities”",
+    "says": "Language models store probabilities as logarithms and add them, which has the same effect as multiplying the probabilities."
+   }
+  ]
+ },
+ {
+  "id": "logit",
+  "term": "Logit",
+  "also": [
+   "score",
+   "unnormalised score"
+  ],
+  "plain": "The number a language model calculates for each possible next token before it turns these numbers into probabilities. A token with a larger logit gets a larger probability.",
+  "example": "Head 35.25, one component of Qwen3-4B, directly adds 0.56 to the gap between two logits: that of the correct answer’s first token and that of the paired answer’s first token.",
+  "here": "The main measures use the log probabilities of whole answers. The paper uses logits to choose heads in Qwen3-1.7B and to estimate what a head adds directly to one token.",
+  "passages": [
+   "paper:1.3",
+   "supplement:S1.3",
+   "supplement:S8.4"
+  ],
+  "figure": null,
+  "sources": [
+   {
+    "cite": "Jurafsky and Martin, 2026",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+    "where": "Section 7.5",
+    "says": "The last part of the model produces a logit for each word in the vocabulary, and these are then turned into probabilities."
+   },
+   {
+    "cite": "Jurafsky and Martin, 2026",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/4.pdf",
+    "where": "Section 4.2, Eq. 4.7",
+    "says": "Explains the older meaning of the word: the logarithm of p divided by 1 − p."
+   }
+  ]
+ },
+ {
+  "id": "probability-over-sixteen",
+  "term": "Probability over the sixteen answers",
+  "also": [
+   "softmax",
+   "normalising",
+   "normalised probability"
+  ],
+  "plain": "The probability of each answer when the sixteen answers are treated as the only possibilities, so that the sixteen probabilities add to 1. To calculate it, raise the number e (about 2.718) to the power of each answer’s log probability, then divide each result by the sum of all sixteen. This calculation is called softmax, or normalising.",
+  "example": "For the clues cowboy, pixar, rescue, doubling eight heads raises the probability of Toy Story among the sixteen films from 23.4% to 75.2%.",
+  "here": "A language model normally applies softmax to all the tokens it knows. The study applies it a second time, to the scores of the sixteen complete answers.",
+  "passages": [
+   "paper:2.7",
+   "paper:1.2"
+  ],
+  "figure": "prompt",
+  "sources": [
+   {
+    "cite": "Jurafsky and Martin, 2026",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/4.pdf",
+    "where": "Section 4.7.1, Eq. 4.33",
+    "says": "Defines softmax, which turns a list of numbers into probabilities between 0 and 1 that add to 1."
+   }
+  ]
+ },
+ {
+  "id": "nat",
+  "term": "Nat",
+  "also": [
+   "natural unit"
+  ],
+  "plain": "A unit for differences between natural logarithms. If one answer’s log probability is 1 nat higher than another’s, that answer is about 2.72 times as probable. A difference of 0 nats means that the two are equally probable.",
+  "example": "On the 48 original prompts, the correct answer led the paired answer by 7.084 nats on average before doubling and by 10.156 nats after.",
+  "here": "The unit was introduced for amounts of information. The paper uses it for margins and for log loss, both of which are calculated with natural logarithms.",
+  "passages": [
+   "paper:2.7",
+   "paper:2.8"
+  ],
+  "figure": "scale",
+  "sources": [
+   {
+    "cite": "Shannon, 1948",
+    "url": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+    "where": "Introduction",
+    "says": "Names the units obtained with logarithms to base e “natural units”."
+   }
+  ]
+ },
+ {
+  "id": "target",
+  "term": "Target",
+  "also": [
+   "correct answer",
+   "gold label",
+   "ground-truth label"
+  ],
+  "plain": "The correct answer to a prompt.",
+  "example": "For the clues cowboy, pixar, rescue, the target is Toy Story.",
+  "here": "Target always means the answer that is correct on that prompt, until the paper swaps the two targets of a pair on purpose.",
+  "passages": [
+   "paper:2.2",
+   "paper:1.1"
+  ],
+  "figure": "prompt",
+  "sources": [
+   {
+    "cite": "Arora et al., 2024",
+    "url": "https://arxiv.org/abs/2402.12560",
+    "where": "Section 3.4",
+    "says": "Each test case names the correct label for the base input and the correct label for the source input."
+   }
+  ]
+ },
+ {
+  "id": "rival",
+  "term": "Rival",
+  "also": [
+   "paired alternative",
+   "source label"
+  ],
+  "plain": "The answer that is correct on the other prompt of the same pair. It is a wrong answer to the prompt being scored.",
+  "example": "For the clues cowboy, pixar, rescue, the rival is Finding Nemo. It becomes the target when cowboy is replaced with clownfish.",
+  "here": "The rival is fixed by how the pair was written. It need not be the model’s strongest wrong answer: on this prompt the unedited model ranks Titanic first.",
+  "passages": [
+   "paper:2.2",
+   "paper:1.1"
+  ],
+  "figure": "prompt",
+  "sources": [
+   {
+    "cite": "Wang et al., 2023",
+    "url": "https://arxiv.org/abs/2211.00593",
+    "where": "Section 2",
+    "says": "Compares the correct name with the other name that appears in the sentence."
+   }
+  ]
+ },
+ {
+  "id": "contrast-set",
+  "term": "Contrast set",
+  "also": [
+   "minimal pair",
+   "paired prompts"
+  ],
+  "plain": "A group of inputs that differ in a small way, chosen so that the correct answer changes. It tests whether a model responds to the detail that was changed.",
+  "example": "Replacing cowboy with clownfish in the clues cowboy, pixar, rescue changes the correct film from Toy Story to Finding Nemo.",
+  "here": "Each contrast set here is a pair of prompts. Gardner et al. start from an existing test example and may write several changed versions of it. Here both prompts were written for the study.",
+  "passages": [
+   "paper:2.1",
+   "paper:1.1"
+  ],
+  "figure": "prompt",
+  "sources": [
+   {
+    "cite": "Gardner et al., 2020",
+    "url": "https://aclanthology.org/2020.findings-emnlp.117/",
+    "where": "Section 2.2",
+    "says": "Defines a contrast set as examples close to a given one, usually with a different correct label."
+   },
+   {
+    "cite": "Warstadt et al., 2020",
+    "url": "https://arxiv.org/abs/1912.00582",
+    "where": "Section 1",
+    "says": "Uses minimal pairs: two sentences that are nearly the same, only one of them acceptable."
+   }
+  ]
+ },
+ {
+  "id": "pairwise-win",
+  "term": "Pairwise win",
+  "also": [
+   "win against the rival"
+  ],
+  "plain": "A prompt on which the model scores the target higher than the rival. The other fourteen answers are ignored.",
+  "example": "For the clues cowboy, pixar, rescue, the unedited model has a pairwise win, because Toy Story scores higher than Finding Nemo. Its first choice, Titanic, is still wrong.",
+  "here": "Scores are compared as whole-answer log probabilities on one prompt.",
+  "passages": [
+   "paper:2.2",
+   "paper:1.1",
+   "paper:2.7"
+  ],
+  "figure": "prompt",
+  "sources": [
+   {
+    "cite": "Warstadt et al., 2020",
+    "url": "https://arxiv.org/abs/1912.00582",
+    "where": "Section 1",
+    "says": "Counts a pair as correct when the model gives the acceptable sentence a higher probability than the unacceptable one."
+   }
+  ]
+ },
+ {
+  "id": "pairwise-accuracy",
+  "term": "Pairwise accuracy",
+  "also": [
+   "two-choice accuracy",
+   "forced-choice accuracy"
+  ],
+  "plain": "The share of prompts on which the model scores the target higher than the rival. A value of 100% means that the target scored higher than the rival every time.",
+  "example": "On the 96 new prompts, Qwen3-4B had 72 pairwise wins before doubling and 72 after.",
+  "here": "The tables give counts of wins instead of percentages. The literature often calls this measure simply accuracy, because its tests offer only two answers. Here there are sixteen.",
+  "passages": [
+   "paper:abstract",
+   "paper:4.4",
+   "paper:4.6"
+  ],
+  "figure": "groups",
+  "sources": [
+   {
+    "cite": "Warstadt et al., 2020",
+    "url": "https://arxiv.org/abs/1912.00582",
+    "where": "Section 5 and Table 3",
+    "says": "Reports the percentage of sentence pairs in which the model prefers the acceptable sentence. Guessing would give 50%."
+   },
+   {
+    "cite": "Makelov et al., 2025",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/53356aebeea8ffd40a8ac3bb66243162-Paper-Conference.pdf",
+    "where": "Appendix 7.6",
+    "says": "Reports how often the correct name’s logit is above the other name’s, and separately how often the model is correct."
+   }
+  ]
+ },
+ {
+  "id": "log-odds",
+  "term": "Log odds",
+  "also": [
+   "log ratio",
+   "log-odds ratio (for a change)"
+  ],
+  "plain": "The natural logarithm of one probability divided by another. It is above 0 when the first probability is larger, 0 when they are equal and below 0 when the first is smaller.",
+  "example": "For the clues cowboy, pixar, rescue, the unedited model gives Toy Story 23.4% and Finding Nemo 8.6%, so the log odds of Toy Story over Finding Nemo are 1.00.",
+  "here": "In statistics, log odds usually compare a probability p with 1 − p. The paper compares the correct answer with one named rival. The two meanings agree if those two answers are treated as the only possibilities.",
+  "passages": [
+   "paper:abstract",
+   "paper:3.1",
+   "paper:6.4"
+  ],
+  "figure": "prompt",
+  "sources": [
+   {
+    "cite": "Jurafsky and Martin, 2026",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/4.pdf",
+    "where": "Section 4.2, Eq. 4.7",
+    "says": "Defines the logarithm of the odds as the logarithm of p divided by 1 − p."
+   },
+   {
+    "cite": "Arora et al., 2024",
+    "url": "https://arxiv.org/abs/2402.12560",
+    "where": "Section 3.4, Eq. 9",
+    "says": "Measures an intervention by how far it moves the log ratio of two labels’ probabilities, and calls this the log odds-ratio."
+   }
+  ]
+ },
+ {
+  "id": "pairwise-margin",
+  "term": "Pairwise margin",
+  "also": [
+   "logit difference",
+   "log-probability difference",
+   "D"
+  ],
+  "plain": "How much higher the model scores the target than the rival: the target’s log probability minus the rival’s. A margin above 0 is a pairwise win, and a larger margin means a larger difference in the target’s favour. It gives no information about the other fourteen answers.",
+  "example": "For the clues cowboy, pixar, rescue, doubling eight heads raises the margin of Toy Story over Finding Nemo from 1.00 to 3.13 nats.",
+  "here": "The literature usually subtracts the logits of two single tokens. The paper subtracts the summed log probabilities of two whole answers, because a name can take several tokens. For two single tokens after the same text, both calculations give the same number. D is the average margin over prompts, with each topic counted equally.",
+  "passages": [
+   "paper:2.2",
+   "paper:2.7",
+   "paper:2.8"
+  ],
+  "figure": "scale",
+  "sources": [
+   {
+    "cite": "Wang et al., 2023",
+    "url": "https://arxiv.org/abs/2211.00593",
+    "where": "Section 2",
+    "says": "Defines logit difference as the logit of the correct name minus the logit of the other name, averaged over many sentences."
+   },
+   {
+    "cite": "Zhang and Nanda, 2024",
+    "url": "https://arxiv.org/abs/2309.16042",
+    "where": "Section 2.1, “Metrics”",
+    "says": "Uses the logit of the correct answer minus the logit of the answer to the other prompt."
+   },
+   {
+    "cite": "Makelov et al., 2025",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/53356aebeea8ffd40a8ac3bb66243162-Paper-Conference.pdf",
+    "where": "Appendix 7.6",
+    "says": "Points out that a positive logit difference does not make the model’s prediction correct, since a third token can have a higher logit than both names."
+   }
+  ]
+ },
+ {
+  "id": "top-1-accuracy",
+  "term": "Top-1 accuracy",
+  "also": [
+   "accuracy",
+   "top-1 hits"
+  ],
+  "plain": "The share of prompts on which the correct answer has the highest score of all the answers. One such prompt is called a top-1 hit.",
+  "example": "On the 96 new prompts, Qwen3-4B had 46 top-1 hits before doubling and 44 after.",
+  "here": "The highest score is taken among the sixteen listed answers. The tables give counts of hits. Some papers report top-1 error, which is the share of prompts answered wrongly.",
+  "passages": [
+   "paper:2.2",
+   "paper:4.4",
+   "paper:4.6"
+  ],
+  "figure": "groups",
+  "sources": [
+   {
+    "cite": "Russakovsky et al., 2015",
+    "url": "https://arxiv.org/abs/1409.0575",
+    "where": "Section 4.1",
+    "says": "Counts an error whenever the label given the most confidence is not the correct one, and calls this top-1 error."
+   }
+  ]
+ },
+ {
+  "id": "both-correct",
+  "term": "Both correct in a pair",
+  "also": [
+   "contrast consistency"
+  ],
+  "plain": "A pair of prompts on which the model answers both prompts correctly. Giving the same answer to both prompts can never achieve this, because their correct answers differ.",
+  "example": "On the original prompts, doubling raised the number of pairs with both answers correct from 12 to 15 out of 24.",
+  "here": "The paper gives this count for top-1 hits and, separately, for pairwise wins. The column is headed “Both”.",
+  "passages": [
+   "paper:2.8",
+   "supplement:S3.2"
+  ],
+  "figure": null,
+  "sources": [
+   {
+    "cite": "Gardner et al., 2020",
+    "url": "https://aclanthology.org/2020.findings-emnlp.117/",
+    "where": "Section 2.2",
+    "says": "Calls a model consistent on a contrast set when it is correct on every example in it."
+   },
+   {
+    "cite": "Thrush et al., 2022",
+    "url": "https://arxiv.org/abs/2204.03162",
+    "where": "Section 3.2",
+    "says": "Its text score, image score and group score each require more than one comparison in a matched pair to be correct."
+   }
+  ]
+ },
+ {
+  "id": "correction-new-error",
+  "term": "Correction and new error",
+  "also": [
+   "gain and loss",
+   "negative flip (new error)"
+  ],
+  "plain": "A correction is a prompt that the model answered wrongly before a change and correctly after it. A new error is the reverse. The change in the number of correct answers is the corrections minus the new errors.",
+  "example": "On the 96 new prompts, doubling gave Qwen3-4B 5 corrections and 7 new errors, so its correct answers fell from 46 to 44.",
+  "here": "Unless the paper says otherwise, correct means a top-1 hit. The tables call these gains and losses and also count them for pairwise wins.",
+  "passages": [
+   "paper:4.4",
+   "paper:4.6",
+   "paper:7.7"
+  ],
+  "figure": "groups",
+  "sources": [
+   {
+    "cite": "Yan et al., 2021",
+    "url": "https://arxiv.org/abs/2011.09161",
+    "where": "Section 3.1",
+    "says": "Compares an old and a new model example by example, and calls a case that was correct and becomes wrong a negative flip."
+   }
+  ]
+ },
+ {
+  "id": "rank-and-tie",
+  "term": "Rank and tie",
+  "also": [
+   "place",
+   "midrank"
+  ],
+  "plain": "The rank of an answer is its place when all sixteen are ordered from the highest score to the lowest, so rank 1 is best. Answers with exactly equal scores are tied.",
+  "example": "For the clues cowboy, pixar, rescue, doubling eight heads moves Toy Story from rank 2 to rank 1.",
+  "here": "Tied answers are given the average of the places they occupy. The paper also ranks the 20 groups of heads, and there it gives the whole range of places that tied groups occupy.",
+  "passages": [
+   "supplement:S3.1",
+   "supplement:S5.8",
+   "supplement:S1.7",
+   "paper:1.2"
+  ],
+  "figure": "groups",
+  "sources": [
+   {
+    "cite": "Pepe et al., 2009",
+    "url": "https://research.fredhutch.org/content/dam/research/diagnostic-biomarkers-center/software/basic-roc-analysisandevaluationofriskpredictionmarkers/Pepe_et_al_SJ9-1.pdf",
+    "where": "Section 4.2, option tiecorr",
+    "says": "Counts a tie as half when working out the share of comparison values that lie below a given value."
+   }
+  ]
+ },
+ {
+  "id": "near-tie",
+  "term": "Near tie",
+  "also": [],
+  "plain": "Two answers whose scores are almost equal. A very small change in the calculation can then change which of them comes first.",
+  "example": "In the second run, before any output was copied, Titanic led Toy Story by only 4.07 × 10⁻⁷ nats.",
+  "here": "The paper checks which changed predictions remain if the first answer must lead the second by more than 0.01 nat in both runs.",
+  "passages": [
+   "paper:3.6",
+   "supplement:S7.7"
+  ],
+  "figure": null,
+  "sources": [
+   {
+    "cite": "Geng et al., 2026",
+    "url": "https://arxiv.org/abs/2610.02098v2",
+    "where": "Appendix A.3",
+    "says": "Treats two values as tied when they differ by less than a very small tolerance."
+   }
+  ]
+ },
+ {
+  "id": "greedy-decoding",
+  "term": "Greedy decoding",
+  "also": [],
+  "plain": "A way for a language model to write text. At each step it adds the token with the highest probability, given everything written so far.",
+  "example": "On all 48 original prompts, the answer with the highest score was the same as the answer written by greedy decoding, before and after doubling.",
+  "here": "The main results come from scoring the sixteen answers. The agreement with greedy decoding was checked on the original boards and was not checked on the new ones.",
+  "passages": [
+   "paper:4.1",
+   "supplement:S1.6"
+  ],
+  "figure": null,
+  "sources": [
+   {
+    "cite": "Jurafsky and Martin, 2026",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+    "where": "Section 7.6.1, Eq. 7.49",
+    "says": "Defines greedy decoding as choosing the most probable next token at every step."
+   }
+  ]
+ },
+ {
+  "id": "layer",
+  "term": "Layer",
+  "also": [
+   "block",
+   "transformer block"
+  ],
+  "plain": "One of the steps that a language model carries out in a fixed order. Each layer uses the results of the earlier layers and adds its own result to them.",
+  "example": "The selected parts of Qwen3-4B are in layers 21 to 35, counting from 0.",
+  "here": "Qwen3-4B has 36 layers and Qwen3-1.7B has 28. The supplement sometimes writes “block” for layer. In other papers “layer” can mean only one half of a block, such as its attention part.",
+  "passages": [
+   "paper:3.2",
+   "paper:3.4",
+   "supplement:S9.5"
+  ],
+  "figure": "heads",
+  "sources": [
+   {
+    "cite": "Vaswani et al., 2017",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "where": "Section 3.1",
+    "says": "Builds the model as a stack of identical layers, each with an attention part and a feed-forward part."
+   },
+   {
+    "cite": "Elhage et al., 2021",
+    "url": "https://transformer-circuits.pub/2021/framework/index.html",
+    "where": "“High-Level Architecture”",
+    "says": "Describes each block as an attention layer followed by a second kind of layer, each adding its result."
+   },
+   {
+    "cite": "Yang et al., 2025",
+    "url": "https://arxiv.org/abs/2505.09388",
+    "where": "Table 1",
+    "says": "Gives 36 layers for Qwen3-4B and 28 for Qwen3-1.7B."
+   }
+  ]
+ },
+ {
+  "id": "residual-stream",
+  "term": "Residual stream",
+  "also": [
+   "hidden state"
+  ],
+  "plain": "The list of numbers that a language model keeps for each token and updates at every layer. Each layer reads this list and adds its own result to it. After the last layer, the model uses the list to calculate the logits.",
+  "example": "Doubling eight heads means that each of them adds twice its usual result to the residual stream, at every token.",
+  "here": "The paper changes how much some heads add to the residual stream. Every later layer then reads the changed numbers.",
+  "passages": [
+   "paper:3.2",
+   "supplement:S8.1"
+  ],
+  "figure": null,
+  "sources": [
+   {
+    "cite": "Elhage et al., 2021",
+    "url": "https://transformer-circuits.pub/2021/framework/index.html",
+    "where": "“Virtual Weights and the Residual Stream as a Communication Channel”",
+    "says": "Describes the residual stream as the original token’s numbers plus the outputs of all the layers so far."
+   },
+   {
+    "cite": "Jurafsky and Martin, 2026",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+    "where": "Section 7.2",
+    "says": "Follows one token through a block, whose parts read from the residual stream and add their output back to it."
+   }
+  ]
+ },
+ {
+  "id": "attention-head",
+  "term": "Attention head",
+  "also": [
+   "head"
+  ],
+  "plain": "A part of a layer that gathers information from the current token and the tokens before it, and adds a result to the residual stream. Each layer has several heads. Each head has learned its own way of deciding how much to take from each token.",
+  "example": "Head 21.19 is head 19 in layer 21, and doubling it alone raises the average margin by more than doubling any other selected head alone.",
+  "here": "The paper names a head by layer and then by head, both counted from 0. Qwen3-4B has 32 heads in each of its 36 layers, 1,152 in all.",
+  "passages": [
+   "paper:3.4",
+   "supplement:S1.7",
+   "supplement:S1.2"
+  ],
+  "figure": "heads",
+  "sources": [
+   {
+    "cite": "Vaswani et al., 2017",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "where": "Section 3.2.2",
+    "says": "Introduces several attention heads working side by side, each able to use information from different positions."
+   },
+   {
+    "cite": "Elhage et al., 2021",
+    "url": "https://transformer-circuits.pub/2021/framework/index.html",
+    "where": "“Attention Heads are Independent and Additive”",
+    "says": "Shows that the heads of a layer can be treated as separate, each adding its own output to the residual stream."
+   }
+  ]
+ },
+ {
+  "id": "head-output",
+  "term": "Output of a head",
+  "also": [
+   "head activation",
+   "result vector"
+  ],
+  "plain": "The numbers that an attention head produces at one token. They are multiplied by a fixed table of learned numbers, called the output projection, and the result is added to the residual stream.",
+  "example": "In one test, the study copied the outputs of the four later heads (29.6, 29.11, 30.5 and 35.25) from one run into another.",
+  "here": "The paper records and copies the numbers just before the output projection. Elhage et al. use “output” for the numbers after it. Doubling either one doubles what the head adds to the residual stream.",
+  "passages": [
+   "paper:3.3",
+   "supplement:S7.1",
+   "supplement:S7.4",
+   "supplement:S8.3"
+  ],
+  "figure": "heads",
+  "sources": [
+   {
+    "cite": "Elhage et al., 2021",
+    "url": "https://transformer-circuits.pub/2021/framework/index.html",
+    "where": "“Attention Heads as Information Movement”",
+    "says": "Gives the steps: a weighted sum over tokens produces a result, which is multiplied by an output matrix."
+   },
+   {
+    "cite": "Jurafsky and Martin, 2026",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+    "where": "Section 7.1, Figure 7.6",
+    "says": "Shows the heads’ outputs being joined together and multiplied by the output matrix."
+   }
+  ]
+ },
+ {
+  "id": "intervention",
+  "term": "Intervention",
+  "also": [
+   "edit",
+   "causal intervention"
+  ],
+  "plain": "A deliberate change to a model’s internal calculation while it processes a prompt. The effect is the difference between the results with and without the change. The model is not trained again.",
+  "example": "Doubling the outputs of eight heads is an intervention, and on the new prompts it raised the average margin of Qwen3-4B by 1.516 nats.",
+  "here": "The interventions in the paper are doubling heads, zeroing heads and copying head outputs between runs. The model without any change is called unedited or clean.",
+  "passages": [
+   "paper:abstract",
+   "paper:4.4",
+   "paper:3.2"
+  ],
+  "figure": "heads",
+  "sources": [
+   {
+    "cite": "McGrath et al., 2023",
+    "url": "https://arxiv.org/abs/2307.15771",
+    "where": "Section 2.4.1",
+    "says": "Writes an intervention as setting one internal quantity to a chosen value and recalculating what depends on it."
+   }
+  ]
+ },
+ {
+  "id": "scaling-doubling",
+  "term": "Doubling a head’s output",
+  "also": [
+   "scaling",
+   "head tuning",
+   "multiplier",
+   "gain"
+  ],
+  "plain": "Multiplying the numbers a head produces by 2 while the model runs, so that the head adds twice as much to the residual stream. Multiplying by 1 changes nothing, and multiplying by 0 removes what the head adds.",
+  "example": "Doubling head 21.19 alone raises the average margin by 1.45 nats.",
+  "here": "The paper doubles heads at every token. It tests only the multipliers 0, 1 and 2. Yu et al. choose the multiplier that works best and also use negative ones.",
+  "passages": [
+   "paper:3.2",
+   "paper:3.4",
+   "supplement:S8.3",
+   "supplement:S8.4"
+  ],
+  "figure": "heads",
+  "sources": [
+   {
+    "cite": "Yu et al., 2023",
+    "url": "https://arxiv.org/abs/2310.15910",
+    "where": "Sections 6.1 and 6.2",
+    "says": "Multiply one head’s value vectors by a chosen number to make its effect on the answer larger or smaller."
+   }
+  ]
+ },
+ {
+  "id": "ablation",
+  "term": "Ablation (zeroing)",
+  "also": [
+   "zero ablation",
+   "knockout",
+   "deletion",
+   "masking"
+  ],
+  "plain": "Removing the effect of one part of a model to see what changes. Zeroing does this by replacing the part’s output with zeros. Some studies use an average output instead of zeros.",
+  "example": "Zeroing head 32.0 in Qwen3-4B raised the number of best bets, those with the highest expected payout, from 41 to 63 out of 144.",
+  "here": "In this paper, ablation means zeroing. The search for a betting head zeroed each head at the last token of the prompt only.",
+  "passages": [
+   "paper:6.4",
+   "paper:6.6",
+   "paper:3.4"
+  ],
+  "figure": "bets",
+  "sources": [
+   {
+    "cite": "McGrath et al., 2023",
+    "url": "https://arxiv.org/abs/2307.15771",
+    "where": "Section 2.4",
+    "says": "Describes ablation as replacing a part’s output with another value, for example zeros."
+   },
+   {
+    "cite": "Wang et al., 2023",
+    "url": "https://arxiv.org/abs/2211.00593",
+    "where": "Section 2.1",
+    "says": "Prefers replacing a part’s output with its average, because later parts may depend on that average."
+   },
+   {
+    "cite": "Michel et al., 2019",
+    "url": "https://arxiv.org/abs/1905.10650",
+    "where": "Section 2.3",
+    "says": "Removes a head by multiplying its output by 0."
+   }
+  ]
+ },
+ {
+  "id": "activation-patching",
+  "term": "Activation patching",
+  "also": [
+   "causal tracing",
+   "interchange intervention",
+   "causal mediation analysis"
+  ],
+  "plain": "Copying the output of one part of a model from one run into another run, and measuring how the result changes. The run that supplies the output is the donor. The run that receives it is the recipient.",
+  "example": "Copying the four later heads’ outputs from the run with the earlier heads doubled into the unedited run raised D, the average margin, by 0.519 nats and corrected Titanic to Toy Story.",
+  "here": "The literature often calls the two runs clean and corrupted, or base and source. The paper says donor and recipient. To select heads, the donor was a different prompt. To test the later heads, it was the same prompt with the earlier heads doubled.",
+  "passages": [
+   "paper:3.1",
+   "paper:3.3",
+   "paper:3.5",
+   "supplement:S1.2",
+   "supplement:S7.1"
+  ],
+  "figure": "heads",
+  "sources": [
+   {
+    "cite": "Zhang and Nanda, 2024",
+    "url": "https://arxiv.org/abs/2309.16042",
+    "where": "Sections 1 and 2.1",
+    "says": "Describes the runs needed for activation patching and lists its other names."
+   },
+   {
+    "cite": "Arora et al., 2024",
+    "url": "https://arxiv.org/abs/2402.12560",
+    "where": "Section 3.4",
+    "says": "Calls the input that is changed the base and the input that supplies the values the source."
+   },
+   {
+    "cite": "Kramár et al., 2024",
+    "url": "https://arxiv.org/abs/2403.00745",
+    "where": "Section 1",
+    "says": "Uses gradients as a quick estimate of the effect of patching, then patches the most promising parts to check them."
+   }
+  ]
+ },
+ {
+  "id": "interaction",
+  "term": "Interaction",
+  "also": [
+   "interaction effect"
+  ],
+  "plain": "How much the effect of one change depends on whether a second change is also made. It is 0 when the effect of the first change is the same with and without the second.",
+  "example": "Doubling the four later heads as well made the effect of doubling the four earlier heads 0.166 nats larger.",
+  "here": "The paper calculates this for D, the average margin. It is a different quantity from the change caused by copying the later heads’ outputs.",
+  "passages": [
+   "supplement:S7.2",
+   "supplement:S7.3",
+   "paper:3.6",
+   "paper:3.2"
+  ],
+  "figure": null,
+  "sources": [
+   {
+    "cite": "Vaidyanathan et al., 2026",
+    "url": "https://arxiv.org/abs/2606.27510v2",
+    "where": "Theorem 4.1",
+    "says": "Splits the effect of patching several parts into the effect of each one alone plus terms for their combinations."
+   }
+  ]
+ },
+ {
+  "id": "direct-logit-attribution",
+  "term": "Direct logit attribution",
+  "also": [
+   "DLA",
+   "head attribution",
+   "direct effect on the logits"
+  ],
+  "plain": "An estimate of how much one head adds directly to the logit of a token. It applies the model’s last calculation, which turns the residual stream into logits, to the head’s own result. It does not count the changes that the head causes in later layers.",
+  "example": "Head 21.19 adds just 0.01 directly to the difference between the target’s and rival’s logits, yet doubling it raises the average margin by 1.45 nats.",
+  "here": "The paper calculates it in the unedited model, for the first token of each name. The model’s final rescaling of the residual stream is kept fixed.",
+  "passages": [
+   "supplement:S8.1",
+   "supplement:S8.2",
+   "supplement:S8.4"
+  ],
+  "figure": "heads",
+  "sources": [
+   {
+    "cite": "McGrath et al., 2023",
+    "url": "https://arxiv.org/abs/2307.15771",
+    "where": "Sections 2.3 and 3.1, Eqs. 21–28",
+    "says": "Shows how to calculate a layer’s direct effect on the logits when the final rescaling is held constant."
+   },
+   {
+    "cite": "Yu et al., 2023",
+    "url": "https://arxiv.org/abs/2310.15910",
+    "where": "Section 6.1",
+    "says": "Turns each head’s output into logits to find the heads that favour one answer over another."
+   }
+  ]
+ },
+ {
+  "id": "discovery-validation",
+  "term": "Discovery and validation prompts",
+  "also": [
+   "development set and test set"
+  ],
+  "plain": "Discovery prompts are used to choose what to change in the model, such as which head. Validation prompts are kept apart and are used to test that choice.",
+  "example": "The study used 144 discovery prompts to choose head 32.0 and then tested that head on 72 other pairs of prompts.",
+  "here": "In this paper, validation prompts test a choice that has already been made. In machine learning, a validation set is often used to make choices, and the final test uses a separate test set.",
+  "passages": [
+   "paper:6.4",
+   "supplement:S10.2",
+   "supplement:S9.5"
+  ],
+  "figure": "bets",
+  "sources": [
+   {
+    "cite": "Jurafsky and Martin, 2026",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/4.pdf",
+    "where": "Section 4.10",
+    "says": "Settings are chosen on a development set, and the final model is then measured on a test set it has not met."
+   },
+   {
+    "cite": "Guo et al., 2017",
+    "url": "https://arxiv.org/abs/1706.04599",
+    "where": "Section 4.2",
+    "says": "Uses a validation set to fit the temperature, which is a choice of setting."
+   }
+  ]
+ },
+ {
+  "id": "held-out",
+  "term": "Held-out",
+  "also": [
+   "unseen",
+   "out-of-sample"
+  ],
+  "plain": "Not used when making the choice that is being tested. A good result on held-out prompts shows that the choice also works on prompts it was not made from.",
+  "example": "The 96 prompts from the six new boards were held out when the heads were chosen.",
+  "here": "The word is also used for a single board: a number is fitted on five of the new boards and applied to the sixth.",
+  "passages": [
+   "paper:abstract",
+   "paper:4.1",
+   "paper:5.1"
+  ],
+  "figure": "groups",
+  "sources": [
+   {
+    "cite": "Jurafsky and Martin, 2026",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+    "where": "Section 3.2",
+    "says": "A test set is held out from training so that the measured quality is a fair estimate for new data."
+   }
+  ]
+ },
+ {
+  "id": "selected-group",
+  "term": "Selected group",
+  "also": [
+   "selected heads",
+   "chosen heads"
+  ],
+  "plain": "The eight attention heads that were chosen for one model because changing each of them alone raised the log odds of the wanted answer more than changing the other heads that were tried. The choice was made before the new prompts were tested.",
+  "example": "In Qwen3-4B, the selected group is the eight heads that had the largest average effect when their outputs were copied between prompts in six tests.",
+  "here": "The two models’ groups were chosen in different ways. For Qwen3-4B, the study copied head outputs between prompts of another task. For Qwen3-1.7B, it doubled heads one at a time on 24 of the original clue prompts.",
+  "passages": [
+   "paper:3.1",
+   "paper:4.2",
+   "supplement:S1.3"
+  ],
+  "figure": "groups",
+  "sources": [
+   {
+    "cite": "Kramár et al., 2024",
+    "url": "https://arxiv.org/abs/2403.00745",
+    "where": "Section 1",
+    "says": "Ranks parts of a model with a quick estimate and then measures the highest-ranked ones by patching."
+   }
+  ]
+ },
+ {
+  "id": "control-group",
+  "term": "Control group (layer-matched)",
+  "also": [
+   "matched-random control",
+   "random heads"
+  ],
+  "plain": "A group of heads that was not picked for its effect on the answers, and is changed in the same way for comparison. Layer-matched means that it has the same number of heads in each layer as the selected group. If the selected group has a much larger effect than the control groups, changing any eight heads in those layers is not enough to explain it.",
+  "example": "On the new prompts in Qwen3-4B, doubling the selected group raised the average margin by 1.516 nats, and the best of the 19 control groups raised it by 0.303.",
+  "here": "There are 19 control groups for each model. They may share heads with one another, and none contains a selected head. For Qwen3-4B, heads already chosen for two other tests, on naming the word and on giving the letter, were excluded too.",
+  "passages": [
+   "paper:4.2",
+   "paper:4.4",
+   "supplement:S1.4",
+   "supplement:S2.3"
+  ],
+  "figure": "groups",
+  "sources": [
+   {
+    "cite": "Xu, 2026",
+    "url": "https://arxiv.org/abs/2606.05378v1",
+    "where": "Section 3, “Matched-random control structure”",
+    "says": "Draws random sets with the same number of heads from the same layers, excluding the selected heads."
+   }
+  ]
+ },
+ {
+  "id": "log-loss",
+  "term": "Log loss",
+  "also": [
+   "negative log-likelihood",
+   "cross-entropy loss",
+   "logarithmic score (with the opposite sign)"
+  ],
+  "plain": "Minus the log probability that the model gives to the correct answer. It is 0 when that probability is 1 and grows as the probability falls, so a lower log loss is better.",
+  "example": "For the clues cowboy, pixar, rescue, doubling raises the probability of Toy Story from 23.4% to 75.2%, so the log loss falls from 1.45 to 0.29 nats.",
+  "here": "The probability used is the one among the sixteen answers. The paper also calculates the loss with the rival marked as correct, and the average of the two losses.",
+  "passages": [
+   "paper:2.7",
+   "paper:2.8",
+   "paper:1.2"
+  ],
+  "figure": "scale",
+  "sources": [
+   {
+    "cite": "Guo et al., 2017",
+    "url": "https://arxiv.org/abs/1706.04599",
+    "where": "Section 2, Eq. 6",
+    "says": "Defines negative log-likelihood and says that it is also called cross-entropy loss."
+   },
+   {
+    "cite": "Gneiting and Raftery, 2005 (report version of the 2007 article)",
+    "url": "https://stat.uw.edu/sites/default/files/files/reports/2004/tr463R.pdf",
+    "where": "Example 3.5",
+    "says": "Gives the logarithmic score: the logarithm of the probability given to the outcome that happened, where higher is better."
+   }
+  ]
+ },
+ {
+  "id": "temperature-scaling",
+  "term": "Temperature scaling",
+  "also": [
+   "calibration by temperature"
+  ],
+  "plain": "Dividing all of a model’s scores by one positive number, the temperature, before turning them into probabilities. A temperature above 1 brings the probabilities closer together, and one below 1 moves them further apart. The order of the answers stays the same, so the first choice does not change.",
+  "example": "Doubling all sixteen log scores on every prompt doubles D, the average margin, and changes no prediction.",
+  "here": "The study chooses the temperature that gives the lowest log loss on five boards and uses it on the sixth. Guo et al. fit one temperature to a finished model. Here each intervention, and the unedited model, has its own.",
+  "passages": [
+   "paper:5.1",
+   "supplement:S5.5",
+   "supplement:S12.1"
+  ],
+  "figure": "scale",
+  "sources": [
+   {
+    "cite": "Guo et al., 2017",
+    "url": "https://arxiv.org/abs/1706.04599",
+    "where": "Section 4.2, Eq. 9",
+    "says": "Divides the logits by one number fitted on validation data, and notes that the predicted class stays the same."
+   }
+  ]
+ },
+ {
+  "id": "inverse-temperature",
+  "term": "Inverse temperature",
+  "also": [
+   "1/T",
+   "α",
+   "scale"
+  ],
+  "plain": "The number that every score is multiplied by in temperature scaling. It equals 1 divided by the temperature. A larger value increases the differences between the probabilities, and a value of 0 would make them all equal.",
+  "example": "Fitted on all 96 new prompts in Qwen3-4B, it is 0.38 for the unedited model and 0.34 after doubling.",
+  "here": "The paper reports the multiplier because margins are multiplied by the same number. The supplement writes it as α.",
+  "passages": [
+   "paper:5.1",
+   "paper:4.1",
+   "supplement:S5.4",
+   "supplement:S12.1"
+  ],
+  "figure": "scale",
+  "sources": [
+   {
+    "cite": "Guo et al., 2017",
+    "url": "https://arxiv.org/abs/1706.04599",
+    "where": "Section 4.2, Eq. 9 and footnote 3",
+    "says": "Defines the method with a division by T and mentions the equivalent form that multiplies by a number."
+   }
+  ]
+ },
+ {
+  "id": "scaled-margin",
+  "term": "Scaled margin",
+  "also": [
+   "margin after temperature scaling"
+  ],
+  "plain": "The pairwise margin after the scores have been multiplied by the inverse temperature. Without this step, a margin could be larger simply because the differences between all sixteen scores had grown.",
+  "example": "In Qwen3-4B on the new boards, doubling the selected group raises the average margin by 1.516 nats before scaling and by 0.326 after.",
+  "here": "The inverse temperature is always fitted on other boards than the one being scored. This is the measure used to put the 20 groups in order.",
+  "passages": [
+   "paper:5.2",
+   "paper:5.4",
+   "paper:5.5",
+   "paper:4.4"
+  ],
+  "figure": "groups",
+  "sources": [
+   {
+    "cite": "Guo et al., 2017",
+    "url": "https://arxiv.org/abs/1706.04599",
+    "where": "Section 4.2",
+    "says": "The fitted temperature changes every probability and keeps the predicted class."
+   }
+  ]
+ },
+ {
+  "id": "leave-one-board-out",
+  "term": "Leave-one-board-out",
+  "also": [
+   "leave-one-group-out cross-validation",
+   "LOTO (leave one topic out)"
+  ],
+  "plain": "A way of testing a fitted number on prompts that were not used to fit it. The number is fitted on all the boards except one and used on that one. This is repeated until every board has had its turn.",
+  "example": "The inverse temperature used for the Sports prompts is fitted on the other five new boards.",
+  "here": "The paper also does something different under a similar name: it removes one board from the whole calculation, to see whether a result depends on that board.",
+  "passages": [
+   "paper:5.1",
+   "paper:5.6",
+   "supplement:S5.7",
+   "supplement:S6.5"
+  ],
+  "figure": "scale",
+  "sources": [
+   {
+    "cite": "scikit-learn user guide",
+    "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+    "where": "Section 3.1.2.4.3",
+    "says": "Each split keeps one group for testing and uses all the other groups for fitting."
+   },
+   {
+    "cite": "Jurafsky and Martin, 2026",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/4.pdf",
+    "where": "Section 4.10",
+    "says": "Describes cross-validation: each part of the data is the test set once and the results are averaged."
+   }
+  ]
+ },
+ {
+  "id": "rank-disagreement",
+  "term": "Disagreement between rankings",
+  "also": [
+   "misranking",
+   "strict reversal"
+  ],
+  "plain": "Two groups of heads are compared by two measures, and the group that is higher on the first measure is lower on the second. Counting such pairs shows how often one measure would favour a group that the other places lower.",
+  "example": "In Qwen3-4B, the group with the larger scaled margin gave fewer correct answers in 47 of 190 pairs of groups.",
+  "here": "There are 20 groups, which make 190 pairs. A pair with equal accuracy stays in the 190 and is not counted as a disagreement. Geng et al. compare circuits, which are chosen subsets of a model’s parts.",
+  "passages": [
+   "paper:5.4",
+   "paper:5.3",
+   "supplement:S6.3"
+  ],
+  "figure": "groups",
+  "sources": [
+   {
+    "cite": "Geng et al., 2026",
+    "url": "https://arxiv.org/abs/2610.02098v2",
+    "where": "Section 1 and Appendix A.3",
+    "says": "Counts pairs in which the score prefers the candidate that performs worse, and divides by all pairs, ties included."
+   }
+  ]
+ },
+ {
+  "id": "matched-swapped-targets",
+  "term": "Matched and swapped targets",
+  "also": [
+   "original and exchanged assignment"
+  ],
+  "plain": "With matched targets, each answer the model gave is marked against the correct answer to its own prompt. With swapped targets, it is marked against the correct answer to the other prompt of the pair. The model’s answers stay the same.",
+  "example": "On the original 48 prompts, doubling raised the number of hits from 33 to 38 with matched targets and from 4 to 5 with swapped targets.",
+  "here": "The paper writes M for the matched count and C for the swapped count. “Matched” has a second meaning in “layer-matched control group”, where it refers to the number of heads in each layer.",
+  "passages": [
+   "paper:2.3",
+   "paper:2.4",
+   "paper:2.6"
+  ],
+  "figure": "swap",
+  "sources": [
+   {
+    "cite": "Anudeep and Poddar, 2026",
+    "url": "https://arxiv.org/abs/2611.30538v1",
+    "where": "Appendix I",
+    "says": "Compares the total score of the correct pairing of two images and two captions with that of the swapped pairing."
+   },
+   {
+    "cite": "Fisher et al., 2019",
+    "url": "https://www.jmlr.org/papers/v20/18-760.html",
+    "where": "Section 3",
+    "says": "Defines a switched loss, in which one input is taken from a different example so that it no longer matches the outcome."
+   }
+  ]
+ },
+ {
+  "id": "random-assignment",
+  "term": "Random assignment",
+  "also": [
+   "permutation",
+   "switched loss"
+  ],
+  "plain": "Deciding by the toss of a fair coin, separately for each pair, whether to swap its two targets. The average result over all possible tosses is halfway between the matched and the swapped result.",
+  "example": "After doubling, the original prompts give 38 matched hits and 5 swapped hits, so random assignment gives 21.5 hits on average.",
+  "here": "The paper calculates this average exactly as R = (M + C)/2, without tossing coins. Fisher et al. always take the switched value from another example. Here each pair keeps its own targets half the time.",
+  "passages": [
+   "paper:2.5",
+   "paper:2.6",
+   "supplement:S5.1"
+  ],
+  "figure": "swap",
+  "sources": [
+   {
+    "cite": "Fisher et al., 2019",
+    "url": "https://www.jmlr.org/papers/v20/18-760.html",
+    "where": "Section 8.2, Eq. 8.2",
+    "says": "Switches one input between examples that agree on the other inputs and measures the average loss."
+   }
+  ]
+ },
+ {
+  "id": "matching-benefit",
+  "term": "Matching benefit",
+  "also": [
+   "interaction term"
+  ],
+  "plain": "How much higher the result is when each answer is marked against its own prompt than when the targets are assigned at random. To calculate it, subtract the swapped result from the matched result and divide by 2. A model that gives the same answer to both prompts of a pair has a matching benefit of 0 on that pair.",
+  "example": "On the original prompts, doubling raised the matching benefit from 14.5 to 16.5 hits, which is 2 of the 5 extra hits.",
+  "here": "The name is the paper’s own. The paper writes B = M − R and also uses it for payouts, log scores and ranks.",
+  "passages": [
+   "paper:2.5",
+   "paper:2.6",
+   "supplement:S5.2"
+  ],
+  "figure": "swap",
+  "sources": [
+   {
+    "cite": "Anudeep and Poddar, 2026",
+    "url": "https://arxiv.org/abs/2611.30538v1",
+    "where": "Appendix I",
+    "says": "Uses the correct pairing’s total score minus the swapped pairing’s, which is four times this quantity when the four scores are averaged as in the paper."
+   }
+  ]
+ },
+ {
+  "id": "assignment-bounds",
+  "term": "Upper and lower bound over assignments",
+  "also": [
+   "best order and worst order"
+  ],
+  "plain": "The highest and lowest totals that the same answers could get if each pair’s targets could be swapped or kept. The upper bound uses the better order for every pair, and the lower bound uses the worse one.",
+  "example": "On the new prompts in Qwen3-4B, the upper bound fell from 51 hits before doubling to 45 after.",
+  "here": "Finding these bounds requires the correct answers, so they describe the results afterwards and are not something the model could achieve by itself. Zhu et al. compare whole pairings by the model’s own scores.",
+  "passages": [
+   "paper:7.1",
+   "paper:7.2",
+   "paper:7.3",
+   "paper:7.4"
+  ],
+  "figure": "swap",
+  "sources": [
+   {
+    "cite": "Zhu et al., 2026",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/1314de02ac3a56579e479737773931d6-Abstract-Conference.html",
+    "where": "Section 3.1",
+    "says": "Considers every way of pairing the images with the captions and asks whether the correct pairing has the highest total score."
+   }
+  ]
+ },
+ {
+  "id": "expected-payout",
+  "term": "Expected payout",
+  "also": [
+   "expected value"
+  ],
+  "plain": "The average amount that a bet would pay if the same draw were repeated many times. It is each possible payment multiplied by its probability, added together. The best bet is the one with the highest expected payout.",
+  "example": "When a miss pays nothing, a bet on Pizza with 54 of the 100 tickets and a prize of 4 has an expected payout of 2.16.",
+  "here": "The payouts in the results are expected payouts of the bets the model chose. No tickets were drawn.",
+  "passages": [
+   "paper:6.2",
+   "paper:6.3",
+   "paper:6.7"
+  ],
+  "figure": "bets",
+  "sources": [
+   {
+    "cite": "OpenStax, Introductory Statistics 2e",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation",
+    "where": "Section 4.2",
+    "says": "Multiply each value by its probability and add the products to get the expected value, or long-term average."
+   }
+  ]
+ },
+ {
+  "id": "distractor",
+  "term": "Distractor",
+  "also": [
+   "wrong option"
+  ],
+  "plain": "A wrong answer that a model or a person may choose instead of the correct one.",
+  "example": "Qwen3-4B bet on Fish, which had only 2 of the 100 tickets, 45 times before head 32.0 was zeroed and never afterwards.",
+  "here": "Here a distractor is one of the listed answers, as in a multiple-choice test. Niu et al., whom the paper cites, use “distraction” for something else: irrelevant or false text in the prompt that changes the model’s answer.",
+  "passages": [
+   "paper:7.5",
+   "paper:6.2",
+   "paper:6.4",
+   "supplement:S10.1"
+  ],
+  "figure": "bets",
+  "sources": [
+   {
+    "cite": "Alhazmi et al., 2024",
+    "url": "https://arxiv.org/abs/2402.01512",
+    "where": "Section 1",
+    "says": "Calls the plausible wrong options of a multiple-choice question distractors."
+   },
+   {
+    "cite": "Niu et al., 2025",
+    "url": "https://aclanthology.org/2025.acl-long.791/",
+    "where": "Sections 1 and 4.2",
+    "says": "Studies text in the prompt that draws a model towards a wrong token, and reduces the effect by zeroing some heads."
+   }
+  ]
+ },
+ {
+  "id": "linear-readout",
+  "term": "Linear readout",
+  "also": [
+   "linear probe",
+   "linear classifier"
+  ],
+  "plain": "A simple calculation trained to predict something from the numbers inside a model. It multiplies each number by a learned weight and adds the results. If it predicts well on held-out prompts, the information can be read from those numbers, but the model itself may not use it.",
+  "example": "At block 28, the readout got both bets right on 4 of the 144 pairs when the prompt did not print the expected payouts.",
+  "here": "The readout predicts Pizza or Cake from the residual stream at the last token of the prompt. It was trained on 36 other prompts in which the expected payouts were shown.",
+  "passages": [
+   "supplement:S9.2",
+   "supplement:S9.3",
+   "supplement:S9.4"
+  ],
+  "figure": null,
+  "sources": [
+   {
+    "cite": "Hewitt and Liang, 2019",
+    "url": "https://arxiv.org/abs/1909.03368",
+    "where": "Sections 1 and 3.1",
+    "says": "Defines probes as models trained to predict a property from a representation, and warns that a probe may learn the task by itself."
+   }
+  ]
+ },
+ {
+  "id": "output-projection-readout",
+  "term": "Early output scores",
+  "also": [
+   "logit lens",
+   "output projection"
+  ],
+  "plain": "The logits that the model would give if it stopped after a chosen layer. They are obtained by applying the model’s own last calculation to the residual stream at that layer. No new training is needed.",
+  "example": "At block 28, these scores ranked Pizza above Cake on all 1,152 main prompts of the betting task.",
+  "here": "The paper calls this “output projection”. That phrase also names the learned table that multiplies a head’s output, which is a different thing. The literature’s name for this method is the logit lens.",
+  "passages": [
+   "supplement:S9.2",
+   "supplement:S9.4"
+  ],
+  "figure": null,
+  "sources": [
+   {
+    "cite": "Belrose et al., 2023",
+    "url": "https://arxiv.org/abs/2303.08112",
+    "where": "Section 1",
+    "says": "Describes the logit lens, which applies the model’s own final step to the numbers inside an earlier layer, and reports that it can be unreliable."
+   }
+  ]
+ },
+ {
+  "id": "blackwell-deficiency",
+  "term": "Blackwell deficiency",
+  "also": [
+   "Le Cam deficiency",
+   "directed deficiency"
+  ],
+  "plain": "A measure of how closely one model’s answers can be imitated using only another model’s answers. The imitation may replace each answer by a random one, using the same rule on both prompts of a pair. It is 0 when exact imitation is possible, and larger when even the best imitation is worse.",
+  "example": "On the original prompts, the average deficiency is 0.05010 for imitating the doubled model from the unedited one and 0.00134 in the other direction, so the doubled model’s answers show more clearly which prompt was given.",
+  "here": "The paper calculates it for the sixteen answer probabilities on the two prompts of a pair. “Net” is the first direction minus the second, and a positive value favours the edited model. Banerjee et al. measure the error in a different way, with a divergence.",
+  "passages": [
+   "supplement:S11.1",
+   "supplement:S11.2",
+   "supplement:S11.6"
+  ],
+  "figure": null,
+  "sources": [
+   {
+    "cite": "Bertschinger and Rauh, 2014",
+    "url": "https://arxiv.org/abs/1401.3146",
+    "where": "Definitions 2 and 3, Theorem 4",
+    "says": "One source of information is at least as useful as another for every decision exactly when it can reproduce the other by adding randomness."
+   },
+   {
+    "cite": "Banerjee et al., 2018",
+    "url": "https://arxiv.org/abs/1807.05103",
+    "where": "Section II",
+    "says": "Explains that deficiencies measure the cost of approximating one observation from another."
+   }
+  ]
+ }
+]

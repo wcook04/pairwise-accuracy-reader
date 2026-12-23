@@ -1,4 +1,120 @@
-import type { FigureView } from "../views";
-const Page = () => <p className="app-state">To come</p>;
-const view: FigureView = { Page, Panel: Page };
+// Figure 4: matched and swapped targets. The model's answers stay as they are, and each pair of prompts is marked twice.
+import { Fig, fmt, Seg, type Explanation } from "../../chart";
+import type { FigureView, ViewProps } from "../views";
+import { Pair, PairTable } from "./Pair";
+import { Scale } from "./Scale";
+import { ARM, half, headline, meaning, modelOf, pairOf, result, sameAnswer, useChosen, type Chosen, type SetId } from "./state";
+import { encode, split, type Arm } from "./swaps";
+import { Tiles } from "./Tiles";
+import "./swap.css";
+
+const SETS: { id: SetId; label: string }[] = [{ id: "original", label: "48 original" }, { id: "new4b", label: "96 new" }, { id: "new17b", label: "96 new, Qwen3-1.7B" }];
+
+function useFigure({ q, set }: ViewProps) {
+  const c = useChosen(q);
+  const flip = (i: number) => c.flips.map((f, k) => (k === i ? !f : f));
+  return {
+    c, set,
+    prompts: <Seg<SetId> label="Prompts" value={c.set} options={SETS} onChange={(id) => set({ set: id === "original" ? undefined : id, pair: undefined, flip: undefined })} />,
+    model: <Seg<Arm> label="Model" value={c.arm} options={(["unedited", "doubled"] as const).map((id) => ({ id, label: ARM[id] }))} onChange={(arm) => set({ arm: arm === "doubled" ? undefined : arm })} />,
+    swap: () => set({ flip: encode(flip(c.at)) }),
+    show: (i: number) => set({ pair: c.study.pairs[i].key }),
+    press: (i: number) => set({ pair: c.study.pairs[i].key, flip: encode(flip(i)) }),
+    flips: (f: boolean[]) => set({ flip: encode(f) }),
+  };
+}
+type Figure = ReturnType<typeof useFigure>;
+
+function explain(c: Chosen): Explanation {
+  const { study, side } = c, t = side.totals, { answers, targets } = pairOf(c, c.at);
+  return {
+    shows: <>The {study.run.prompts.length} prompts form {study.pairs.length} pairs. The two prompts of a pair differ in one clue and have different targets. The study marks the model’s two answers twice, first against the matched targets and then with the two targets swapped. The model is not run again, and its answers do not change.</>,
+    read: <>An answer is correct when it is the same as the target beside it. In the squares, the first number is the count against the matched targets and the second is the count against the swapped targets. In the chart, the distance between the two marks of a model is larger when its answers depend more on the clue that changes.</>,
+    example: <>For the targets {targets[0]} and {targets[1]}, the model answered {answers[0]} and {answers[1]}. That is {side.orders[c.at].kept} correct against the matched targets and {side.orders[c.at].swapped} against the swapped targets. Over all pairs the counts are {t.matched} and {t.swapped}.</>,
+    care: <>A low count against the swapped targets is not a fault of the model. An answer that is correct for its own prompt is always incorrect for the other prompt. The largest total chooses the better marking for each pair after seeing the answers, so it is a limit and could not be used as a method.</>,
+  };
+}
+
+function Method({ f: { c, show } }: { f: Figure }) {
+  const same = sameAnswer(c), twin = same < 0 ? null : pairOf(c, same);
+  const { study, set, at } = c, { a, b, targets, clue } = pairOf(c, at), n = study.run.prompts.length;
+  return (
+    <div className="sw-method">
+      <section>
+        <h3>The task</h3>
+        <p>The language model {modelOf(set)} was given {n} prompts. Each has three clues and sixteen possible answers, and one answer, the <b data-is="target">target</b>, is correct. The prompts form {study.pairs.length} pairs. The two prompts of a pair differ in one clue. In the pair shown here, the target is {targets[0]} when the clue is <i>{a.prompt.clues[clue]}</i>, and {targets[1]} when it is <i>{b.prompt.clues[clue]}</i>.</p>
+      </section>
+      <section>
+        <h3>Marking the answers twice</h3>
+        <p>The study first marks each answer against the target of its own prompt, its <b>matched target</b>. This count is the usual <span className="sw-one">top-1</span> accuracy. It then exchanges the two targets of each pair and marks the same answers again, against the <b>swapped targets</b>.</p>
+      </section>
+      <section>
+        <h3>Why the answers are marked twice</h3>
+        <p>A model can be correct without using the clue that changes. {twin && <>For the pair <button type="button" onClick={() => show(same)}>{twin.targets.join(" and ")}</button>, the model{c.arm === "doubled" ? " after doubling" : ""} answered {twin.answers[0]} to both prompts. One of these answers is correct, with matched or with swapped targets. </>}If the model gave one answer to both prompts of every pair, the two counts would be equal. Their difference therefore measures how far the answers depend on the clue that changes.</p>
+      </section>
+      <section>
+        <h3>The edit</h3>
+        <p><b>Doubling</b> multiplies the output of eight selected <b>attention heads</b> by two. An attention head is a unit of the model that carries information from earlier words to later ones.</p>
+      </section>
+      <section>
+        <h3>The result</h3>
+        <p>{result(c)}</p>
+      </section>
+    </div>
+  );
+}
+
+function Random({ c }: { c: Chosen }) {
+  const { M, R, B } = split(c.study), { unedited: u, doubled: d } = c.study, f = (x: number) => (Number.isInteger(x) ? fmt(x, 0, true) : fmt(x, 1, true));
+  return (
+    <p className="sw-random">
+      The bars show the chance of each total when a coin decides, for each pair, whether its targets are swapped (<b>random assignment</b>). The average total is halfway between the matched and the swapped count. The <b>matching benefit</b> is the matched count minus this average: {half(u.totals.benefit)} for the unedited model and {half(d.totals.benefit)} after doubling.
+      {" "}Doubling changed the matched count by {f(M)} <small>(ΔM)</small>. This is the change of {f(R)} in the average under random assignment <small>(ΔR)</small> plus the change of {f(B)} in the matching benefit <small>(ΔB)</small>.
+    </p>
+  );
+}
+
+function Totals({ f: { c, set } }: { f: Figure }) {
+  return (
+    <section className="sw-totals">
+      <header><h3>Correct answers of the model before and after doubling</h3>
+        <button type="button" className="control" aria-pressed={c.random} onClick={() => set({ see: c.random ? undefined : "random" })}>Random assignment</button></header>
+      <Scale c={c} />
+      {c.random && <Random c={c} />}
+    </section>
+  );
+}
+
+function Page(props: ViewProps) {
+  const f = useFigure(props), { c } = f;
+  return (
+    <div className="sw">
+      <Method f={f} />
+      <Fig title={<span className="finding">{headline(c)}</span>} sub={meaning(c)} explain={explain(c)}>
+        <div className="sw__controls">{f.prompts}{f.model}</div>
+        <div className="sw__grid">
+          <section><h3>One pair of prompts</h3><Pair c={c} onSwap={f.swap} /><PairTable c={c} /></section>
+          <section><h3>All {c.study.pairs.length} pairs: {c.total} correct answers</h3><Tiles c={c} onPress={f.press} onFlips={f.flips} /></section>
+        </div>
+        <Totals f={f} />
+      </Fig>
+    </div>
+  );
+}
+
+function Panel(props: ViewProps) {
+  const f = useFigure(props), { c } = f;
+  return (
+    <div className="sw sw--panel">
+      <Fig title={<span className="finding">{headline(c)}</span>} explain={explain(c)}
+        sub={`The two prompts of a pair differ in one clue. The study marks the model’s answers against their own targets, then with the two targets of each pair swapped. ${meaning(c)}`}>
+        <div className="sw__controls">{f.prompts}{f.model}</div>
+        <Pair c={c} onSwap={f.swap} />
+        <Totals f={f} />
+      </Fig>
+    </div>
+  );
+}
+
+const view: FigureView = { Page, Panel };
 export default view;

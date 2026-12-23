@@ -1,0 +1,354 @@
+/* The claims of the paper (ClaimGraph.tsx). The places and sizes of the cards, words and lines are set in pixels by
+   layout.ts. The ground of a card is its figure's colour, and amber is the claim in hand and the open link. */
+
+.claims {
+  --line: color-mix(in oklab, var(--rel-supports) 85%, var(--ink));
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 12px 16px 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.claims p,
+.claims h3 {
+  margin: 0;
+}
+
+.claims__note {
+  flex: none;
+  margin: 0 0 10px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.claims .claims__note {
+  margin-bottom: 10px;
+}
+
+.claims__note button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.claims__word {
+  white-space: nowrap;
+}
+
+.claims__box {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: auto;
+}
+
+.claims__stage {
+  position: relative;
+  overflow: hidden;
+  /* The same in every claim, so that a card keeps its type as it moves. */
+  font-size: clamp(14px, min(calc(11px + 1.05cqw), 2.3cqh), 20px);
+  line-height: 1.35;
+}
+
+.claims__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.claims__lines [data-by="site"] .line__across {
+  stroke-dasharray: 5 4;
+}
+
+.claims__lines .line__head {
+  fill: var(--line);
+  stroke: none;
+}
+
+.claims__lines [data-open] {
+  stroke: var(--lit-line);
+  stroke-width: 2.5;
+}
+
+.claims__lines [data-open] .line__head {
+  fill: var(--lit-line);
+}
+
+/* ---- A card ---- */
+
+.claim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--tone) 34%, var(--panel));
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  transition: border-color var(--t-hover) var(--ease-out);
+}
+
+.claim[data-home] {
+  z-index: 1;
+  border-color: var(--lit-line);
+  box-shadow: inset 0 0 0 1.5px var(--lit-line);
+}
+
+/* As wide as the card will be, so that no line breaks anew while the card grows. */
+.claim__in {
+  width: var(--card);
+  margin: -1px;
+}
+
+.claim[data-home] .claim__in {
+  width: var(--full);
+}
+
+.claims .claim__name {
+  padding: 0.44em 0.75em;
+  font: 600 1em/1.28 var(--font-sans);
+  text-wrap: balance;
+}
+
+.claim__title {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-wrap: inherit;
+}
+
+button.claim__title {
+  cursor: pointer;
+}
+
+/* The whole card is pressed, and has the outline. */
+button.claim__title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.claim__title:focus-visible {
+  outline: none;
+}
+
+.claim:has(.claim__title:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.claims .claim__says {
+  padding: 0 0.75em 0.4em;
+  font: 400 1em/1.38 var(--font-serif);
+  text-wrap: pretty;
+}
+
+.claim:not([data-home], [data-says]) .claim__says {
+  position: absolute;
+  visibility: hidden;
+}
+
+.claims .claim__foot {
+  padding: 0 0.75em 0.5em;
+  color: var(--ink-2);
+  line-height: 1.2;
+}
+
+.claim__foot > span {
+  font-size: max(13px, 0.86em);
+}
+
+.claim__foot b {
+  margin-right: 0.8em;
+  color: var(--tone);
+  font-weight: 600;
+}
+
+.claim__go {
+  color: var(--tone);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.claim:not([data-home], [data-open]) .claim__foot {
+  visibility: hidden;
+}
+
+/* ---- A word and its reason ---- */
+
+.link__word,
+.link__why {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.link__word {
+  color: var(--ink-2);
+  font: 600 1em/1.2 var(--font-sans);
+  white-space: nowrap;
+}
+
+.link[data-open] .link__word {
+  color: var(--lit);
+}
+
+.link__why {
+  width: var(--why);
+  visibility: hidden;
+  opacity: 0;
+}
+
+.link[data-open] .link__why {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 200ms 120ms var(--ease-out);
+}
+
+.link__why .link__by {
+  padding-top: 0.2em;
+  color: var(--ink-2);
+  font-size: max(13px, 0.86em);
+}
+
+/* In a narrow pane what made the link follows on from the reason. */
+@container (max-width: 591px) {
+  .link__why p {
+    display: inline;
+  }
+
+  .link__why .link__by {
+    margin-left: 0.4em;
+  }
+}
+
+/* ---- All the claims ---- */
+
+.whole {
+  flex: none;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.whole__box {
+  position: relative;
+}
+
+.whole__arcs {
+  display: block;
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+
+.whole__arcs [data-mine] {
+  stroke: var(--lit-line);
+  stroke-width: 1.75;
+}
+
+.whole__marks {
+  display: flex;
+}
+
+.whole__marks button {
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+  height: 22px;
+  padding: 2px 0 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.whole__marks i {
+  width: min(13px, calc(var(--step) - 3px));
+  height: 13px;
+  border-radius: 3px;
+  background: var(--tone);
+  transition: transform var(--t-hover) var(--ease-out);
+}
+
+.whole__marks [aria-current] i {
+  background: var(--lit-line);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--lit-line);
+}
+
+.whole__names {
+  position: relative;
+}
+
+.whole__names span {
+  position: absolute;
+  color: var(--tone);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.whole__at {
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.whole__at b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .claim:not([data-home]):hover {
+    border-color: var(--tone);
+  }
+
+  .whole__marks button:hover i {
+    transform: scale(1.25);
+  }
+}
+
+@media (pointer: coarse), (max-width: 480px) {
+  .claims .claim:not([data-home]) .claim__name {
+    padding-block: max(0.44em, calc(22px - 0.64em));
+  }
+
+  .whole__marks button {
+    height: 44px;
+    margin-bottom: -20px;
+    position: relative;
+    z-index: 1;
+  }
+}

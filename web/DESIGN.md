@@ -83,7 +83,8 @@ This replaces any earlier instruction about words. The site explains. It never a
    it. Show fewer things first. Detail for a researcher stands lower or behind a control with a literal name.
 7. **Test:** a person who knows nothing reads the page once and can say what was done, what was measured, what happened and what it means, without guessing at any word.
 
-- Name who does what. The model chooses, ranks, bets. Heads are doubled, zeroed or patched by us; “we” is the paper’s author.
+- Name who does what. The model gives probabilities, chooses, bets. The study selects, doubles, measures. In the site’s own words say “the study”, never “we”, which a
+  reader cannot place. “We” stands only in the paper’s text.
 - Short plain sentences, British spelling. No em dashes. No sentence of the form “not X, but Y”. No “rests on”, “leaves out”, “silent”,
   “reveals”, “crucial”, “key insight”. No instruction lines such as “Click a row to…”. A control is named for what it changes.
 - Keep every limit the paper states: two models of one family, hand-written prompts, groups that share heads and prompts.
