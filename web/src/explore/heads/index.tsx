@@ -46,13 +46,15 @@ function steps(f: Figure, show: Shown): Step[] {
       task, measured,
       { name: "Activation patching", says: <>An <b>attention head</b> is a component of the model that reads the running result and adds its output to it. The four later heads read a result that already contains what the four earlier heads added. The study copies outputs to measure how much of the earlier heads’ effect passes through the later ones.</> },
       { name: "Patched outputs", says: <>Each prompt is run twice. In this run the four earlier heads are {first}, and in the second run {second}. The outputs of the four later heads in this run are replaced with their outputs from the second run. This is called <b>activation patching</b>.</> },
-      { name: "Result", says: <>With their own outputs the mean margin is {fmt(own.D, 3)} nats. With the copied outputs it is {fmt(copied.D, 3)}, a change of {fmt(copied.D - own.D, 3, true)}. Part of the earlier heads’ effect on the margin passes through these four later heads. The study did not test other groups of later heads.</> },
+      { name: "Result", says: <>With their own outputs the mean margin is {fmt(own.D, 3)} nats. With the copied outputs it is {fmt(copied.D, 3)}, a change of {fmt(copied.D - own.D, 3, true)}.</> },
+      { name: "Interpretation", says: <>If the later heads did not respond to the earlier ones, copying their outputs would change nothing. The change shows that part of the earlier heads’ effect on the margin passes through these four later heads. The study did not test other groups of later heads.</> },
     ];
   }
   return [
     task, measured,
     { name: "Intervention", says: <>The model works through {layers} layers in order, each with {perLayer} <b>attention heads</b>. A head reads the running result and adds its output to it. The study tested {TRIED} heads beforehand and chose the eight that had the largest effect on the model’s answers. Four are in layers {span("early")} and four in layers {span("late")}. <b>Doubling</b> a head multiplies its output by 2. <b>Zeroing</b> a head multiplies its output by 0.</> },
-    { name: "Result", says: <>Doubling all eight raised the mean margin by {fmt(gain.eight, 3)} nats. Doubling the earlier four alone raised it by {fmt(gain.early, 3)}, which is {percent(share)} of that, and the later four alone by {fmt(gain.late, 3)}. So most of the increase comes from the earlier four. The largest margin did not come with the most correct answers: with all eight doubled {f.four[3].hits} of {base.rows.length} answers were correct, and with the earlier four doubled {f.four[2].hits}.</> },
+    { name: "Result", says: <>Doubling all eight raised the mean margin by {fmt(gain.eight, 3)} nats. Doubling the earlier four alone raised it by {fmt(gain.early, 3)}, which is {percent(share)} of that, and the later four alone by {fmt(gain.late, 3)}.</> },
+    { name: "Interpretation", says: <>Most of the increase comes from the earlier four heads, so the margin helps to find which heads have an effect. The largest margin did not come with the most correct answers: with all eight doubled {f.four[3].hits} of {base.rows.length} answers were correct, and with the earlier four doubled {f.four[2].hits}.</> },
   ];
 }
 function finding({ now, base, own }: Figure) {

@@ -119,7 +119,7 @@ function Method({ c }: { c: Chosen }) {
       </section>
       <section>
         <h3>The edit</h3>
-        <p>{MODEL[c.m]} works through the text in {layers} stages, called <b>layers</b>. Each layer has {heads} <b>attention heads</b>, units that carry information from earlier words to later ones. <b>Doubling</b> multiplies a head’s output by two. The study doubled eight heads at a time. The <b>selected group</b> is eight heads {c.m === "new4b" ? "that had the largest effect on the model’s answers in an earlier test" : "that raised the margin most when each was doubled alone, on 48 earlier prompts"}. The 19 <b>control groups</b> are eight heads picked at random from the same layers, for comparison.</p>
+        <p>{MODEL[c.m]} works through the text in {layers} stages, called <b>layers</b>. Each layer has {heads} <b>attention heads</b>, components that carry information from earlier words to later ones. <b>Doubling</b> multiplies a head’s output by two. The study doubled eight heads at a time. The <b>selected group</b> is eight heads {c.m === "new4b" ? "that had the largest effect on the model’s answers in an earlier test" : "that raised the margin most when each was doubled alone, on 48 earlier prompts"}. The 19 <b>control groups</b> are eight heads picked at random from the same layers, for comparison.</p>
       </section>
       <section>
         <h3>One prompt before and after the edit</h3>

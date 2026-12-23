@@ -79,6 +79,8 @@ This replaces any earlier instruction about words. The site explains. It never a
 4. **Assume nothing.** The reader has not seen another page, the paper, or any paper. Order: the task, one example worked in full with its names and numbers, what
    was measured, what was changed, what happened, what it means. No step is skipped because it seems obvious.
 5. **Say why each measurement was made** in one sentence before showing it.
+   **And end by saying what the result means.** Every step of the overview has a last sentence that says what follows from the result, what it cannot show, or what the
+   next step tests because of it. A before-and-after table or a ranking shows it. A figure ends on “Interpretation”. State it as a fact with its numbers, never as a hook.
 6. **A drawing can be read from its labels alone.** An axis title says what is measured, its unit and which way is more. A mark that matters has its name and value beside
    it. Show fewer things first. Detail for a researcher stands lower or behind a control with a literal name.
 7. **Test:** a person who knows nothing reads the page once and can say what was done, what was measured, what happened and what it means, without guessing at any word.

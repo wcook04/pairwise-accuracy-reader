@@ -3,7 +3,7 @@ import { Fig, fmt, Seg, type Explanation } from "../../chart";
 import type { FigureView, ViewProps } from "../views";
 import { Pair, PairTable } from "./Pair";
 import { Scale } from "./Scale";
-import { ARM, half, headline, meaning, modelOf, pairOf, result, sameAnswer, useChosen, type Chosen, type See, type SetId } from "./state";
+import { ARM, half, headline, meaning, modelOf, pairOf, result, sameAnswer, together, useChosen, type Chosen, type See, type SetId } from "./state";
 import { encode, split, type Arm } from "./swaps";
 import { Tiles } from "./Tiles";
 import "./swap.css";
@@ -59,6 +59,10 @@ function Method({ f: { c, show } }: { f: Figure }) {
       <section>
         <h3>The result</h3>
         <p>{result(c)}</p>
+      </section>
+      <section>
+        <h3>Interpretation</h3>
+        <p>{together(c)}</p>
       </section>
     </div>
   );

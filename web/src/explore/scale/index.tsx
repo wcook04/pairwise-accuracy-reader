@@ -60,7 +60,7 @@ function Task({ s }: { s: State }) {
 }
 const Why = () => (
   <div className="scale__why">
-    <p>The study changes the outputs of attention heads, units that each add a list of numbers to the model’s running calculation, and measures the pairwise margin again.</p>
+    <p>The study changes the outputs of attention heads, components that each add a list of numbers to the model’s running calculation, and measures the pairwise margin again.</p>
     <p>A change can raise the margin by multiplying every log probability, as the first slider does above 1. The study removes this with <b>temperature scaling</b>: it multiplies each version’s log probabilities by the number that best fits the correct answers.</p>
   </div>
 );

@@ -73,3 +73,23 @@ export const Bars = ({ title, rows, max }: { title: ReactNode; rows: readonly Ba
   </figure>
 );
 
+/** What changed, one row for each score or round, with the direction in words. */
+export interface Row { name: ReactNode; note?: ReactNode; from: ReactNode; to: ReactNode; way?: "higher" | "lower"; right?: readonly [boolean, boolean] }
+export const Change = ({ title, after = "Eight heads doubled", rows }: { title?: ReactNode; after?: string; rows: readonly Row[] }) => {
+  const say = (value: ReactNode, right?: boolean) => <>{value}{right !== undefined && <small data-right={right || undefined}>{right ? "✓ correct" : "✗ wrong"}</small>}</>;
+  return (
+    <table className="change">
+      <thead><tr><th scope="col">{title}</th><th scope="col">Unchanged</th><th scope="col">{after}</th></tr></thead>
+      <tbody>{rows.map((r, i) => <tr key={i} style={{ "--i": i } as CSSProperties}><th scope="row">{r.name}{r.note && <small>{r.note}</small>}</th><td>{say(r.from, r.right?.[0])}</td><td data-way={r.way}>{say(r.to, r.right?.[1])}{r.way && <small>{r.way === "higher" ? "▲" : "▼"} {r.way}</small>}</td></tr>)}</tbody>
+    </table>
+  );
+};
+
+/** The twenty groups in order, from first to last, by each of two scores. */
+export const Ranks = ({ rows }: { rows: readonly { name: string; place: number; says: string }[] }) => (
+  <figure className="ranks">
+    <figcaption>The twenty groups in order, first to last, by each score</figcaption>
+    {rows.map((r) => <div key={r.name}><p><span>{r.name}</span><b>{r.says}</b></p><ol aria-label={`${r.name}: the picked eight are ${r.says}`}>{Array.from({ length: 20 }, (_, i) => <li key={i} data-selected={i + 1 === r.place || undefined} style={{ "--i": i } as CSSProperties}>{i + 1}</li>)}</ol></div>)}
+    <p className="key"><span><i data-picked="" />the picked eight</span><span><i />another group of eight heads</span></p>
+  </figure>
+);

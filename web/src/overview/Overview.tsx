@@ -31,7 +31,7 @@ export function Overview() {
     <div className="over">
       <header className="over__top">
         <h1>{PAPER}</h1>
-        <p>In this paper from December 2026, Will Cook changed a language model and tested it on a guessing game. This page explains the study in nine short steps.</p>
+        <p>Researchers change parts of a language model to find out what those parts do. They often judge a change by comparing the probabilities of two words. In this paper from December 2026, Will Cook tested a change in a guessing game. It made the correct word more probable compared with one wrong word, and the model gave fewer correct guesses. This page explains the study in nine short steps.</p>
       </header>
       <Step n={1} title="The game" scene={<Round data={o.round[0]} />}>
         <p className="step__note">Any player can be the Chameleon, and three to eight people can play. In the full game the Chameleon also has to say a clue, and the players then vote on who the Chameleon is. The study uses only the model’s guess, and its clues were written for the study. <a href={RULES}>Rules from the publisher (PDF)</a></p>
@@ -51,7 +51,7 @@ export function Overview() {
         <p className="step__note">The method that evens out the probabilities is called temperature scaling.</p>
       </Step>
       <Step n={8} title="A second task: betting" figure="bets" passage="6.2" scene={<Betting bets={o.bets} />} />
-      <Step n={9} title="Recommendation" passage="7.7" scene={<Advice rounds={o.rounds} changed={o.changed} />} />
+      <Step n={9} title="Recommendation" passage="7.7" scene={<Advice rounds={o.rounds} changed={o.changed} groups={o.groups} />} />
     </div>
   );
 }

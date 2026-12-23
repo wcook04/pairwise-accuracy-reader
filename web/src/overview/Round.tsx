@@ -21,7 +21,8 @@ const beats = (target: string, guess: string): readonly Beat[] => [
   { says: "A good clue shows the other players that you know the secret word, without giving it away to the Chameleon.", ms: 5600 },
   { says: "The Chameleon has to work out the word from these clues. In this study it is Qwen3‑4B, a language model: a program that reads and writes text.", ms: 5800 },
   { says: `The model gives every word a probability of being the secret word. ${guess} gets the highest, so ${guess} is its guess.`, ms: 6000 },
-  { says: `It doesn’t say this guess to the other players. The guess is wrong: the secret word is ${target}.`, ms: 0 },
+  { says: `It doesn’t say this guess to the other players. The guess is wrong: the secret word is ${target}.`, ms: 5200 },
+  { says: `${target} has the second‑highest probability of the sixteen words. Whether the model did well depends on how its guess is scored, so the next step shows two ways to score it.`, ms: 0 },
 ];
 
 export function Round({ data }: { data: Data }) {

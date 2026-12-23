@@ -69,3 +69,13 @@ test("the average payments: the best food for each payment is the best guess of 
   expect(FOODS.reduce((sum, [, n]) => sum + n, 13 * 2)).toBe(100);
 });
 test("the heads drawn are the eight selected, four in layers 21 to 24 and four in 29 to 35", () => { expect(o.heads.each.map((h) => h.head)).toEqual(["21.19", "22.11", "23.26", "24.29", "29.6", "29.11", "30.5", "35.25"]); });
+test("what the last sentences say", () => {
+  const { swap, bets, groups, rounds } = o, second = [...o.round[0].p].sort((a, b) => b - a)[1];
+  expect(o.round[0].p[o.round[0].names.indexOf("Toy Story")]).toBe(second);
+  expect([swap.before.matched - swap.before.swapped, swap.after.matched - swap.after.swapped]).toEqual([32, 35]);
+  expect([bets.before.optimal, bets.after.optimal]).toEqual([0, 1]);
+  expect(controls.filter((c) => c.hits === selected.hits)).toHaveLength(1);
+  expect(selected.scaled).toBeGreaterThan(groups.unedited.scaled);
+  expect(rounds.smallD.after).toBeGreaterThan(rounds.smallD.before);
+  expect(o.heads.early / o.heads.all).toBeGreaterThan(0.9);
+});

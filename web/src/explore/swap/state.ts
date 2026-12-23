@@ -76,4 +76,9 @@ export function result({ study: { unedited: { totals: a }, doubled: { totals: b 
   const x = a.matched - a.swapped, y = b.matched - b.swapped;
   return `Doubling changed the matched count from ${a.matched} to ${b.matched} and the swapped count from ${a.swapped} to ${b.swapped}, so the difference went from ${half(x)} to ${half(y)}.${b.best < a.matched ? ` Whichever pairs are swapped, the doubled model has at most ${b.best} correct answers. That is fewer than the ${a.matched} of the unedited model with no swaps.` : ""}`;
 }
+/** What the two changes mean together: the difference between the counts, and the correct answers. */
+export function together({ study: { unedited: { totals: a }, doubled: { totals: b } } }: Chosen): string {
+  const more = b.matched - b.swapped > a.matched - a.swapped, better = b.matched > a.matched;
+  return `Doubling made the difference between the two counts ${more ? "larger" : "smaller"}. ${more === better ? `The number of correct answers also ${better ? "rose" : "fell"}, so the two results agree here.` : `The number of correct answers ${better ? "rose" : "fell"}, so a larger difference does not mean more correct answers. The study therefore reports both.`}`;
+}
 export const modelOf = (set: SetId): string => MODEL[set];
