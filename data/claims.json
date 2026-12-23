@@ -15,7 +15,7 @@
   {
    "id": "titanic",
    "name": "Toy Story prompt: Titanic chosen",
-   "says": "The model was asked which film fits the clues cowboy, pixar, rescue. It scored the correct answer, Toy Story, above Finding Nemo, and scored Titanic above both. So its answer was Titanic, which is wrong.",
+   "says": "The model was asked which film fits the clues cowboy, pixar, rescue. It scored the correct answer, Toy Story, higher than Finding Nemo, and scored Titanic higher than both. So its answer was Titanic, which is wrong.",
    "passages": [
     "1.1",
     "1.2"
@@ -25,7 +25,7 @@
   {
    "id": "fixes",
    "name": "First 48 prompts: 38 correct",
-   "says": "The study doubled the output of eight attention heads, which are small components of the model, on 48 prompts. Correct first choices rose from 33 to 38. The correct answer scored above its rival on 43 prompts before and after.",
+   "says": "The study doubled the output of eight attention heads, which are small components of the model, on 48 prompts. Correct first choices rose from 33 to 38. The correct answer scored higher than its rival on 43 prompts before and after.",
    "passages": [
     "1.2",
     "2.8",
@@ -131,7 +131,7 @@
   {
    "id": "broken",
    "name": "Five corrections, seven new errors",
-   "says": "The study doubled the output of the eight selected attention heads, small components of Qwen3-4B, on 96 new prompts. Five wrong answers became correct and seven correct answers became wrong, so correct answers fell from 46 to 44. The correct answer scored above its rival on 72 prompts before and after.",
+   "says": "The study doubled the output of the eight selected attention heads, small components of Qwen3-4B, on 96 new prompts. Five wrong answers became correct and seven correct answers became wrong, so correct answers fell from 46 to 44. The correct answer scored higher than its rival on 72 prompts before and after.",
    "passages": [
     "4.4",
     "4.6"
@@ -371,7 +371,7 @@
    "from": "question",
    "to": "titanic",
    "word": "for example",
-   "why": "On this prompt the correct answer scores above its rival, and the model’s first choice is still wrong.",
+   "why": "On this prompt the correct answer scores higher than its rival, and the model’s first choice is still wrong.",
    "by": "site",
    "at": "1.1"
   },
@@ -387,7 +387,7 @@
    "from": "fixes",
    "to": "titanic",
    "word": "for example",
-   "why": "This prompt is one of the five corrections. Doubling the eight heads moved Toy Story from second place to first.",
+   "why": "This prompt is one of the five corrections. Doubling the eight heads raised the probability of Toy Story from the second highest of the sixteen to the highest.",
    "by": "paper",
    "at": "1.2"
   },
@@ -395,7 +395,7 @@
    "from": "fixes",
    "to": "third",
    "word": "because",
-   "why": "All five corrected answers already scored above their rivals. The answer that had been chosen was some other one, which the margin does not include.",
+   "why": "All five corrected answers already scored higher than their rivals. The answer that had been chosen was some other one, which the margin does not include.",
    "by": "site",
    "at": "1.2"
   },
@@ -659,7 +659,7 @@
    "from": "best",
    "to": "kept",
    "word": "but",
-   "why": "For the clue prompts, the best swaps after doubling score below the best before. For the bets, even the worst swaps after zeroing pay more than the best before.",
+   "why": "For the clue prompts, the best swaps after doubling score lower than the best before. For the bets, even the worst swaps after zeroing pay more than the best before.",
    "by": "site",
    "at": "7.4"
   },
