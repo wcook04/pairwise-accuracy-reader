@@ -17,14 +17,15 @@ const LIST = "The model’s probability for each word (six of the sixteen shown)
 const times = (margin: number) => { const x = Math.exp(margin); return fmt(x, x < 10 ? 1 : 0); };
 
 /* 2. Two ways to score the guess */
-export function Marking({ round: [a, b], film }: { round: Overview["round"]; film: Overview["cases"]["film"] }) {
-  const guess = best(film.names, film.before), at = (n: string) => percent(film.before[film.names.indexOf(n)], 0), [TOP, OTHER, PAIR, WHY] = [1, 2, 3, 4];
+export function Marking({ round: [a, b], film, rounds }: { round: Overview["round"]; film: Overview["cases"]["film"]; rounds: Overview["rounds"] }) {
+  const guess = best(film.names, film.before), at = (n: string) => percent(film.before[film.names.indexOf(n)], 0), [TOP, OTHER, PAIR, WHY, CHANCE] = [1, 2, 3, 4, 5], all = rounds.hits.before.length, top = count(rounds.hits.before), above = count(rounds.wins.before);
   const beats: Beat[] = [
     { says: `This is the same round. The model’s guess is ${guess}, the word with the highest probability.`, ms: 4800 },
     { says: `One way to score it: is the secret word at the top? ${a.target} is second, so the guess is wrong.`, ms: 5400 },
     { says: `Another way: ignore ${guess}, and compare the secret word with one chosen word. Here that is ${b.target}, called the rival.`, ms: 6000 },
     { says: `${a.target} has ${at(a.target)} and ${b.target} has ${at(b.target)}. The secret word is higher, so this counts as correct.`, ms: 5600 },
-    { says: `The rival is the secret word of a paired round, where the first clue is ${b.clues[0]} in place of ${a.clues[0]}.`, ms: 6000 },
+    { says: `The study does not pick the rival after seeing the guess. It is the secret word of a paired round, where the first clue is ${b.clues[0]} in place of ${a.clues[0]}.`, ms: 7000 },
+    { says: "The model is not told the secret word, and only the scoring uses it. The second way is still much easier: random guesses would be correct in half of the rounds. The first way, they would be correct in 1 of 16.", ms: 9000 },
     { says: "So the same round is scored wrong the first way and correct the second way.", ms: 5000 },
     { says: "Studies of language models often compare two words, as in the second way. It cannot show whether the guess itself is correct, so this study uses both ways.", ms: 0 },
   ];
@@ -33,13 +34,13 @@ export function Marking({ round: [a, b], film }: { round: Overview["round"]; fil
       const r = beat === WHY ? b : a;
       return <>
         <Seats sitters={[...three(r.clues, <Secret word={r.target} is={beat === WHY ? "rival" : "target"} />), { name: MODEL, says: beat === WHY ? "?" : guess, thinks: true, is: beat >= TOP && beat !== WHY ? "third" : undefined, card: <NoCard /> }]} />
-        <div className="round__table" data-waiting={beat === WHY || undefined}>
+        {beat === CHANCE ? <div className="round__table"><Bars title={`Rounds scored correct, out of ${all} later rounds`} max={all} rows={[{ name: "First way, random guesses", x: all / 16, says: String(all / 16) }, { name: "First way, the model", x: top, says: String(top), after: true }, { name: "Second way, random guesses", x: all / 2, says: String(all / 2) }, { name: "Second way, the model", x: above, says: String(above), after: true }]} /></div> : <div className="round__table" data-waiting={beat === WHY || undefined}>
           <Chances title={LIST} names={film.names} p={film.before} is={{ [a.target]: "target", [guess]: "third", ...(beat >= OTHER && { [b.target]: "rival" as const }) }} label={beat >= OTHER ? [a.target, b.target] : [a.target]} only={beat >= OTHER && beat <= WHY ? [a.target, b.target] : undefined} />
           <div className="marks">
             {beat >= TOP && <Mark name={<>Is the secret word at the top?<small>top‑1 accuracy</small></>} right={false} />}
             {beat >= PAIR && beat !== WHY && <Mark name={<>Is it above its rival?<small>pairwise accuracy</small></>} right />}
           </div>
-        </div>
+        </div>}
       </>;
     }}</Scene>
   );

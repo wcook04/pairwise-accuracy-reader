@@ -36,7 +36,7 @@ export function Overview() {
       <Step n={1} title="The game" scene={<Round data={o.round[0]} />}>
         <p className="step__note">Any player can be the Chameleon, and three to eight people can play. In the full game the Chameleon also has to say a clue, and the players then vote on who the Chameleon is. The study uses only the model’s guess, and its clues were written for the study. <a href={RULES}>Rules from the publisher (PDF)</a></p>
       </Step>
-      <Step n={2} title="Two ways to score the guess" figure="prompt" passage="2.2" scene={<Marking round={o.round} film={o.cases.film} />}>
+      <Step n={2} title="Two ways to score the guess" figure="prompt" passage="2.2" scene={<Marking round={o.round} film={o.cases.film} rounds={o.rounds} />}>
         <details className="asked-text"><summary>Show the text given to the model (the prompt)</summary><pre>{promptText(o.round[0].names, o.round[0].clues)}</pre></details>
       </Step>
       <Step n={3} title="Doubling eight attention heads" figure="prompt" passage="2.2" scene={<Changing cases={o.cases} looks={o.looks} />} />
