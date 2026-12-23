@@ -178,10 +178,10 @@ a.essay-switch__option:active {
 }
 
 @media (max-width: 36em) {
-  html:not([data-phone]) .essay-switch__option--changes {
+  .essay-switch__option--changes {
     display: none;
   }
-  html:not([data-phone]) .topbar-menu__item--changes {
+  .topbar-menu__item--changes {
     display: grid;
   }
 }

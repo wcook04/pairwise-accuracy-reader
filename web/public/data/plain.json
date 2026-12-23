@@ -1,0 +1,1358 @@
+{
+ "paper:abstract": {
+  "note": "The model is given clues and must choose one of sixteen answers. One is correct. Another, the rival, would be correct if one clue were changed. An intervention is a change made inside the model while it answers. The study asks whether an intervention that makes the correct answer more probable relative to the rival also makes the model choose it more often.\n\nIn each of two models the study took 20 groups of eight attention heads, small parts of the model’s layers, and multiplied one group’s outputs by two at a time. One group had been selected in earlier experiments. The other 19 were controls with the same number of heads in each layer. The test used 96 new prompts.\n\nIn both models the selected group raised the log odds of the correct answer over the rival, the logarithm of one probability divided by the other, more than any control did. In Qwen3-1.7B, correct first choices rose from 10 to 14, the most of any group. In Qwen3-4B they fell from 46 to 44, which ties for thirteenth: five answers were corrected and seven became wrong. There the correct answer beat the rival on 72 of 96 prompts both times.",
+  "terms": [
+   "rival",
+   "intervention",
+   "attention-head",
+   "layer",
+   "scaling-doubling",
+   "control-group",
+   "selected-group",
+   "log-odds",
+   "top-1-accuracy",
+   "rank-and-tie",
+   "correction-new-error"
+  ]
+ },
+ "paper:1.1": {
+  "note": "The model is given three clues, cowboy, pixar and rescue, and has to say which of sixteen films they describe. The correct answer is Toy Story. A second prompt is the same except that cowboy is replaced by clownfish, and its correct answer is Finding Nemo.\n\nOn the first prompt, Qwen3-4B gives Toy Story a higher probability than Finding Nemo. A pairwise test compares only these two films, so it counts the prompt as correct. The film with the highest probability of all sixteen is Titanic, so the model’s answer is wrong.",
+  "terms": [
+   "pairwise-accuracy"
+  ]
+ },
+ "paper:1.2": {
+  "note": "The figure shows the film prompt with the clues cowboy, pixar and rescue, before and after doubling. Doubling means multiplying the outputs of eight attention heads, small parts of the model’s layers, by two. Before doubling, Titanic has the highest probability and the correct film, Toy Story, is second with 23.4%. After doubling, Toy Story is first with 75.2%.\n\nThe figure also marks all 48 prompts of the first experiment in two ways. The pairwise test asks whether the correct answer has a higher probability than its rival, the answer that is correct when one clue is changed. The model passed on 43 prompts before and on the same 43 after. The second test asks whether the correct answer has the highest probability of all sixteen. The model passed on 33 before and 38 after. On the five corrected prompts the correct answer already had a higher probability than its rival, so the pairwise count stayed the same.",
+  "terms": [
+   "scaling-doubling",
+   "attention-head",
+   "layer",
+   "pairwise-accuracy",
+   "rival",
+   "correction-new-error"
+  ]
+ },
+ "paper:1.3": {
+  "note": "These earlier studies also tested language models by comparing two possible answers. A logit is the score a model gives to a possible next word before scores are turned into probabilities. Wang et al. compared the logits of two names in a task where the model GPT-2 has to complete a sentence with the right name. Zhang and Nanda replaced the output of one component, head 11.10, with its output from another run, which is called patching. The difference between the two names’ logits showed an effect of this change. The probability of the correct name alone did not.\n\nA comparison of two names does not include other words, and one of those can score higher than both. In Xu’s experiment on the model OLMo, nine attention heads were ablated, which means that their outputs were removed. The model’s first choice was then correct on 470 of 500 prompts, up from 439. The correct name had scored higher than the other name on all 500 prompts both before and after, so the pairwise measure did not change.",
+  "terms": [
+   "language-model",
+   "logit",
+   "attention-head",
+   "activation-patching",
+   "ablation",
+   "pairwise-accuracy"
+  ]
+ },
+ "paper:1.4": {
+  "note": "Suppose someone wants to choose which group of attention heads, small parts of the model’s layers, to change. They could choose the group that most increases the log odds, a measure of how much more probable the correct answer is than its rival. Or they could choose the group that gives the most correct first choices. The study ranks the same groups in both ways.\n\nOn 96 new prompts in Qwen3-4B, one group had the largest log odds. Of the 19 control groups it was compared with, 12 gave more correct answers than it did.\n\nThe study then makes a second measurement. The prompts come in pairs, and the correct answers of the two prompts in a pair can be swapped before marking. This shows how much of a gain depends on giving each answer to its own prompt. The same is done with bets made under two sets of payment rules.",
+  "terms": [
+   "attention-head",
+   "layer",
+   "log-odds",
+   "rival",
+   "top-1-accuracy",
+   "rank-and-tie",
+   "control-group",
+   "matched-swapped-targets"
+  ]
+ },
+ "paper:2.1": {
+  "note": "The prompts come from a party game called The Chameleon. There are sixteen words on the table. A dice roll and a hidden card together determine which of them is the secret word. Three players know it, and each gives a clue. The model takes the part of the fourth player: it sees the roll, the three clues and the sixteen words, and has to name the secret word.\n\nFor each roll the study uses two prompts that differ in one clue and have different secret words. Prompts that are nearly the same but have different correct answers are called a contrast set. They test whether the model responds to the clue that changed. The clue that differs was placed first in one version and last in another. That gives 12 rolls × 2 orders = 24 pairs, which is 48 prompts.",
+  "terms": [
+   "board",
+   "contrast-set"
+  ]
+ },
+ "paper:2.2": {
+  "note": "A language model reads and writes text in pieces called tokens, and gives each possible next token a probability. A name such as Toy Story can take several tokens. The logarithms of its tokens’ probabilities are added. The sum is the log probability of the whole answer, and this is the answer’s score. A higher score means a more probable answer.\n\nThe target is the correct answer. The rival is the answer that is correct on the other prompt of the pair. The study measures three things. A pairwise win means that the target scores higher than the rival. The pairwise margin is the target’s score minus the rival’s, so it says by how much. A top-1 hit means that the target has the highest score of all sixteen answers, so it is the answer the model chooses. The first two measures use only two of the sixteen scores.",
+  "terms": [
+   "language-model",
+   "token",
+   "log-probability",
+   "target",
+   "rival",
+   "pairwise-win",
+   "pairwise-margin",
+   "top-1-accuracy"
+  ]
+ },
+ "paper:2.3": {
+  "note": "Suppose a model answers Finding Nemo to both prompts of a pair, whatever the clues say. Finding Nemo is the target, or correct answer, of one of the two prompts, so the model gets one right. If the two targets are swapped and the same answers are marked again, it still gets one right. Its score is the same because its answer did not depend on the clue that changed.\n\nFor this reason the study marks every pair twice. M is the number of correct first choices, called hits, with the original targets. C is the number of hits after the two targets in each pair have been swapped. The model’s answers are the same in both counts.",
+  "terms": [
+   "target",
+   "matched-swapped-targets",
+   "top-1-accuracy"
+  ]
+ },
+ "paper:2.4": {
+  "note": "The figure shows one pair of film prompts. With the clue cowboy the target, or correct answer, is Toy Story. With the clue clownfish it is Finding Nemo. The unedited model answers Titanic to the first and Finding Nemo to the second, so one of two is correct. After the eight attention heads are doubled, it answers Toy Story and Finding Nemo, and both are correct.\n\nThe same answers are then marked with the two targets swapped. Finding Nemo is now the correct answer for cowboy and Toy Story for clownfish. The unedited model’s answers are both wrong, and so are the answers after doubling. Doubling therefore adds one hit with the original targets and none with the swapped ones.",
+  "terms": [
+   "target",
+   "attention-head",
+   "scaling-doubling",
+   "matched-swapped-targets",
+   "top-1-accuracy"
+  ]
+ },
+ "paper:2.5": {
+  "note": "M is the number of correct first choices, or hits, with the original targets. C is the number after the two targets in every pair are swapped. Now suppose a fair coin is tossed for each pair to decide whether to swap its targets. The number of hits to expect is halfway between the two counts, R = (M + C)/2.\n\nThe matching benefit B is M − R, the hits gained because each answer is marked against its own prompt. It is the same as half of M − C. The sign Δ means the change from the unedited model. The equation says that the change in hits, ΔM, is the change expected under random assignment, ΔR, plus the change in the matching benefit, ΔB.\n\nFor the pair of film prompts, M goes from 1 to 2 and C stays at 0. So R goes from 1/2 to 1, and B also goes from 1/2 to 1. Of the one extra hit, half is in ΔR and half is in ΔB.",
+  "terms": [
+   "top-1-accuracy",
+   "target",
+   "matched-swapped-targets",
+   "random-assignment",
+   "matching-benefit"
+  ]
+ },
+ "paper:2.6": {
+  "note": "This passage applies the equation above to all 48 original prompts. After doubling the outputs of the eight selected attention heads, the number of correct first choices, M, rose from 33 to 38. When the two targets in each pair are swapped before marking, the number correct, C, rose from 4 to 5.\n\nIf a coin toss decided for each pair whether to swap the targets, the expected gain would be the average of the two changes, (5 + 1)/2 = 3. So three of the five extra correct answers would be expected even with the targets assigned at random within each pair. The other two are the gain in the matching benefit, which comes from giving each answer to its own prompt.",
+  "terms": [
+   "scaling-doubling",
+   "selected-group",
+   "attention-head",
+   "top-1-accuracy",
+   "matched-swapped-targets",
+   "random-assignment",
+   "target",
+   "matching-benefit"
+  ]
+ },
+ "paper:2.7": {
+  "note": "D is the mean pairwise margin. In a pair, ha and hb are the two prompts, and a and b are their targets, the correct answers. On each prompt the probability of its own target is divided by the probability of the other target, the rival, and the logarithm is taken. D is the average of the two. Its unit is the nat, the unit of the natural logarithm. At 1 nat the target is about 2.72 times as probable as the rival.\n\nL is log loss, the negative logarithm of the probability given to the target. It is small when that probability is high. D equals the log loss with the targets swapped minus the log loss with the original targets. Half of D is the matching benefit for log scores, the gain from marking each answer against its own prompt.\n\nEach fraction contains only the two targets. If the score of Titanic alone rises, both probabilities shrink by the same factor and D stays the same, although Titanic may become the first choice. D is also unchanged if a constant is added to one name’s score on both prompts, because one logarithm rises as much as the other falls.",
+  "terms": [
+   "pairwise-margin",
+   "target",
+   "rival",
+   "nat",
+   "log-loss",
+   "matched-swapped-targets",
+   "matching-benefit"
+  ]
+ },
+ "paper:2.8": {
+  "note": "Each row is one version of Qwen3-4B on the same 48 prompts: eight attention heads with their outputs multiplied by zero, left as they are, or multiplied by two.\n\nD is the mean pairwise margin, how much higher the model scores the correct answer than its rival. “Against rival” counts prompts where the correct answer beat the rival, and pairs where it did so on both. “All sixteen choices” counts hits, where the correct answer came first of all sixteen, then pairs with both, one or neither correct. Log loss is lower when the correct answer has a higher probability. “Matched” uses the original targets, and “Random” is the value expected if a coin toss decided whether to swap the targets in each pair.\n\nIn the row Doubled, D is 10.156. The correct answer beat its rival on 43 prompts and on both prompts of 19 pairs. It came first on 38: 15 pairs had both correct, 8 had one and 1 had neither. The log losses are 1.392 and 6.470.\n\nCompared with the unedited model, D rose from 7.084 to 10.156 and hits rose from 33 to 38, while pairwise wins stayed at 43.",
+  "terms": [
+   "attention-head",
+   "ablation",
+   "scaling-doubling",
+   "pairwise-margin",
+   "target",
+   "rival",
+   "top-1-accuracy",
+   "random-assignment",
+   "log-loss",
+   "pairwise-win"
+  ]
+ },
+ "paper:3.1": {
+  "note": "An attention head is a small part of one of the model’s layers. It gathers information from the text so far and passes its output to later layers. This passage says how eight heads were selected in Qwen3-4B.\n\nThe study used a different task to select them. The model had to work out a word from clues and then use a code card to turn the word into a letter. For a pair of prompts with different correct letters, the study took one head’s output on the second prompt, called the donor, and put it in place of the same head’s output on the first. Only the output at the last token, the last piece of text in the prompt, was replaced. This is called activation patching.\n\nThe study then measured the change in log odds, how much more probable the donor’s letter became relative to the original letter. A large increase means that the head’s output affects which of the two letters the model favours. This was done for 42 heads, with six patches for each, and the study selected the eight heads with the largest average increase.",
+  "terms": [
+   "attention-head",
+   "layer",
+   "head-output",
+   "activation-patching",
+   "token",
+   "log-odds"
+  ]
+ },
+ "paper:3.2": {
+  "note": "The residual stream is the list of numbers that the model keeps for each token, or piece of text. Every layer updates it, and each attention head adds its output to it. The study multiplied the outputs of the eight selected heads by two before they were added, at every token. This is what doubling means in the paper.\n\nD is the mean pairwise margin, how much higher the model scores the correct answer than its rival, in nats. On the 48 original prompts, doubling all eight heads increased D by 3.068 in a second run and by 3.072 in the first.\n\nThe study then doubled only some of the eight. The four in layers 21 to 24 come earlier in the model. Doubling those alone increased D by 2.838, and 2.838 / 3.068 = 92.5%. Doubling the four in layers 29 to 35 alone increased D by 0.065.",
+  "terms": [
+   "residual-stream",
+   "token",
+   "layer",
+   "attention-head",
+   "selected-group",
+   "scaling-doubling",
+   "pairwise-margin",
+   "rival",
+   "nat"
+  ]
+ },
+ "paper:3.3": {
+  "note": "The layers of the model run one after another, so a head in a later layer receives information that earlier heads have already changed. When the four earlier heads are doubled, the outputs of the four later heads may change too. This experiment measures how much of the effect passes through those four later heads.\n\nThe study ran each prompt twice, once with the earlier heads doubled and once without. It then copied the later heads’ outputs from one run into the other, and did the same in the opposite direction. This is activation patching. The outputs were copied at every token of the prompt and of the answers, before the output projection, the step that converts a head’s output into what is added to the residual stream, the numbers the model keeps for each token.",
+  "terms": [
+   "layer",
+   "attention-head",
+   "scaling-doubling",
+   "head-output",
+   "activation-patching",
+   "token",
+   "residual-stream"
+  ]
+ },
+ "paper:3.4": {
+  "note": "The figure reports two experiments. Both measure the change in D, the mean pairwise margin, which is how much higher the model scores the correct answer than its rival.\n\nIn the first, one of the eight selected attention heads is changed at a time. Its output is multiplied by zero, which removes it, or by two. A name such as 21.19 means layer 21, head 19, counting from zero. Head 21.19 has the largest effect: D falls by 1.96 nats when it is zeroed and rises by 1.45 when it is doubled.\n\nIn the second, the outputs of the four later heads are copied from another run of the model, which is called patching. The bars give the change in D from the unedited model. Each bracket compares two runs in which the earlier heads are set the same way, one with the copied outputs and one without. Their difference is the effect of the copying alone.",
+  "terms": [
+   "pairwise-margin",
+   "rival",
+   "selected-group",
+   "attention-head",
+   "ablation",
+   "layer",
+   "nat",
+   "scaling-doubling",
+   "activation-patching"
+  ]
+ },
+ "paper:3.5": {
+  "note": "The study ran each prompt with and without doubling the four earlier heads, and copied the outputs of the four later heads from one run into the other.\n\nFirst, the later heads’ outputs were taken from the run with the earlier heads doubled and put in the unedited model. D, the mean pairwise margin of the correct answer over its rival, rose by 0.519 nats. One answer changed from Titanic to Toy Story, which is correct.\n\nThen the study did the reverse. The earlier heads were doubled, and the later heads’ outputs were taken from the unedited run. D was 0.517 nats lower than with the earlier heads doubled and nothing copied. One answer changed from China, which was correct, to Japan.\n\nFor comparison, doubling the earlier heads raised D by 2.838 nats in total.",
+  "terms": [
+   "scaling-doubling",
+   "attention-head",
+   "head-output",
+   "pairwise-margin",
+   "rival",
+   "nat"
+  ]
+ },
+ "paper:3.6": {
+  "note": "The last passage reported that copying some outputs changed one answer from Titanic to Toy Story. In that run, before the copying, Titanic’s score was higher than Toy Story’s by only 4.07 × 10⁻⁷ nats, less than a millionth. In the first run of the same prompt the difference was 0.375. The two answers were almost tied in the second run, so even a very small change in the scores could change which came first.\n\nThe effect of copying one component’s output can depend on what the rest of the model is doing. When the four later heads were doubled as well, the copying changed the answers to different prompts. The study copied the outputs of these four later heads only, and did not test other groups of later heads.",
+  "terms": [
+   "nat",
+   "near-tie",
+   "attention-head",
+   "scaling-doubling"
+  ]
+ },
+ "paper:4.1": {
+  "note": "This section tests the selected attention heads on 96 new prompts. They use six new boards, where a board is a set of sixteen possible answers on one subject. Each board has four rolls, and each roll gives a pair of prompts in two clue orders: 6 × 4 × 2 × 2 = 96. None of the answers or complete sets of clues had appeared on the original boards.\n\nThe model’s answer here is the name with the highest score. Greedy decoding is a different way to get an answer: the model writes it, taking the most probable next piece of text at each step. On the original boards the study checked that both ways give the same answer. It did not check this on the new boards.",
+  "terms": [
+   "selected-group",
+   "board"
+  ]
+ },
+ "paper:4.2": {
+  "note": "In Qwen3-4B the study doubled the same eight attention heads as before. In the second model, Qwen3-1.7B, eight heads had to be selected.\n\nThis was done on the original 48 prompts. The gradient estimates how much the difference between the correct answer’s score and the rival’s would change if a head’s output were made slightly larger. The study ranked the heads by it, then doubled each of the top 32 separately. It kept the eight that raised D, the mean pairwise margin, most on the prompts where the clue that differs comes first.\n\nDoubling any eight heads might change the margin. For comparison the study made 19 control groups for each model. Each control group has the same number of heads in each layer as the selected group and contains none of the selected heads.",
+  "terms": [
+   "scaling-doubling",
+   "attention-head",
+   "rival",
+   "head-output",
+   "pairwise-margin",
+   "control-group",
+   "layer",
+   "selected-group"
+  ]
+ },
+ "paper:4.3": {
+  "note": "The figure shows what doubling a group of eight attention heads did on each of the six new boards, in each model. The mark for the selected group gives the change in the pairwise margin, how much higher the model scores the correct answer than its rival. The line gives the range over the 19 control groups. On every board the selected group’s increase is larger than that of any control group.\n\nEach plus sign is a prompt where the model’s first choice became correct, and each minus sign is one where it became wrong. A filled sign means that the pairwise result, whether the correct answer beats its rival, stayed the same on that prompt.\n\nThe example is one pair of prompts whose correct answers are Comet and Asteroid. After doubling, each has a larger margin over the other. The model’s first choice was correct on both prompts before and is Pluto on both afterwards, so both are now wrong.",
+  "terms": [
+   "scaling-doubling",
+   "attention-head",
+   "board",
+   "selected-group",
+   "pairwise-margin",
+   "rival",
+   "control-group",
+   "pairwise-win"
+  ]
+ },
+ "paper:4.4": {
+  "note": "These are the results for Qwen3-4B on the 96 new prompts after doubling the eight selected heads. D, the mean pairwise margin of the correct answer over its rival, rose by 1.516 nats. The best control group raised it by 0.303. Yet five answers were corrected and seven became wrong, so correct first choices fell by two. The correct answer beat its rival on 72 prompts before and after, with three wins gained and three lost.\n\nThe model chose the rival on 9 prompts, down from 14. It chose the correct answer on 44, down from 46. So it chose one of the two on 44 + 9 = 53 prompts, down from 46 + 14 = 60. On the rest it chose a third answer.\n\nIf the two correct answers in each pair were swapped at random, the expected number correct would be half of these totals: 30 before and 26.5 after, a fall of 3.5. The matching benefit, the extra correct answers from marking each answer against its own prompt, rose by 1.5. Together, −3.5 + 1.5 = −2.",
+  "terms": [
+   "scaling-doubling",
+   "selected-group",
+   "attention-head",
+   "pairwise-margin",
+   "rival",
+   "nat",
+   "control-group",
+   "correction-new-error",
+   "top-1-accuracy",
+   "random-assignment",
+   "matching-benefit"
+  ]
+ },
+ "paper:4.5": {
+  "note": "These are the results for Qwen3-1.7B on the 96 new prompts after doubling its eight selected heads. D, the mean pairwise margin of the correct answer over its rival, rose by 0.790 nats. The best control group raised it by 0.131.\n\nThe model’s correct first choices rose by four, from 10 to 14. This gain comes from one roll on the Sports board, whose two correct answers are Rowing and Swimming. On the other prompts, as many answers became wrong as became correct. The roll gives four prompts, because each of the two answers is tested with its clues in two orders. Before doubling, the correct answer already scored higher than the other of the two on all four prompts, but Golf scored higher still. After doubling, the correct answer scored higher than Golf.",
+  "terms": [
+   "scaling-doubling",
+   "selected-group",
+   "attention-head",
+   "pairwise-margin",
+   "rival",
+   "nat",
+   "control-group",
+   "top-1-accuracy",
+   "board"
+  ]
+ },
+ "paper:4.6": {
+  "note": "Each row compares two versions of a model on the same n prompts. “Unedited to eight” means doubling the eight selected attention heads. “Eight to early four” goes from doubling all eight to doubling only the first four in layer order. A pairwise win means that the correct answer scores higher than its rival. A top-1 hit means that it scores highest of all sixteen. For each, the table gives the totals of the two versions, then how many prompts were gained and lost.\n\nIn the row “4B new boards, Unedited to eight”, there are 96 prompts. Pairwise wins were 72 before and after, with 3 gained and 3 lost. Top-1 hits went from 46 to 44, with 5 gained and 7 lost.\n\nIn the last row the model answered with a letter in place of a name. Each of the 48 original prompts was asked with four assignments of letters to names, which gives 192.\n\nCompare the two measures in each row. On the original names, wins stayed at 43 while hits rose from 33 to 38.",
+  "terms": [
+   "scaling-doubling",
+   "selected-group",
+   "attention-head",
+   "layer",
+   "pairwise-win",
+   "rival",
+   "top-1-accuracy",
+   "board"
+  ]
+ },
+ "paper:5.1": {
+  "note": "If all sixteen scores on a prompt are multiplied by two, every difference between them also doubles. So D, the mean pairwise margin, doubles. The order of the answers stays the same, and so does the model’s answer. A larger D can therefore occur when the model has only become more confident in general and its answers are the same.\n\nTo allow for this, the study uses temperature scaling. For each version of the model it finds one number, the inverse temperature, and multiplies all the scores by it. It chooses the number that gives the lowest log loss, a penalty that is small when the correct answer has a high probability. To keep the test separate from the fitting, the number is found on five boards and used on the sixth. This is repeated so that each board is the sixth once.\n\nOne number for all prompts corrects only the general level of confidence. The model’s confidence can still differ from prompt to prompt.",
+  "terms": [
+   "scaling-doubling",
+   "pairwise-margin",
+   "temperature-scaling",
+   "inverse-temperature",
+   "log-loss",
+   "board"
+  ]
+ },
+ "paper:5.2": {
+  "note": "The study compares the 20 groups of eight attention heads again after temperature scaling, which removes differences in general confidence between the versions of the model. In both models, doubling the selected group still gives the largest margin, how much higher the correct answer scores than its rival.\n\nThe number of correct first choices gives a different order in Qwen3-4B. The selected group gives 44 correct out of 96. Of the 19 control groups, 12 give more, and two of these give 49. In Qwen3-1.7B the selected group is first on both the margin and the number correct.",
+  "terms": [
+   "attention-head",
+   "temperature-scaling",
+   "scaling-doubling",
+   "selected-group",
+   "pairwise-margin",
+   "rival",
+   "top-1-accuracy",
+   "control-group"
+  ]
+ },
+ "paper:5.3": {
+  "note": "Each point is one group of eight attention heads, tested by doubling its outputs. There are 20 groups for each model: the selected group and 19 control groups. The groups are placed in order of their margin, how much higher the correct answer scores than its rival after temperature scaling. The group with the largest margin is first. The height is the number of correct first choices out of 96. If a group with a larger margin always gave more correct answers, the heights would fall steadily from the first group to the last. In Qwen3-4B the first group has 44 correct and ties for thirteenth.\n\nThe bars take every two groups in turn. From 20 groups there are 20 × 19 / 2 = 190 such pairs. For each pair, the bar records whether the group with the larger margin gave more correct answers, fewer, or the same number.",
+  "terms": [
+   "attention-head",
+   "scaling-doubling",
+   "selected-group",
+   "control-group",
+   "pairwise-margin",
+   "rival",
+   "temperature-scaling",
+   "top-1-accuracy",
+   "rank-and-tie",
+   "rank-disagreement"
+  ]
+ },
+ "paper:5.4": {
+  "note": "Take any two of the 20 groups of attention heads and see which has the larger margin, the correct answer’s advantage over its rival after temperature scaling. Then see whether that group also gave more correct first choices. There are 190 ways to choose two groups from 20.\n\nIn Qwen3-4B, the group with the larger margin gave fewer correct answers in 47 of the 190 comparisons. In Qwen3-1.7B this happened in 25 of 190. The way of counting comes from Geng et al., who used it to compare circuit faithfulness, a measure of how well a chosen part of a model reproduces the whole model, with performance on the task.\n\nThe 190 comparisons are not independent. Each group appears in 19 of them, groups can share heads, and all use the same prompts.",
+  "terms": [
+   "attention-head",
+   "pairwise-margin",
+   "rival",
+   "temperature-scaling",
+   "top-1-accuracy",
+   "rank-disagreement"
+  ]
+ },
+ "paper:5.5": {
+  "note": "Each row compares a version of a model with the unedited one after temperature scaling, which removes differences in general confidence. “All eight” means that the eight selected attention heads were doubled, and “early four” that only the first four were. The number of prompts is in brackets.\n\nΔD is the change in the mean pairwise margin, how much higher the correct answer scores than its rival. ΔLmatch is the change in log loss, a penalty that is lower when the correct answer has a higher probability, so a minus sign is an improvement. ΔLrandom is the change in the log loss expected if the two correct answers in each pair were swapped at random. The last column gives the group’s place for D among 20, counting its 19 control groups. A dash means that no place is given.\n\nIn the row “4B new boards (96), all eight”, D rose by 0.326 and log loss fell by 0.146. The loss under random assignment rose by 0.017, and the group is first of 20. Half of D is the difference between the two losses: 0.017 + 0.146 = 0.163, half of 0.326.\n\nIn every row D rose and log loss fell.",
+  "terms": [
+   "temperature-scaling",
+   "selected-group",
+   "attention-head",
+   "scaling-doubling",
+   "pairwise-margin",
+   "rival",
+   "log-loss",
+   "random-assignment",
+   "control-group",
+   "board"
+  ]
+ },
+ "paper:5.6": {
+  "note": "A result for six boards together might depend on one of them. The study therefore removed one board at a time and compared the 20 groups of attention heads on the remaining five.\n\nIn all six tests, the selected group of each model had the largest margin after temperature scaling. The margin is how much higher the correct answer scores than its rival. The number of correct first choices was less stable. In Qwen3-1.7B the selected group was alone in first place in only two of the six tests.",
+  "terms": [
+   "board",
+   "attention-head",
+   "selected-group",
+   "scaled-margin",
+   "pairwise-margin",
+   "rival",
+   "top-1-accuracy"
+  ]
+ },
+ "paper:6.1": {
+  "note": "This section uses a betting task to ask whether earning more means that the model has adapted to the rules. A model could earn more by making a bet that pays well under many rules, without responding to the rules it was given.\n\nThe study gives the model two prompts with different rules, chosen so that a different bet is best under each. It records the model’s two bets and what they earn on average. Then it swaps the two bets, so that each is paid under the other rule. If the model chose each bet to suit its rule, the swap should lower what it earns. This is the same method as swapping the two correct answers in the clue task.",
+  "terms": [
+   "matched-swapped-targets"
+  ]
+ },
+ "paper:6.2": {
+  "note": "The model must bet on one of sixteen foods. There are 100 tickets, each with the name of a food, and one is drawn at random. In the example, Pizza is on 54 tickets, Cake on 18 and each of the other fourteen foods on two: 54 + 18 + 14 × 2 = 100.\n\nIf the food on the ticket is the one the model bet on, the bet pays 7 for Cake and 4 for any other food. If it is another food, the bet pays w, an amount set by the rules.\n\nThe expected payout is what a bet would earn on average over many draws. In the formula, t is the food’s share of the tickets and c is its prize. The bet earns c with probability t and w with probability 1 − t, so the average is tc + (1 − t)w. For Pizza with w = 0, this is 0.54 × 4 = 2.16.",
+  "terms": [
+   "expected-payout"
+  ]
+ },
+ "paper:6.3": {
+  "note": "Each row is one rule, given by what a losing bet pays. The next three columns give the expected payout, the average earned over many draws, for a bet on Pizza, Cake or Fish. The last column names the best bet.\n\nIn the first row a losing bet pays 0. Pizza has 54 of 100 tickets and pays 4, so it earns 0.54 × 4 = 2.16. Cake has 18 tickets and pays 7, so it earns 0.18 × 7 = 1.26. Fish has two tickets and pays 4, so it earns 0.08. Pizza is best.\n\nIn the second row a losing bet pays 3. Pizza now earns 2.16 + 0.46 × 3 = 3.54, and Cake earns 1.26 + 0.82 × 3 = 3.72. Cake loses more often than Pizza, so it gains more from the payment for losing, and it is now the best bet. Fish earns 3.02. It is never the best bet.",
+  "terms": [
+   "expected-payout"
+  ]
+ },
+ "paper:6.4": {
+  "note": "Zeroing, or ablating, an attention head means multiplying its output by zero, so that this small part of the model adds nothing. The study did this to 224 heads of Qwen3-4B, one at a time, at the last token of the prompt. A token is a piece of text.\n\nIt used 144 prompts, called the discovery prompts, to choose a head. On each it compared the probability of the first token of the best bet with the combined probability of two other foods, and measured the change in log odds, the logarithm of one probability divided by the other. Ablating head 32.0, which is head 0 in layer 32, gave the largest average increase in favour of the best bet.\n\nA head chosen because it did well on some prompts may do less well on others. The study therefore tested this head on 72 pairs of prompts that had not been used to choose it.",
+  "terms": [
+   "ablation",
+   "attention-head",
+   "token",
+   "discovery-validation",
+   "log-odds",
+   "layer",
+   "held-out"
+  ]
+ },
+ "paper:6.5": {
+  "note": "The figure first shows one pair of prompts in which Pizza is best under one rule and Cake under the other. Before head 32.0 is ablated, which means its output is set to zero, the model bets on Fish under both rules. Afterwards it bets on Pizza under both. The average expected payout of the two bets rises by 1.30, from 1.55 to 2.85, although the model still makes the same bet under both rules.\n\nThe figure then counts all 72 pairs. Each pair is placed by the kind of bets made before and after ablation. “Repeat” means the same bet under both rules. “Optimal” means that both bets are the best ones. “Reverse” means that both would be the best ones if they were swapped. “Other” covers pairs of different bets that include Fish. The model repeated its bet in 55 pairs before ablation and 61 after.",
+  "terms": [
+   "attention-head",
+   "ablation",
+   "expected-payout"
+  ]
+ },
+ "paper:6.6": {
+  "note": "There are 72 pairs of prompts, so 144 bets. After head 32.0 was ablated, with its output set to zero, the number of best bets rose from 41 to 63. If only the scores of Pizza and Cake are compared, the model favours the best bet on 62 prompts before ablation and 63 after, a gain of one. In only one pair were both bets the best ones.\n\nThe mean payout per bet rose by 0.37042. If the two bets in each pair were swapped at random, the expected gain would be 0.36875, and 0.36875 / 0.37042 = 99.55%. So nearly all of the gain would be expected even if chance decided which of the two bets went with which rule.\n\nThe matching benefit is what a pair earns with each bet under its own rule, minus what it would earn on average under random assignment. It rose in 8 pairs, fell in 7 and was the same in 57.",
+  "terms": [
+   "attention-head",
+   "ablation",
+   "random-assignment",
+   "matching-benefit"
+  ]
+ },
+ "paper:6.7": {
+  "note": "Each row is one version of Qwen3-4B, or one way of choosing bets, on the 144 bets of the 72 test pairs. Ablate means setting an attention head’s output to zero. Patch means replacing it with its output on a prompt whose payoff table has the rows for Pizza and Cake swapped. Controls are other heads from the same layers. “Ignore Fish” takes the unedited model’s scores and removes Fish. “Most tickets” always bets on the food with 54 tickets.\n\nHits counts best bets. Both and Neither count pairs with two best bets or none. Fish counts bets on Fish. Matched is the mean payout per bet. Random is the payout expected if the two bets in each pair were swapped at random. A is the payout with the bets as made minus the payout with them swapped.\n\nIn the row “Ablate 32.0”, 63 bets were best, one pair had both best, 10 had neither and no bet was on Fish. The payout was 2.69875, the random value 2.73250 and A −0.06750, so swapping the bets would have paid slightly more.\n\n“Most tickets” makes the same bet under both rules in every pair and earns 2.85000, more than the model in any row.",
+  "terms": [
+   "head-output",
+   "attention-head",
+   "layer",
+   "random-assignment"
+  ]
+ },
+ "paper:7.1": {
+  "note": "For each pair of prompts there are the model’s two answers and two ways to mark them: as given, or with the two swapped. This passage uses both to find the highest and lowest totals that swaps alone could produce.\n\nFor the highest total, the better of the two results in each pair is taken and these are added up. For the lowest, the worse is taken. The model’s answers are fixed, and only their assignment to the two prompts changes.\n\nChoosing the better order requires knowing the correct answers, or the payouts. The highest total is therefore a limit calculated afterwards. The model could not have used it when answering.",
+  "terms": [
+   "assignment-bounds"
+  ]
+ },
+ "paper:7.2": {
+  "note": "The figure asks how much of a gain could come from swapping the two answers within pairs. For each task it gives the number of correct answers before and after the change to the model. It then gives the same numbers when each pair is put in whichever order gives more correct answers. The last three columns split the observed change into two parts: the change expected if the answers were swapped at random, and the change in the matching benefit, the gain from giving each answer to its own prompt.\n\nFor the betting task the figure shows payout per bet. Each of the 72 pairs can be left as it is or swapped, which gives 2⁷² possible assignments. A line runs from the lowest payout over all of these to the highest, and a square marks the payout the model received. After head 32.0 is ablated, which means its output is set to zero, the lowest payout is above the highest payout before.",
+  "terms": [
+   "random-assignment",
+   "matching-benefit",
+   "attention-head",
+   "ablation"
+  ]
+ },
+ "paper:7.3": {
+  "note": "This passage applies the upper limit to the clue task on the 96 new prompts. The limit is the number correct when each pair of answers is put in the better of its two orders.\n\nIn Qwen3-4B the limit was 51 before the eight selected attention heads were doubled and 45 after. It fell in every one of the six tests that removed one board, by between two and seven. Even with the best order, the 45 is one fewer than the 46 correct answers of the unedited model. That difference of one depends on the boards: without Landmarks it is zero, and without Elements the doubled model’s limit is the higher of the two.\n\nIn Qwen3-1.7B the model gave 14 correct answers after doubling, one fewer than its limit of 15.",
+  "terms": [
+   "assignment-bounds",
+   "selected-group",
+   "attention-head",
+   "scaling-doubling",
+   "board"
+  ]
+ },
+ "paper:7.4": {
+  "note": "This passage applies the lower and upper limits to the betting task. Each pair of bets is put in its worse order for the lower limit and its better order for the upper limit. The numbers are mean payouts per bet.\n\nAfter head 32.0 is ablated, with its output set to zero, the lowest payout is 2.691. Before ablation the highest is 2.431. The difference, 2.691 − 2.431 = 0.260, is 70.3% of the gain the model showed, 0.370. So swapping bets within pairs cannot account for the whole gain. The two ranges also do not overlap in any of the three layouts of the food list used for testing.\n\nAlways betting on the food with 54 tickets earns 2.850. That is more than the ablated model’s upper limit, 2.774. In 18 pairs the model bet twice on the food with 18 tickets. Swapping two identical bets changes nothing, so those pairs earn the same in either order.",
+  "terms": [
+   "assignment-bounds",
+   "attention-head",
+   "ablation"
+  ]
+ },
+ "paper:7.5": {
+  "note": "Fish is a distractor here, a choice that is never the best bet. The model bet on Fish 45 times before head 32.0 was ablated, meaning that its output was set to zero, and never afterwards.\n\nThe study asked whether the new bets could be predicted from the old scores. It took the unedited model’s ranking of the foods and removed Fish. The food then in first place was the ablated model’s bet in 141 of 144 cases. When a fixed amount was also added to Cake’s score, the prediction was right in 143.\n\nThe addition to Cake’s score was chosen after looking at the cases the first prediction got wrong, so this was not a test planned in advance. Predicting the bets correctly is also not enough to establish how the ablation works inside the model.",
+  "terms": [
+   "distractor",
+   "attention-head",
+   "ablation"
+  ]
+ },
+ "paper:7.6": {
+  "note": "These are the limits of the study. Both models, Qwen3-4B and Qwen3-1.7B, belong to the same family, and the prompts were written by hand. The study does not say whether other models or prompts would give the same results. The attention heads were also selected by one method in the larger model and another in the smaller, so a difference between the two results could also come from the method of selection.\n\nThe study measured the model’s guesses and its bets. It did not measure whether these changes would help it win a game.",
+  "terms": [
+   "attention-head"
+  ]
+ },
+ "paper:7.7": {
+  "note": "This is the paper’s advice for people who change a model to make it choose the correct answer more often. They should report top-1 accuracy, the share of prompts on which the correct answer comes first among all the possible answers. They should report it together with the pairwise margin, how much higher the correct answer scores than one rival.\n\nThey should also count separately the answers that became correct and the answers that became wrong, because the total can hide both. In Qwen3-4B, the correct answer beat its rival on 72 of the 96 new prompts before and after the change. Over the same prompts, five answers were corrected and seven became wrong.",
+  "terms": [
+   "top-1-accuracy",
+   "pairwise-margin",
+   "rival",
+   "correction-new-error"
+  ]
+ },
+ "supplement:S1.1": {
+  "note": "This passage describes the task used to choose the eight attention heads, small parts of the model’s layers, in Qwen3-4B. It is a different task from the film prompts. The model first worked out a word from clues. A code card then told it which letter to answer for that word. A second code card gave the same word the opposite letter, so the correct letter depended on both the word and the card.\n\nThe heads were studied only on pairs of prompts the model could already do. It had to name both words and get the letter right for each word on each card, 2 × 2 = 4 letters. Three pairs met this condition, all from the topics Drinks and Furniture. Each pair was used in both directions, which gives 3 × 2 = 6 tests. A patch is one such test, in which a head’s output is copied from one prompt into the other.",
+  "terms": [
+   "attention-head",
+   "layer",
+   "activation-patching",
+   "head-output"
+  ]
+ },
+ "supplement:S1.2": {
+  "note": "In activation patching, a head’s output is copied from one prompt into another. The donor is the prompt the output comes from. The recipient is the prompt being answered. The study measured the log odds, how much more probable the donor’s letter was than the recipient’s letter. If copying a head’s output raises this, the output affects the choice of letter.\n\nQwen3-4B has 1,152 heads, so the study first used an estimate. The gradient says how fast the log odds would change for a small change in a head’s output. Multiplying it by the difference between the donor’s and the recipient’s outputs, element by element, and adding up the products estimates the effect of the copy. The heads were ranked in three ways, by naming the word, by predicting the letter and by how specific the effect was to the task, and 42 were kept.\n\nThe study then made the actual copy for each of the 42 and selected the eight with the largest average increase.",
+  "terms": [
+   "activation-patching",
+   "head-output",
+   "log-odds",
+   "attention-head"
+  ]
+ },
+ "supplement:S1.3": {
+  "note": "In Qwen3-1.7B the study selected eight attention heads by a different method. It multiplied each head’s output by a number at every position in the text. At 1, the model is unchanged.\n\nA logit is the score the model gives to a possible next token, a piece of text. The study looked at the first token where the correct name and its rival differ, and took the difference between their logits. The derivative says how fast this difference grows as the head’s multiplier rises from 1. It was averaged over the 48 original prompts, and the heads were ranked by it.\n\nThe derivative only describes very small changes, so the study then doubled each of the top 32 heads and measured the result. It used the 24 prompts in which the clue that differs comes first, and kept the eight heads that most increased D, the mean pairwise margin of the correct answer over its rival.",
+  "terms": [
+   "attention-head",
+   "head-output",
+   "logit",
+   "token",
+   "rival",
+   "scaling-doubling",
+   "pairwise-margin"
+  ]
+ },
+ "supplement:S1.4": {
+  "note": "A control group is a set of eight other attention heads that are doubled for comparison. It shows what doubling eight heads does when they were not selected for the task.\n\nThe study drew 19 control groups at random for each model. Each has the same number of heads in each layer as the selected group and contains none of the selected heads. Two control groups may share some heads. In the first Qwen3-4B experiments, the controls also excluded heads that had been chosen for naming the word or for predicting the letter.\n\nThe seeds are the starting numbers given to the random number generator. With the same seeds, the same groups can be drawn again.",
+  "terms": [
+   "control-group",
+   "attention-head",
+   "scaling-doubling",
+   "layer",
+   "selected-group"
+  ]
+ },
+ "supplement:S1.5": {
+  "note": "This passage says how a head was chosen for the betting task in each model. To ablate a head is to set its output to zero.\n\nIn Qwen3-4B the study ablated 224 heads one at a time on 144 prompts from the Food board. In Qwen3-1.7B it first estimated the effect for 448 heads. The derivative says how fast the log odds of the best bet, measured on its first token, would change with the size of the head’s output. Its negative estimates the effect of removing the output. The study ablated the 20 heads with the best estimates and kept the one that raised the log odds most on 24 Food prompts.\n\nThose 24 prompts are also part of the 48-prompt Food test for the smaller model, so that test is not fully separate from the selection. The boards Animals, Countries and Elements were not used for selection.",
+  "terms": [
+   "attention-head",
+   "ablation",
+   "board",
+   "log-odds",
+   "token",
+   "head-output"
+  ]
+ },
+ "supplement:S1.6": {
+  "note": "The score of a name is the sum of the logarithms of the probabilities of its tokens, or pieces of text. The sum runs from the space before the name to the special token that ends the model’s turn. The highest-scoring name was taken as the model’s answer. On all 48 original prompts this was the same answer that greedy decoding gives, where the model writes the most probable next token at each step. This was not checked on the new boards.\n\nThe passage then says how far the new prompts are separate from the old ones. No answer and no complete set of clues appears on both the original and the new boards. Some single clues do, for example jazz and athens. Animals and Sports, two of the new topics, were also among the topics available when the heads of Qwen3-4B were selected.",
+  "terms": [
+   "token",
+   "greedy-decoding",
+   "board",
+   "attention-head"
+  ]
+ },
+ "supplement:S1.7": {
+  "note": "An attention head is named by its layer and its number in that layer, both counted from zero. Head 0.10 is head 10 in the first layer.\n\nIn Qwen3-1.7B the eight selected heads were split into an earlier four, 0.10, 1.3, 1.11 and 2.0, and a later four, 2.6, 2.12, 11.12 and 13.15. Both groups include heads from layer 2, so the split does not separate the layers completely. The comparisons of four heads with eight are exploratory, which means they were not planned as a test.\n\nIf several groups have the same result, the paper gives all the places they share. Two groups tied for thirteenth are both reported as 13–14.",
+  "terms": [
+   "attention-head",
+   "layer",
+   "selected-group",
+   "rank-and-tie"
+  ]
+ },
+ "supplement:S1.8": {
+  "note": "The experiments were run with different software, and the scores of the same prompts differ slightly between runs. The study therefore compares each change with the unedited model from the same run.\n\nD is the mean pairwise margin, how much higher the correct answer scores than its rival. In Qwen3-4B, D for the unedited model was 7.084 in the first run and 7.07 in the second. One answer also differed. For the clues braid, maiden, prince, the unedited model in the second run chose Snow White, which is the rival.\n\nThis affects the count with the two correct answers in each pair swapped. In the second run that count is five before and after doubling, so its change is zero. The gain expected if the targets were swapped at random is then (5 + 0)/2 = 2.5 of the five new hits, or correct first choices. In the first run it was 3.",
+  "terms": [
+   "pairwise-margin",
+   "target",
+   "rival",
+   "matched-swapped-targets",
+   "scaling-doubling",
+   "random-assignment",
+   "top-1-accuracy"
+  ]
+ },
+ "supplement:S2.1": {
+  "note": "Each row is one roll of the original experiment. A roll gives a pair of correct answers, such as Toy Story and Finding Nemo, and is tested with its clues in two orders. The value is the change in the pairwise margin after doubling the eight selected attention heads, averaged over the two orders. The pairwise margin is how much higher the model scores the correct answer than its rival. It is measured in nats, the unit of the natural logarithm. The margin rose on 11 of the 12 rolls.\n\nThe dots compare whole groups of eight heads. One dot is the average change for the selected group, and the others are the 19 control groups, which have the same number of heads in each layer. In this first run the control groups were scored only on the correct answer and its rival. A later run, in Table S3, scored all sixteen names.",
+  "terms": [
+   "board",
+   "pairwise-margin",
+   "scaling-doubling",
+   "selected-group",
+   "attention-head",
+   "rival",
+   "nat",
+   "control-group",
+   "layer"
+  ]
+ },
+ "supplement:S2.2": {
+  "note": "Each row is one topic of the original 48 prompts. The columns give the number of prompts, then the number of correct first choices before and after doubling the eight selected attention heads. Under “Within topic”, ΔD is the change in the mean pairwise margin, how much higher the correct answer scores than its rival. Δ loss is the change in log loss, a penalty that is lower when the correct answer has a higher probability. Under “Omitting topic”, that topic is removed. The table gives the change in D for the other topics and the selected group’s place among the 20 groups tested.\n\nIn the row Food there are 8 prompts. Correct answers rose from 5 to 7, D rose by 3.34 and log loss fell by 0.87. Without Food, D rises by 3.01 and the selected group is first.\n\nThe last column is 1 in every row, so the first place does not depend on any single topic. Musicals has the smallest rise in D, 1.46.",
+  "terms": [
+   "top-1-accuracy",
+   "scaling-doubling",
+   "selected-group",
+   "attention-head",
+   "pairwise-margin",
+   "rival",
+   "log-loss"
+  ]
+ },
+ "supplement:S2.3": {
+  "note": "A control group is a set of eight other attention heads, doubled for comparison. Each of the 19 has the same number of heads in each layer as the selected group. When drawing them the study favoured heads whose output projections have a similar size, measured by their norm. The output projection converts a head’s output into what is added to the residual stream, the numbers the model keeps for each token.\n\nD is the mean pairwise margin, how much higher the correct answer scores than its rival. Doubling a control group changed D by between −1.161 and +0.809 nats. Doubling the selected group raised it by 3.072.\n\nThe largest contribution to that rise, 0.564 nats, came from the roll with E.T. and Titanic. All four of its answers were already correct, so this part of the rise corrected nothing. Only the roll with Chicago and Hamilton had a smaller margin after doubling. The model answered Hamilton to all four of its prompts both times.",
+  "terms": [
+   "control-group",
+   "attention-head",
+   "scaling-doubling",
+   "layer",
+   "selected-group",
+   "head-output",
+   "residual-stream",
+   "token",
+   "pairwise-margin",
+   "rival",
+   "nat",
+   "board",
+   "correction-new-error"
+  ]
+ },
+ "supplement:S2.4": {
+  "note": "Each of the 12 rolls was tested with its clues in two orders. The two results share the same answers, so the study treats them as one unit.\n\nThis check asks how unusual the rise in D is. D is the mean pairwise margin of the correct answer over its rival. Each roll’s contribution to the rise either keeps its sign or has it reversed. With 12 rolls there are 2¹² = 4,096 ways to do this. Two of them gave a rise at least as large as the one observed. Reversing the signs of whole topics, with five topics, gives 2⁵ = 32 ways, and one was as large.\n\nSuch a fraction can be read as a p-value, a probability of getting a result this large by chance, only if positive and negative changes would be equally likely when the intervention has no effect. The heads and the topics were the study’s own choices, so the paper reports these numbers only as counts.",
+  "terms": [
+   "board",
+   "pairwise-margin",
+   "rival",
+   "intervention",
+   "attention-head"
+  ]
+ },
+ "supplement:S3.1": {
+  "note": "Each row is one of the seven prompts, out of 48, where doubling the eight selected attention heads changed the model’s answer. The columns give the three clues in order, the target, which is the correct answer, the answer of the unedited model and the answer after doubling. Target rank is the place of the correct answer among the sixteen scores before and after, where 1 is first.\n\nIn the first row the clues are steak, roast, dinner and the correct answer is Beef. The unedited model answered Chicken, and Beef was second. After doubling, Beef was first, so the answer was corrected.\n\nFive rows end with a correct answer. In each of these the correct answer went from second to first. In the other two the answer changed from one wrong name to another, although the correct answer moved up, from 9 to 4 and from 7 to 5. The 33 answers that were correct before stayed correct.",
+  "terms": [
+   "scaling-doubling",
+   "selected-group",
+   "attention-head",
+   "target",
+   "rank-and-tie",
+   "probability-over-sixteen",
+   "correction-new-error"
+  ]
+ },
+ "supplement:S3.2": {
+  "note": "The 48 prompts form 24 pairs. This passage says how the five corrected answers change the number of pairs with both answers correct.\n\nFor Potatoes, Toy Story and Rapunzel, the model had already answered the other prompt of the pair correctly. After the correction both are right, so the number of fully correct pairs rises by three, from 12 to 15. For Beef and Cats, both answers in the pair had been wrong. After the correction one is right, so the number of pairs with none correct falls by two, from three to one.\n\nThe number of correct answers can be found from these counts. Start with one per pair, add one for each pair with two and subtract one for each pair with none. Before doubling this gives 24 + 12 − 3 = 33, and after it 24 + 15 − 1 = 38.",
+  "terms": [
+   "correction-new-error",
+   "both-correct",
+   "scaling-doubling"
+  ]
+ },
+ "supplement:S3.3": {
+  "note": "A pairwise test compares the correct answer with one other answer. Here it is compared with every other answer. Each of the 48 prompts has fifteen wrong names, which gives 48 × 15 = 720 comparisons.\n\nAfter the eight selected attention heads were doubled, the correct answer scored higher than the other name in 23 comparisons where it had scored lower before. In two comparisons it went from higher to lower. Of the 23 gains, 18 were on prompts where the model’s first choice was still wrong. On those prompts the correct answer passed some of the other names but was not first.",
+  "terms": [
+   "pairwise-accuracy",
+   "selected-group",
+   "attention-head",
+   "scaling-doubling"
+  ]
+ },
+ "supplement:S3.4": {
+  "note": "Log loss is a penalty for each prompt, equal to the negative logarithm of the probability the model gives to the correct answer. Lower is better. On average it fell by 0.913 nats after doubling the eight selected heads. The passage divides this fall by what happened to the answer. Prompts still answered wrongly account for 0.677, the five corrected prompts for 0.197 and the 33 that stayed correct for 0.039.\n\nSo most of the fall came from prompts whose answer was still wrong. For the clues abba, ensemble, dancing, the model chose Hamilton both times, but the loss on the correct answer, Mamma Mia, fell from 15.50 to 12.00. Without the topic Musicals the average fall is 0.50.\n\nThe Jensen–Shannon divergence measures how different two sets of probabilities are. The study used it to compare the model before and after doubling. When all wrong names are combined into one category, it is 35.0% smaller. That part of the difference comes from changes in how probability is shared among the wrong names.",
+  "terms": [
+   "nat",
+   "scaling-doubling",
+   "selected-group",
+   "attention-head",
+   "correction-new-error"
+  ]
+ },
+ "supplement:S3.5": {
+  "note": "Each row is one version of Qwen3-4B in the second run of the 48 original prompts. Wins are prompts where the correct answer scores higher than its rival. Hits are prompts where it scores highest of all sixteen. Both counts pairs with two hits. D is the mean pairwise margin, how much higher the correct answer scores than its rival.\n\nThe next three columns give log loss, which is lower when the correct answer has a higher probability. Raw uses the model’s own scores. Fitted first multiplies all scores by the one number that makes the loss lowest on the same prompts. LOTO chooses that number on the other topics and applies it to the topic being tested. Net is above zero when the edited model’s answers say more than the unedited model’s about which prompt of the pair was given.\n\nIn the row “Selected 8 doubled”, there are 43 wins, 38 hits and 15 pairs with two hits. D is 10.14. The losses are 1.405, 0.926 and 1.446, and Net is +0.061.\n\nThe last row gives the selected group’s place among itself and the 19 control groups. It is first on every measure, tied for first on wins.",
+  "terms": [
+   "rival",
+   "top-1-accuracy",
+   "pairwise-margin",
+   "log-loss",
+   "leave-one-board-out",
+   "scaling-doubling",
+   "selected-group",
+   "control-group",
+   "rank-and-tie"
+  ]
+ },
+ "supplement:S3.6": {
+  "note": "A pairwise win means the correct answer scores higher than its rival. A top-1 hit means it scores highest of all sixteen. For 8 of the 19 control groups, one of these counts rose and the other fell when the group was doubled.\n\nThe study also tested three other groups of eight heads by zeroing them, which means multiplying their outputs by zero. One group had been chosen for turning the code card into a letter, which the paper calls XOR. One had been chosen for naming the word. One was drawn at random. Zeroing the random group gave four more correct first choices, 37 against 33, and one fewer pairwise win, 42 against 43. Because these groups were zeroed and the others were doubled, they are not included in the ranking of groups.",
+  "terms": [
+   "pairwise-win",
+   "rival",
+   "top-1-accuracy",
+   "control-group",
+   "scaling-doubling",
+   "attention-head",
+   "ablation"
+  ]
+ },
+ "supplement:S4.1": {
+  "note": "In this version of the task the model answers with a letter in place of a name. Each of the sixteen names on the board is given a letter from A to P. A letter might be favoured for reasons that have nothing to do with the clues, so the study used four different assignments. Each name therefore had four different letters. The same four were used for both prompts of a pair and for both orders of the clues.\n\nThe model’s prompt ends with “Label:”. The study took the scores of the sixteen letters, turned them into probabilities that add up to one, and matched each letter to its name. Each letter is a single token, or piece of text, while a name can take several.\n\nThe prompt and the form of the answer both differ from the version with names, so a difference in results cannot be assigned to one of them. Earlier studies found that models’ answers depend on the option labels, the form of the response and the way text is divided into tokens.",
+  "terms": [
+   "board",
+   "token"
+  ]
+ },
+ "supplement:S4.2": {
+  "note": "Each row is one version of Qwen3-4B answering with letters: the eight selected heads zeroed, unedited or doubled. There are 48 prompts × 4 assignments of letters = 192 answers. Hits counts correct answers. When several names share the highest score, the first one on the board is taken. Split credit divides the point among them. Ties counts the answers where this happened. Loss is log loss, which is lower when the correct answer has a higher probability.\n\nAgreement is how often two assignments of letters give the same name on the same prompt. Total variation, TV, measures the difference between two sets of probabilities, from 0 for identical to 1 for no overlap. Map TV compares two assignments with the clues unchanged. Cue TV compares the two clues with the assignment unchanged.\n\nIn the row Doubled there are 58 hits, 29.3% with split credit, 15 ties and a loss of 5.014. Two assignments agree in 93 of 288 comparisons. Map TV is 0.592 and Cue TV is 0.525.\n\nFrom Unedited to Doubled, hits rise from 34 to 58, but the loss also rises, from 4.458 to 5.014, which is worse.",
+  "terms": [
+   "selected-group",
+   "attention-head",
+   "ablation",
+   "scaling-doubling",
+   "board",
+   "log-loss",
+   "top-1-accuracy",
+   "rank-and-tie"
+  ]
+ },
+ "supplement:S4.3": {
+  "note": "With letters as answers, doubling the eight selected heads corrected 24 answers and made none wrong. The score that shares the point between tied answers rose from 18.3% to 29.3%.\n\nLog loss got worse over the same answers, from 4.458 to 5.014 nats. Log loss is the negative logarithm of the probability given to the correct answer, averaged over prompts, and lower is better. So the correct answer was the first choice more often, but the average penalty also increased.\n\nEach prompt was used four times with different letters, so the 192 answers are not 192 separate prompts. The probabilities are also calculated among the sixteen letters only, although the model could have written something else.",
+  "terms": [
+   "scaling-doubling",
+   "selected-group",
+   "attention-head",
+   "correction-new-error",
+   "rank-and-tie",
+   "nat",
+   "probability-over-sixteen"
+  ]
+ },
+ "supplement:S4.4": {
+  "note": "This equation divides the average log loss of a pair of prompts into three parts. Log loss is the negative logarithm of the probability given to the correct answer, and lower is better.\n\nxa and xb are the two pairwise margins, how much higher each correct answer scores than its rival. D is their average, and b0 is half their difference. m is the probability given to the two paired names together. g(x) is the loss when only these two names are considered and the margin is x. It becomes smaller as the margin grows.\n\nThe first part is the loss from giving probability to the other fourteen names. The second is the loss the two prompts would have if both margins were equal to D. The third is the extra loss because the margins are unequal.\n\nFor letters, Table S5 gives the changes after doubling: +0.189, −0.119 and +0.486, which add up to +0.556. The average margin rose, which lowered the second part. The other two parts rose by more, so the total loss rose. The number of correct first choices rose at the same time.",
+  "terms": [
+   "log-loss",
+   "pairwise-margin",
+   "rival",
+   "scaling-doubling",
+   "top-1-accuracy"
+  ]
+ },
+ "supplement:S4.5": {
+  "note": "The last term in the equation is the extra loss that comes from the two prompts of a pair having different margins. A margin is how much higher the correct answer scores than its rival.\n\nThis term is never below zero. The loss curve is convex: it bends upwards, so the average loss at two different margins is at least the loss at their average. The two are equal when the margins are the same.\n\nThe term can grow if one prompt’s margin increases much more than the other’s. In that case the average margin rises, but the two margins also move further apart, and this adds to the loss.",
+  "terms": [
+   "pairwise-margin",
+   "rival"
+  ]
+ },
+ "supplement:S4.6": {
+  "note": "Each row gives the change in Qwen3-4B after doubling the eight selected heads, with names or with letters as answers. All values are in nats, the unit of the natural logarithm. ΔD is the change in the mean pairwise margin, how much higher the correct answer scores than its rival. The last column is the change in log loss, a penalty that is lower when the correct answer has a higher probability.\n\nThe three columns between them are the parts of that change. “Outside pair” is the part from probability given to the other fourteen names. “Equal margins” is the part from the average margin of the pair. “Imbalance” is the part from the two prompts of a pair having different margins.\n\nIn the row Letters, D rose by 2.204, and 0.189 − 0.119 + 0.486 = 0.556. The loss rose by 0.556, which is worse. In the row Names, D rose by 3.072. All three parts fell, and the loss fell by 0.913.\n\nSo D rose with both kinds of answer, while log loss improved for names and got worse for letters.",
+  "terms": [
+   "scaling-doubling",
+   "selected-group",
+   "attention-head",
+   "nat",
+   "pairwise-margin",
+   "rival",
+   "log-loss"
+  ]
+ },
+ "supplement:S4.7": {
+  "note": "Log loss is a penalty that is lower when the correct answer has a higher probability. With names as answers it fell by 0.913 nats after doubling. Most of this, 0.659, came from giving more probability to the two paired names together and less to the other fourteen.\n\nWith letters, the part that depends on the average margin fell by 0.119. The other two parts rose by 0.189 + 0.486 = 0.675, so the total rose. The 134 answers that were wrong before and after added 0.834 to the change. The other answers improved, but by less than this.\n\nIf a model gave each of the sixteen letters the same probability, its loss would be log 16, about 2.773. The losses with letters were 3.550, 4.458 and 5.014. All are higher, so by this measure the model’s probabilities were worse than an equal guess.",
+  "terms": [
+   "nat",
+   "scaling-doubling",
+   "pairwise-margin"
+  ]
+ },
+ "supplement:S5.1": {
+  "note": "This equation is the same as Eq. (1) of the main paper, written for any score where higher is better, such as correct answers, log scores or payouts.\n\nA pair has two predictions, 1 and 2, and two targets or rules, 1 and 2. The symbol s with two numbers gives the score of a prediction under a target. So s12 is the score of prediction 1 marked against target 2. M is the average score when each prediction is marked against its own target, and C the average when the two are swapped. If a coin toss decides, the expected score is R = (M + C)/2.\n\nThe equation says that the change in the average score, ΔM, is the change expected under the coin toss plus half the change in M − C. For example, if M rises by 5 correct answers and C by 1, the first part is (5 + 1)/2 = 3 and the second is (5 − 1)/2 = 2.",
+  "terms": [
+   "target",
+   "random-assignment"
+  ]
+ },
+ "supplement:S5.2": {
+  "note": "M is the average score with each prediction marked against its own target, and C the average after the two are swapped. For log scores, M − C is D, the mean pairwise margin. For payouts it is A, what the bets earn as made minus what they earn swapped. The matching benefit is half of M − C.\n\nThe passage then connects this to earlier work. Anudeep and Poddar compare two images with two captions, which gives a table with two rows and two columns. The matching benefit is the interaction in such a table: the part of the score that depends on which item goes with which. Other studies compare possible assignments or swap items at random within groups. A formula of Cheng et al. also gives D/2 here. They use theirs to estimate mutual information, a measure of how much one quantity says about another. This study uses the value only to compare prompts.",
+  "terms": [
+   "target",
+   "pairwise-margin",
+   "matching-benefit",
+   "interaction",
+   "random-assignment"
+  ]
+ },
+ "supplement:S5.3": {
+  "note": "Here the score is the probability the model gives to the target, the correct answer. If a coin toss decides whether the two targets of a pair are swapped, a prompt is marked against its own target half the time and against its rival the other half. The expected score R is therefore half the combined probability of the two.\n\nIf probability moves to the target from a third answer, the combined probability rises, and R rises by half as much as the target’s probability. If it moves from the rival, the combined probability is unchanged and so is R. The share of a gain that remains under the coin toss, ΔR/ΔM, can in general be below 0 or above 1.\n\nOn the original prompts the average probability of the target rose by 0.107. Under random assignment 0.049 of this remains, a little under half.",
+  "terms": [
+   "target",
+   "random-assignment",
+   "matched-swapped-targets",
+   "rival"
+  ]
+ },
+ "supplement:S5.4": {
+  "note": "The equation gives the log loss to expect on one prompt when a coin toss decides whether its target is swapped with its rival. Log loss is the negative logarithm of a probability, so lower is better.\n\npt is the probability of the target, or correct answer, and pr that of the rival. Half the time the loss is −log pt and half the time −log pr, so the average is −½ log(pt pr). The equation writes this average as two parts.\n\nThe first part, −log(pt + pr), is small when the two answers together have a high probability. The second part depends on x, the pairwise margin, which is the logarithm of pt divided by pr. The function cosh has its smallest value at zero and grows in both directions. So the second part is smallest when the two answers are equally probable, where it is log 2.",
+  "terms": [
+   "log-loss",
+   "random-assignment",
+   "target",
+   "rival",
+   "pairwise-margin"
+  ]
+ },
+ "supplement:S5.5": {
+  "note": "The first sentence follows from the equation before it. When the target and the rival keep the same total probability, the expected loss under random assignment grows as the margin between them grows, even if the target is the more probable.\n\nThe equation then defines temperature scaling. z stands for the model’s scores for the sixteen answers. All of them are multiplied by one number, α, called the inverse temperature, and turned into probabilities by softmax, a rule that makes them positive and add up to one. An α above 1 increases the differences between answers, and an α below 1 reduces them.\n\nLF(α) is the average log loss for a given α. The part in square brackets is the loss on one prompt, i, where ti is its correct answer. It is averaged over the nf prompts of each topic f, then over the topics in the set F, so each topic counts equally. The study chooses the α that makes LF(α) smallest.",
+  "terms": [
+   "target",
+   "rival",
+   "random-assignment",
+   "pairwise-margin",
+   "temperature-scaling",
+   "inverse-temperature",
+   "probability-over-sixteen",
+   "log-loss"
+  ]
+ },
+ "supplement:S5.6": {
+  "note": "Temperature scaling multiplies all scores by one number, α, chosen to give the lowest log loss. This passage says when there is exactly one best α.\n\nThe second derivative describes how a curve bends. Here it is an average of variances, which are never below zero, so the loss curve bends upwards. If at least one prompt has scores that are not all equal, the curve has a single lowest point in the range searched, from 10⁻⁴ to 64.\n\nIf every score is first multiplied by the same number c, the best α is divided by c, provided the new value is still inside the range. The rescaled scores, and so the results, are then the same. This need not hold if each prompt’s scores are multiplied by a different number.",
+  "terms": [
+   "log-loss"
+  ]
+ },
+ "supplement:S5.7": {
+  "note": "For each topic, the number that multiplies the scores was chosen on the other topics. It was applied to each prompt’s margin first, and averages were taken afterwards. When letters were the answers, the four versions of a prompt with different letter assignments were always kept together, either all used for choosing the number or all used for testing.\n\nWith letters, the log loss expected under random assignment of the two targets rose from 2.724 to 2.729 nats after doubling the selected heads. Log loss is lower when the correct answer has a higher probability.\n\nThe food bets have only one topic, so no other topic is available for choosing the number. It was chosen on the same prompts it was tested on. There, the edit lowered the loss with the original targets by 0.322 and the loss under random assignment by 0.331.",
+  "terms": [
+   "pairwise-margin",
+   "log-loss",
+   "random-assignment",
+   "target",
+   "nat",
+   "scaling-doubling",
+   "selected-group"
+  ]
+ },
+ "supplement:S5.8": {
+  "note": "The rank of the target is its place among the sixteen scores, where 1 is best. If the target has rank r, it scores higher than 16 − r of the other fifteen answers. The fraction beaten is (16 − r)/15. For a target in second place this is 14/15. For a single prompt it equals the ROC area, a standard measure of how well scores separate a correct item from incorrect ones.\n\nA strictly increasing transformation changes the scores but keeps their order, so the ranks stay the same. Multiplying all scores by a positive number is one example.\n\nThe rank benefit compares two averages: the target’s rank when a coin toss decides whether the two targets of a pair are swapped, and its rank with the original targets. If the benefit is above zero, the targets are nearer the top when each is marked against its own prompt.",
+  "terms": [
+   "rank-and-tie",
+   "target",
+   "probability-over-sixteen",
+   "random-assignment",
+   "matched-swapped-targets"
+  ]
+ },
+ "supplement:S5.9": {
+  "note": "Each row is one change to a model. Before and After give the average place of the correct answer among the sixteen scores, where 1 is best. The next three columns give changes in places: with the original targets, with targets swapped at random within pairs, and in the rank benefit, the gain from marking each answer against its own prompt. Place is the group’s position for that gain among itself and 19 control groups.\n\nIn the row “4B new boards (96), all eight”, the correct answer moved from an average place of 2.667 to 2.594, a change of −0.073. A minus sign means nearer the top. Under random assignment the change is −0.021. The benefit rose by −0.021 + 0.073 = 0.052, which is 9th of 20.\n\nThe same eight heads were first of 20 on the original names scored in the second run. In Qwen3-1.7B, all eight are also first, with a benefit of +0.297. In the Food row the target is the bet with the highest expected payout.",
+  "terms": [
+   "target",
+   "probability-over-sixteen",
+   "random-assignment",
+   "rank-and-tie",
+   "control-group",
+   "board",
+   "attention-head",
+   "expected-payout"
+  ]
+ },
+ "supplement:S6.1": {
+  "note": "Each row is one version of a model on the 96 new prompts. Wins are prompts where the correct answer scores higher than its rival, and Hits are prompts where it scores highest of all sixteen. D is the mean pairwise margin, how much higher the correct answer scores than its rival.\n\nRaw, Fitted and LOTO are log losses, which are lower when the correct answer has a higher probability. Raw uses the model’s own scores. Fitted and LOTO first multiply all scores by one number, chosen on the same boards or on the other boards. Net is above zero when the edited model’s answers say more than the unedited model’s about which prompt of the pair was given.\n\nIn the row “4B Selected 8 doubled” there are 72 wins and 44 hits. D is 5.59, the losses are 2.216, 1.365 and 1.378, and Net is +0.028.\n\nThe rank rows give the selected group’s place among itself and 19 control groups. In Qwen3-4B it is first for D, but ties for fifth to ninth on wins and thirteenth to fourteenth on hits. In Qwen3-1.7B it is first on all three.",
+  "terms": [
+   "rival",
+   "pairwise-margin",
+   "leave-one-board-out",
+   "log-loss",
+   "board",
+   "scaling-doubling",
+   "top-1-accuracy",
+   "rank-and-tie",
+   "selected-group",
+   "control-group"
+  ]
+ },
+ "supplement:S6.2": {
+  "note": "Each row is one of the six new boards, with sixteen prompts. “Eight vs clean” compares doubling all eight selected heads with the unedited model. “Four vs eight” compares doubling the earlier four with doubling all eight.\n\nFor each comparison there are three changes. D is the mean pairwise margin, how much higher the correct answer scores than its rival, and a rise is better. Loss is log loss after scaling the scores by a number chosen on the other boards, and a fall is better. Hits is the number of correct first choices, and a rise is better.\n\nIn the row Landmarks for Qwen3-4B, doubling all eight raised D by 3.70, lowered the loss by 0.242 and lost one correct answer. Doubling only four, compared with eight, gave a D lower by 0.45, a loss higher by 0.019 and two more correct answers.\n\nIn the first comparison D rose on all six boards in both models. In Qwen3-4B, correct answers rose on two boards, Astronomy and Sports, stayed the same on Animals and fell on three.",
+  "terms": [
+   "board",
+   "scaling-doubling",
+   "selected-group",
+   "attention-head",
+   "pairwise-margin",
+   "rival",
+   "log-loss",
+   "top-1-accuracy"
+  ]
+ },
+ "supplement:S6.3": {
+  "note": "Figure 5 of the main paper compares every two of the 20 groups of attention heads. The selected group is compared with each of 19 control groups, which gives 19 comparisons. The control groups are compared with one another, which gives 19 × 18 / 2 = 171. The total is 190.\n\nEach comparison asks whether the group with the larger margin also gave more correct answers. The margin is how much higher the correct answer scores than its rival, after temperature scaling. No two groups had the same margin, so there was always a larger one. Some groups had the same number of correct answers: 14 comparisons in Qwen3-4B and 17 in Qwen3-1.7B. These are still counted in the total of 190.",
+  "terms": [
+   "attention-head",
+   "selected-group",
+   "control-group",
+   "pairwise-margin",
+   "rival",
+   "temperature-scaling"
+  ]
+ },
+ "supplement:S6.4": {
+  "note": "D is the mean pairwise margin, how much higher the correct answer scores than its rival. In Qwen3-4B it rose on 21 of the 24 new rolls after doubling the selected heads.\n\nTo see how unusual the average rise is, the sign of each roll’s change is kept or reversed in every possible combination. The two clue orders of a roll are kept together. With 24 rolls there are 2²⁴ = 16,777,216 combinations. A rise at least as large as the one observed occurred in 106 of them for Qwen3-4B and 52 for Qwen3-1.7B. When the signs are reversed for whole boards there are 2⁶ = 64 combinations, and one was as large in each model.\n\nAfter temperature scaling, which removes differences in general confidence, the selected group had the largest margin on four of the six boards in each model. The exceptions were Elements and Instruments in Qwen3-4B, and Instruments and Sports in Qwen3-1.7B.",
+  "terms": [
+   "pairwise-margin",
+   "rival",
+   "board",
+   "scaling-doubling",
+   "selected-group",
+   "temperature-scaling"
+  ]
+ },
+ "supplement:S6.5": {
+  "note": "This check shows how much the results on the new prompts depend on any one board. The study removed one board completely. For each of the remaining five, it chose the number that multiplies the scores on the other four and applied it to the fifth. This was done once for each board removed.\n\nD is the mean pairwise margin of the correct answer over its rival. After doubling the selected heads, the change in D was between +0.223 and +0.516 nats in Qwen3-4B and between +0.076 and +0.135 in Qwen3-1.7B. Log loss, which is lower when the correct answer has a higher probability, changed by between −0.198 and −0.114 in Qwen3-4B and between −0.107 and −0.071 in Qwen3-1.7B.\n\nSo in every case the margin rose and the loss fell.",
+  "terms": [
+   "board",
+   "pairwise-margin",
+   "rival",
+   "scaling-doubling",
+   "selected-group",
+   "nat"
+  ]
+ },
+ "supplement:S6.6": {
+  "note": "A hit is a prompt where the correct answer scores highest of all sixteen. After the selected heads were doubled, twelve prompts in each model either became hits or stopped being hits. In Qwen3-4B this is 5 + 7, and in Qwen3-1.7B it is 8 + 4.\n\nThe study then looked at the pairwise result on those twelve prompts, whether the correct answer scores higher than its rival. In Qwen3-4B it was the same before and after on eight of them. In Qwen3-1.7B it was the same on ten. On those prompts the pairwise result does not record that the model’s answer changed between right and wrong.\n\nThe reverse also happened. In Qwen3-1.7B the pairwise result changed on eleven prompts. On nine of them, whether the first choice was correct did not change.",
+  "terms": [
+   "top-1-accuracy",
+   "selected-group",
+   "scaling-doubling",
+   "pairwise-win",
+   "rival"
+  ]
+ },
+ "supplement:S6.7": {
+  "note": "This passage compares doubling all eight selected attention heads with doubling only the earlier four, on the 96 new prompts.\n\nIn Qwen3-4B, the unedited model gave 46 correct first choices, the early four gave 47 and all eight gave 44. The number of pairs with both prompts correct was 13, 11 and 12. So the early four gave the most correct answers, and the unedited model had the most fully correct pairs.\n\nIn Qwen3-1.7B, all eight gave more correct answers than the early four, 14 against 13, and a lower log loss on boards not used for scaling. Log loss is lower when the correct answer has a higher probability. But the Net score of all eight was below zero, −0.012. Net compares how well an observer could tell from the model’s answer which prompt of the pair it was given. Below zero favours the unedited model.",
+  "terms": [
+   "scaling-doubling",
+   "selected-group",
+   "attention-head",
+   "top-1-accuracy",
+   "both-correct",
+   "log-loss",
+   "board"
+  ]
+ },
+ "supplement:S7.1": {
+  "note": "This passage gives the details of activation patching, in which the outputs of some attention heads are copied from one run of the model into another.\n\nAll sixteen answers to a prompt were scored in one calculation. A token is a piece of text. Each answer’s tokens could use the prompt and that answer’s own earlier tokens, and could not use the other fifteen answers. A name’s score is the sum of the logarithms of its tokens’ probabilities, up to the end of the turn.\n\nThe study recorded each head’s output just before the output projection, the step that converts it into what is added to the residual stream, the numbers the model keeps for each token. In a second run on the same prompt it put the recorded outputs in place of the new ones, and then applied any doubling.\n\nTo check the procedure, the study copied the four later heads’ outputs from the unedited run into itself, which should change nothing. All 48 × 16 = 768 scores were exactly the same as before.",
+  "terms": [
+   "activation-patching",
+   "attention-head",
+   "token",
+   "head-output",
+   "residual-stream",
+   "scaling-doubling"
+  ]
+ },
+ "supplement:S7.2": {
+  "note": "D is the mean pairwise margin, how much higher the correct answer scores than its rival. Yab is D in one of four versions of the model. The first digit is 1 if the four earlier heads are doubled, and the second is 1 if the four later heads are doubled.\n\nThe interaction, I, asks whether doubling the earlier heads has a larger effect when the later heads are doubled too. With the values in Table S9, the effect is 10.14 − 7.13 = 3.01 with the later heads doubled and 9.91 − 7.07 = 2.84 without. The difference is about 0.17, or 0.166 before rounding.\n\nThe study divides I into two parts by patching, which copies the later heads’ outputs from a run with the earlier heads doubled. Rb is D after that copy. The copy adds 0.519 nats when the later heads are at normal strength and 0.826 when they are doubled. The first part of I is 0.826 − 0.519 = 0.307. The other part is the interaction that is left when the later heads’ outputs are held fixed.",
+  "terms": [
+   "pairwise-margin",
+   "rival",
+   "attention-head",
+   "scaling-doubling",
+   "interaction",
+   "activation-patching",
+   "head-output",
+   "nat"
+  ]
+ },
+ "supplement:S7.3": {
+  "note": "The interaction is how much more doubling the four earlier heads raises D when the four later heads are doubled too. D is the mean pairwise margin, how much higher the correct answer scores than its rival. The interaction is 0.166 nats.\n\nEach row divides that number into two parts. One part comes from copying the later heads’ outputs from another run, which is called patching. The other is measured with those outputs held fixed. The two rows differ in the run the outputs come from.\n\nIn the first row they come from a run with the earlier heads doubled. The parts are +0.307 from the copy and −0.141 with the outputs fixed. In the second row they come from a run with the earlier heads at normal strength. The copy lowers D by 0.517 nats when the later heads are at normal strength and by 0.794 when they are doubled, which gives 0.794 − 0.517 = 0.277. The other part is −0.111. Both rows add up to 0.166.",
+  "terms": [
+   "interaction",
+   "scaling-doubling",
+   "attention-head",
+   "pairwise-margin",
+   "rival",
+   "nat",
+   "head-output",
+   "activation-patching"
+  ]
+ },
+ "supplement:S7.4": {
+  "note": "When all eight heads are doubled, a later head’s contribution changes for two reasons: its output is multiplied by two, and its input is different because the earlier heads were doubled. The equation separates these.\n\ng is the number that multiplies the outputs of all eight heads: 1 for the unedited model and 2 for doubling. u(g) is one head’s own output under that setting, before it is multiplied. W is the matrix that converts the output into what is added to the residual stream, the numbers the model keeps for each token. So Wu(1) is the head’s contribution in the unedited model and 2Wu(2) its contribution after doubling. The left side is the difference.\n\nThe right side has two terms. Wu(1) is the change that comes from doubling the original output. 2W[u(2) − u(1)] is the change that comes from the output itself being different, also doubled. If a head’s input is the same in both runs, u(2) equals u(1) and the second term is zero.",
+  "terms": [
+   "attention-head",
+   "scaling-doubling",
+   "head-output",
+   "residual-stream",
+   "token"
+  ]
+ },
+ "supplement:S7.5": {
+  "note": "This experiment tests how much of the effect of doubling depends on the heads’ outputs changing in response to one another. The study doubled all eight selected heads, but kept each head’s output at the value it has in the unedited model and multiplied that by two.\n\nD, the mean pairwise margin of the correct answer over its rival, then rose by 1.451 nats. With ordinary doubling it rose by 3.068. The reduction is (3.068 − 1.451) / 3.068 = 52.7%.\n\nIt also tried a version between the two. Each head’s new output was calculated as usual, and its original output was added to it once. The later heads can then respond to what was added earlier.\n\nD does not change in simple proportion to the heads’ outputs. The 52.7% would therefore be different with another run as the reference or another measure of the effect. It should not be read as a fixed share.",
+  "terms": [
+   "scaling-doubling",
+   "head-output",
+   "selected-group",
+   "attention-head",
+   "pairwise-margin",
+   "rival",
+   "nat"
+  ]
+ },
+ "supplement:S7.6": {
+  "note": "Each row is one version of Qwen3-4B on the 48 original prompts. The first digit in brackets is 1 if the four earlier heads are doubled, and the second is 1 if the four later heads are. “Late outputs from 10” means that the later heads’ outputs were copied from the run with only the earlier heads doubled. “Clean” means unedited.\n\nHits counts correct first choices. D is the mean pairwise margin, how much higher the correct answer scores than its rival, with the change from unedited in brackets. Raw and Fitted are log losses, before and after scaling the scores by one number, and lower is better. Mean pt is the average probability of the correct answer. Net is above zero when the answers say more about which prompt was given than the unedited model’s do.\n\nIn the row “Early 4 doubled (10)” there are 39 hits. D is 9.91, up 2.84. The losses are 1.420 and 0.934, the mean probability is 0.740 and Net is +0.058.\n\nCompare it with “Late 4 doubled (01)”, where D rose by 0.06, and with “All 8 doubled (11)”, where it rose by 3.07 with 38 hits.",
+  "terms": [
+   "attention-head",
+   "scaling-doubling",
+   "head-output",
+   "top-1-accuracy",
+   "pairwise-margin",
+   "rival",
+   "log-loss"
+  ]
+ },
+ "supplement:S7.7": {
+  "note": "In four comparisons the later heads’ outputs were copied from one run into another. The model’s first choice changed on six prompts in total. Two became correct, two became wrong, and the other two went from one wrong answer to another. When the later heads were doubled, copying in one direction corrected Beauty and the Beast to Rapunzel, and in the other it changed Potatoes, which was correct, to Pizza.\n\nSome first choices are almost tied with the second. The study checked which changes remain if the first answer must lead the second by more than 0.01 nat both before and after. Of the changes made by copying, only the correction to Toy Story does not meet this condition. Of the five corrections made by doubling all eight heads, all five meet it in the first run and four in the second.\n\nThis check was made separately. D, the mean pairwise margin, still includes every prompt.",
+  "terms": [
+   "head-output",
+   "attention-head",
+   "scaling-doubling",
+   "correction-new-error",
+   "near-tie",
+   "nat",
+   "pairwise-margin"
+  ]
+ },
+ "supplement:S8.1": {
+  "note": "A logit is the score the model gives to a possible next token, or piece of text. Direct logit attribution calculates how much one attention head adds directly to the logit of a token t.\n\nv is what the head adds to the residual stream, the list of numbers that the model keeps for each token. r is that list just before the last step, which rescales it to a standard size and multiplies each of its d = 2560 numbers by a learned weight. γ is the list of these weights, and the sign ⊙ means multiplying number by number. et is the list of numbers that turns the result into the logit of token t.\n\nThe top of the fraction is the head’s addition, multiplied by the learned weights and compared with token t. The bottom is the size of the whole list r, with a very small number, ϵ, added so that it can never be zero. This size is held fixed, so the result is the head’s share of the logit at that scale.",
+  "terms": [
+   "logit",
+   "token",
+   "attention-head",
+   "residual-stream"
+  ]
+ },
+ "supplement:S8.2": {
+  "note": "Direct logit attribution measures what one attention head adds directly to a token’s score in the unedited model. This can differ from what happens when the head is removed, because later parts of the model receive a different input and may respond to it.\n\nAttention weights are another common measurement. They say how much a head draws on each earlier token, or piece of text. They do not say what information is taken from it or how it is added to the residual stream, the numbers the model keeps for each token. The value and output projections do those two steps.\n\nNeither measurement alone gives the effect of a head on the answer. The paper therefore reports both beside experiments in which one head at a time was doubled or set to zero.",
+  "terms": [
+   "logit",
+   "attention-head",
+   "token",
+   "residual-stream",
+   "scaling-doubling",
+   "ablation"
+  ]
+ },
+ "supplement:S8.3": {
+  "note": "Each row is one of the eight selected heads of Qwen3-4B. The columns 2× and 0× give the change in D, the mean pairwise margin of the correct answer over its rival, when that head alone is doubled or set to zero. Hits is the change in correct first choices when it is doubled. DLA, direct logit attribution, is what the head adds directly to the difference between the correct answer’s score and the rival’s, at their first tokens.\n\nClues and Items give the share of the head’s attention, how much it draws on each earlier word, that goes to the clues and to the names on the board. The last two columns come from the task where the model knows the secret word and gives a clue. Spk DLA is the head’s direct addition to the secret word’s score. Spk p is the probability that the reply starts with that word when the head is doubled.\n\nFor head 21.19, D rises by 1.45 when doubled and falls by 1.96 when zeroed. Hits rise by one and DLA is +0.01. Its attention is 0.52 on clues and 0.06 on items. The speaker values are −0.01 and 0.073.\n\nHead 35.25 has the largest DLA, +0.56, but doubling it lowers D by 0.02.",
+  "terms": [
+   "selected-group",
+   "attention-head",
+   "pairwise-margin",
+   "rival",
+   "scaling-doubling",
+   "ablation",
+   "top-1-accuracy",
+   "direct-logit-attribution",
+   "token",
+   "board"
+  ]
+ },
+ "supplement:S8.4": {
+  "note": "Two measurements of a head can disagree. Direct logit attribution is what the head adds directly to the difference between the scores of the correct answer and the rival, at their first tokens. The other measurement is what happens to D, the mean pairwise margin over whole names, when the head is doubled.\n\nHead 35.25 has the largest direct addition, +0.56. But doubling it lowered D by 0.02 nats and lost one correct answer. Head 21.19 adds only +0.01 directly, yet doubling it raised D by 1.45 nats, the most of the eight.\n\nDirect attribution does not count the effect a head has through later parts of the model. A head with a small direct addition can therefore still have a large effect when it is doubled.",
+  "terms": [
+   "attention-head",
+   "logit",
+   "rival",
+   "token",
+   "pairwise-margin",
+   "scaling-doubling",
+   "nat"
+  ]
+ },
+ "supplement:S8.5": {
+  "note": "In the game, the player who does not know the secret word also has to give a clue. The study asked the model to do both: to guess the word and, in a separate reply, to give a clue. This passage looks at whether a corrected guess came with a different clue.\n\nDoubling the eight selected heads corrected the guess on five prompts. On four of them the clue was the same as before. This was so with greedy decoding, where the model writes the most probable next piece of text at each step, and with two runs in which the text was sampled at random.\n\nFor cowboy, pixar, rescue, the guess changed from Titanic to Toy Story. The clue under greedy decoding was action both times, and the sampled clues were action and film both times. Only on the prompt where the guess was corrected to Cats did any of these replies change.",
+  "terms": [
+   "correction-new-error",
+   "selected-group",
+   "attention-head",
+   "greedy-decoding"
+  ]
+ },
+ "supplement:S8.6": {
+  "note": "Here the model is told the secret word and has to give a clue to it. The study used three boards, with two secret words and two opening clues on each, in all combinations: 3 × 2 × 2 = 12 situations. In each one the model gave a clue twice. The random numbers used for sampling were the same for every version of the model, so differences come from the change to the heads.\n\nA set of rules, called the referee, rejected a clue that repeated an earlier one, was a name on the board, contained a forbidden part of a word or gave a position on the board. After a rejection the model could try again twice, so it had up to three attempts.\n\nWith the secret word Toy Story and the opening clue Pixar, the unedited model proposed voice both times. With the eight selected heads doubled, it proposed Toy, which is part of the secret word, on all 2 × 3 = 6 attempts.",
+  "terms": [
+   "board",
+   "attention-head",
+   "selected-group",
+   "scaling-doubling"
+  ]
+ },
+ "supplement:S8.7": {
+  "note": "Each row is one version of Qwen3-4B in the task where it knows the secret word and gives a clue. There are 24 turns in each row, twelve situations with two turns each. The model has up to three attempts per turn.\n\n“Part of secret” counts turns whose first attempt contained part of the secret word, which is not allowed. “Other board violation” counts first attempts that broke another rule about the board. “Final pass” counts turns where all three attempts were rejected, so no clue was given. Lower is better in all three. The control groups are other groups of eight heads, with the same number in each layer.\n\nIn the row “Selected heads doubled”, 13 first attempts contained part of the secret word, none broke another board rule, and 9 of the 24 turns ended without a clue. For the unedited model all three counts are 3. For the two control groups, 4 and 2 first attempts contained part of the secret word.",
+  "terms": [
+   "board",
+   "control-group",
+   "attention-head",
+   "layer",
+   "scaling-doubling"
+  ]
+ },
+ "supplement:S8.8": {
+  "note": "When the model knows the secret word and gives a clue, the study can measure how likely its reply is to begin with that word. It added the probabilities of the first tokens, or pieces of text, of the word in its different forms, such as with a capital letter or with a space before it.\n\nAveraged over the twelve situations, this probability rose from 0.049 to 0.224 when all eight selected heads were doubled. With only the four earlier heads doubled it was 0.175.\n\nA second measure uses one form only, the word with a space before it, and the logarithm of its probability. Doubling the four earlier heads gave 86.6% of the rise that doubling all eight gave. The study did not copy head outputs between runs in this task, so it did not test how the earlier and later heads affect each other here.",
+  "terms": [
+   "token",
+   "selected-group",
+   "attention-head",
+   "scaling-doubling"
+  ]
+ },
+ "supplement:S9.1": {
+  "note": "In the betting task, one of Pizza and Cake is the favourite. It has 54 of the 100 tickets and pays 4. To make sure that a result does not depend on one version of the text, the study varied which food was the favourite, the wording, the order of the foods on the board and the order of the rows in the payment table.\n\nIt first measured the unedited Qwen3-4B on 144 pairs, called the diagnostic pairs. The two prompts of a pair have different best bets. The model made the best bet on 80 of 288 prompts, and in no pair were both bets the best ones.\n\nIt then compared only the scores of Pizza and Cake and took the higher. This gave 124 best bets of 288 and two pairs with both right. Choosing between two foods at random would be right on half of them, 144 on average.",
+  "terms": [
+   "board",
+   "both-correct"
+  ]
+ },
+ "supplement:S9.2": {
+  "note": "This passage describes two ways to test whether the best bet can be found from the model’s internal numbers at the last position of the prompt, before the answer is written. Both were applied after several of the model’s blocks, or layers.\n\nThe first is a linear classifier. This is a simple rule with one weight for each internal number, trained here to say whether Pizza or Cake is the best bet. It was trained on 36 prompts in which the expected payout of each food was printed. It was tested on prompts whose layouts, wording and payment rules had not been used in training, with and without printed payouts.\n\nThe second uses no training. It applies the model’s own last step to the internal numbers at an earlier block and gives the scores that Pizza, Cake and Fish would have there. This is called the output projection.",
+  "terms": [
+   "layer",
+   "linear-readout",
+   "expected-payout",
+   "output-projection-readout",
+   "head-output"
+  ]
+ },
+ "supplement:S9.3": {
+  "note": "Each row is one block, or layer, of Qwen3-4B. The table asks how well the best bet can be found from the model’s internal numbers after that block.\n\nThe first four columns are for the linear classifier, a simple rule trained to say whether Pizza or Cake is the best bet. They count prompts it got right out of 288, pairs with both prompts right out of 144, pairs with both right among the 36 where the model chose Fish twice, and pairs with both right when the expected payouts were printed. The last column uses the model’s own last step to score Pizza, Cake and Fish. It counts how often the best bet scored highest on the 337 prompts where the model finally chose Fish.\n\nAt block 28 the classifier was right on 136 of 288 prompts, on 4 of 144 pairs, on 2 of the 36 Fish pairs and on 22 pairs with printed payouts. The output projection was right on 129 of 337.\n\nChoosing between two foods at random would be right on half of the 288 prompts, 144. The counts in the first column are between 133 and 145.",
+  "terms": [
+   "layer",
+   "linear-readout",
+   "both-correct",
+   "expected-payout",
+   "output-projection-readout",
+   "head-output"
+  ]
+ },
+ "supplement:S9.4": {
+  "note": "A block is one layer of the model. Block 28 was chosen in advance, before the results were seen. The classifier, a simple rule trained to find the best bet from the model’s internal numbers, got both prompts right in 4 of 144 pairs. When the expected payouts were printed in the prompt it got 22 pairs right.\n\nThe output projection applies the model’s own last step to the internal numbers after this block. It scored Pizza above Cake on all 1,152 main prompts, whichever was the better bet.\n\nThe model wrongly chose Fish on 337 prompts. On 129 of them the output projection at block 28 had the best bet first. On all 129 the best bet was Pizza, the food that this method put above Cake on every prompt.",
+  "terms": [
+   "layer",
+   "expected-payout",
+   "head-output",
+   "output-projection-readout"
+  ]
+ },
+ "supplement:S9.5": {
+  "note": "To ablate an attention head is to set its output to zero. The study did this to each of the 224 heads in the last seven blocks, or layers, of Qwen3-4B, one at a time, on 144 prompts.\n\nOn each prompt one of Pizza and Cake is the best bet. The study took the probability of its first token, or piece of text, and divided it by the combined probability of Fish and the other of the two. The logarithm of this ratio is the log odds. The study selected the three heads whose ablation raised it most on average. It then drew three other heads from the same layers as controls.\n\nTo save time, this search reused stored calculations. For the unedited model, the scores found in this way differed from those of a full calculation by at most 0.314 nats.",
+  "terms": [
+   "ablation",
+   "attention-head",
+   "layer",
+   "token",
+   "log-odds",
+   "control-group",
+   "nat"
+  ]
+ },
+ "supplement:S9.6": {
+  "note": "Each row gives one of the three heads selected for the betting task and the head from the same layer used as its control. Layers, here called blocks, and heads are counted from zero.\n\n“Mean” is the average change in log odds when the head’s output is set to zero. The log odds say how much more probable the best bet is than Fish and the other of Pizza and Cake together. A plus sign means that the best bet became more probable. “Positive” counts the prompts, out of 144, where the change was above zero.\n\nIn the first row, head 0 in block 32 is written 32.0. Setting its output to zero raised the log odds by 1.531 nats on average, and raised it on 107 prompts. Its control is head 22 in the same block.\n\nHead 32.0 has the largest average effect, although head 33.18 has a positive effect on more prompts, 128. These are the prompts used to choose the heads, so they are not a separate test.",
+  "terms": [
+   "attention-head",
+   "layer",
+   "log-odds",
+   "head-output",
+   "ablation",
+   "nat"
+  ]
+ },
+ "supplement:S9.7": {
+  "note": "The study tested the selected heads on three layouts of the food list that had not been used to choose them. All sixteen food names were scored, from the first token, or piece of text, to the end of the turn.\n\nOne of the tests is patching. The outputs of the three selected heads were copied from another prompt, in which the rows for Pizza and Cake in the payment table had been swapped. The payments and tickets were the same, so the best bet was the same. The order of the rows was different.\n\nWith these outputs copied in, the model made fourteen more best bets, 55 against 41. It still had no pair with both bets right. Copying the outputs of the three control heads added none. As a check, the study ran the unedited model again and copied outputs from a prompt into itself on 24 prompts. The scores did not change at all.",
+  "terms": [
+   "selected-group",
+   "held-out",
+   "token",
+   "activation-patching",
+   "control-group"
+  ]
+ },
+ "supplement:S9.8": {
+  "note": "In a pair, a0 is the bet when a losing bet pays 0 and a3 the bet when it pays 3. t with the name of a bet is that food’s share of the tickets. A is the average payout per bet as made minus the payout after the two bets are swapped. The prizes appear in both totals and cancel, which gives A = 3/2 × (the first share − the second share).\n\nIf the model bets on Pizza under the first rule and Cake under the second, A = 1.5 × (0.54 − 0.18) = 0.54. The matching benefit is A/2.\n\nAfter head 32.0 was ablated, 61 of the 72 pairs had the same bet twice, one had both bets right, and the other ten would both be right if swapped. Swapping those ten would raise the average payout from 2.69875 to 2.77375. That is less than always betting on the favourite, the food with 54 tickets, which earns 2.85. Making every bet the best one earns 2.94.",
+  "terms": [
+   "matching-benefit",
+   "attention-head",
+   "ablation"
+  ]
+ },
+ "supplement:S9.9": {
+  "note": "So far bets were swapped only within a pair. This passage asks how much the ablated model’s bets could earn if they could also be swapped between pairs with the same favourite, the food with 54 tickets.\n\nEach favourite occurs in 36 pairs, and the model bet on it at least 36 times there. So there are enough of these bets to cover every prompt where a losing bet pays 0, and there the favourite is best. That uses 72 of them. For the 72 prompts where a losing bet pays 3, the bets that remain are 25 on favourites and 47 on the other food.\n\nThe payouts are 2.16 for a favourite under the first rule, and 3.72 for the other food and 3.54 for a favourite under the second. The average over 144 bets is 2.90875. The most that swaps within pairs could give is 2.77375, and making every bet the best one earns 2.94.",
+  "terms": [
+   "ablation"
+  ]
+ },
+ "supplement:S9.10": {
+  "note": "After head 32.0 was ablated, the total payout over the 144 bets rose by 53.34, and 53.34 / 144 = 0.3704 per bet. All of this net gain came from the 45 prompts where the model had bet on Fish.\n\nThe study asked whether removing Fish from the unedited model’s choices would predict the new bets. Removing Fish predicted 44 of those 45 and 97 of the other 99, so 141 of 144. In all three wrong predictions the ablated model had chosen Cake.\n\nThe study therefore also added 0.3533 to Cake’s score. This is the average change in the log odds of Cake against Pizza that ablation caused on the 144 prompts used to choose the head. The prediction was then right in 143 cases. Total variation distance measures the difference between the predicted and actual probabilities, from 0 for identical to 1. It fell from 0.0376 to 0.0172.\n\nThis second step was chosen after seeing the wrong predictions, so it was not planned as a test.",
+  "terms": [
+   "attention-head",
+   "ablation",
+   "log-odds"
+  ]
+ },
+ "supplement:S10.1": {
+  "note": "A distractor is a choice that is never the best bet but that the model may choose. Each of four boards has one: Fish for Food, Bird for Animals, Brazil for Countries and Silver for Elements. The figure counts how many of 48 bets were on the distractor, before and after ablating one attention head, which means setting its output to zero.\n\nIn Qwen3-4B, ablating head 32.0 took Fish from 25 bets to 0. Silver stayed at 9, on the same nine prompts. Bird and Brazil were never chosen, before or after.\n\nIn Qwen3-1.7B a different head was used, 16.6, because the head was selected separately for this model. Bets on Bird went from 40 to 38 and on Silver from 13 to 14. Fish and Brazil were never chosen.",
+  "terms": [
+   "distractor",
+   "board",
+   "ablation",
+   "attention-head"
+  ]
+ },
+ "supplement:S10.2": {
+  "note": "Head 32.0 had been selected on Food prompts. The second Food test for Qwen3-4B has 48 prompts. Of these, 12 had been used to select the head and 36 had not, so this test is not fully separate from the selection.\n\nAfter the head was ablated, with its output set to zero, the payout rose. If the two bets in each pair were swapped at random, 93.5% of that gain would remain in expectation. So most of the gain did not depend on which bet was made under which rule.\n\nOn the Animals board, the number of pairs in which the model made the best bet under both rules rose by two, from 0 to 2 of 24.",
+  "terms": [
+   "attention-head",
+   "ablation",
+   "random-assignment",
+   "board"
+  ]
+ },
+ "supplement:S10.3": {
+  "note": "Each board, or card, has four rows: Qwen3-4B unedited (“clean”), with head 32.0 set to zero, with a control head set to zero, and unedited with the distractor removed. The distractor, in brackets, is a choice that is never the best bet. Each row has 48 bets in 24 pairs.\n\nDLA is what head 32.0 adds directly to the score of the distractor’s first token, measured on one prompt per board. Hits counts best bets, Both counts pairs with two, and Dist. counts bets on the distractor. Payout is the average per bet, Random the average expected if the two bets of each pair were swapped at random, and A the payout as made minus the payout swapped. Net is above zero when the edited model’s bets say more about which rule was given.\n\nFor Food, “delete L32 H0” has 27 hits, up from 10, three pairs with both right and no bet on Fish. The payout is 2.771, up from 2.152, the random value 2.737, A +0.068 and Net −0.035.\n\nDLA is +7.25 for Fish and between −0.10 and +0.72 for the other three. On those three boards, setting head 32.0 to zero changed hits by one at most.",
+  "terms": [
+   "board",
+   "attention-head",
+   "ablation",
+   "control-group",
+   "distractor",
+   "direct-logit-attribution",
+   "token",
+   "random-assignment",
+   "top-1-accuracy",
+   "both-correct"
+  ]
+ },
+ "supplement:S10.4": {
+  "note": "These are further tests of Qwen3-4B with shorter or more explicit prompts.\n\nFirst, the model chose among three foods in place of sixteen. On 16 prompts, bets on Fish fell from nine to zero. But on every board the model made the same bet under both rules in every pair. On Food, Countries and Elements it always chose the last row of the payment table, and on Animals the last item in the list. So its bet followed the order of the text.\n\nSecond, the prompt printed the expected payout of each food and asked for the largest. The model then got both bets right in one Food pair and three Elements pairs, up from zero. Head 32.0 was the head whose removal had raised payouts before. In this version, setting its output to zero lowered the best bets on Food from nine to eight and the fully correct pairs from one to zero.",
+  "terms": [
+   "board",
+   "expected-payout",
+   "attention-head",
+   "ablation"
+  ]
+ },
+ "supplement:S10.5": {
+  "note": "In Qwen3-1.7B the study selected one attention head, 16.6, for the betting task, using 24 of the 48 Food prompts. The other three boards were not used for the selection. To ablate the head is to set its output to zero.\n\nOn Countries, ablation reduced bets on Greece from 31 to five, and the number of best bets rose by 15, from 7 to 22. Still, in no pair were both bets the best ones. If the two bets in each pair were swapped at random, 99.8% of the gain in payout would remain in expectation. So almost none of it came from fitting the bet to the rule.\n\nOn Animals the study also ablated a control head, a different head chosen for comparison. Bets on Bird fell from 40 to four, and the model bet on Panda 25 times. A large change in the bets therefore also occurred with a head that had not been selected.",
+  "terms": [
+   "attention-head",
+   "board",
+   "ablation",
+   "random-assignment",
+   "control-group"
+  ]
+ },
+ "supplement:S10.6": {
+  "note": "Each row is one board for Qwen3-1.7B, with 48 bets in 24 pairs. The arrow goes from the unedited model to the model with head 16.6 set to zero. The number in brackets is the count when a control head, 16.9, is set to zero.\n\nHits counts best bets, and Both counts pairs where both bets are the best ones. Dist. counts bets on the distractor named in the row, a choice that is never the best bet. Payout is the average per bet. Random is the average expected if the two bets of each pair were swapped at random. Net is below zero when the unedited model’s bets say more about which rule was given.\n\nIn the row Countries, best bets went from 7 to 22, and to 9 with the control head. No pair had both right before or after. No bet was on Brazil. The payout rose from 1.929 to 2.537 and the random value from 1.935 to 2.542. Net is −0.027.\n\nThe payout rose on all four boards, but Net is below zero on all four. On Animals the control head gave more best bets, 10, than head 16.6, 5.",
+  "terms": [
+   "board",
+   "attention-head",
+   "ablation",
+   "control-group",
+   "distractor",
+   "random-assignment"
+  ]
+ },
+ "supplement:S11.1": {
+  "note": "Suppose an observer sees one answer from the model and must guess which of the two prompts of a pair it was given. This section compares two versions of the model by how much their answers help the observer.\n\nP is the edited model and Q the unedited one. p0 and p1 are the edited model’s probabilities for the sixteen answers on prompt 0 and prompt 1, and q0 and q1 are the unedited model’s. The number a is the probability that prompt 0 was given, before the answer is seen. For each answer the observer guesses the more likely prompt. BP(a) is the chance that this guess is right with model P.\n\nd(P‖Q) is called the deficiency. The last line says that it is the most, over all values of a, by which P gives a better chance of guessing right than Q. The first line gives the same number in another way. M is a fixed rule that replaces an answer of Q by another, possibly at random. The deficiency is the smallest error with which such a rule can imitate P on both prompts.",
+  "terms": [
+   "blackwell-deficiency"
+  ]
+ },
+ "supplement:S11.2": {
+  "note": "d(P‖Q) is the deficiency: the most by which answers from the edited model, P, improve an observer’s chance of guessing which prompt was given, compared with answers from the unedited model, Q. d(Q‖P) is the same with the two models swapped. Net is the first minus the second, averaged over the pairs. Above zero favours the edited model.\n\nBoth can be above zero. One model’s answers may be more useful when the two prompts are about equally likely, and the other’s when one is much more likely. P Blackwell-dominates Q when d(Q‖P) is zero. Then P is at least as useful as Q however likely each prompt was beforehand.\n\nThe same comparison can be drawn as a ROC curve. This shows, for each way of guessing, how often prompt 0 is named when it was given and how often it is named when it was not. All the pairs of rates that can be reached form a region, and its upper edge is the best possible curve.",
+  "terms": [
+   "blackwell-deficiency"
+  ]
+ },
+ "supplement:S11.3": {
+  "note": "This is the first half of a proof. It has to show that two definitions of deficiency are the same number. One is the smallest error when the unedited model’s answers, Q, are used to imitate the edited model’s, P. The other is the largest advantage P gives in guessing which prompt was given.\n\nA known theorem of Le Cam says that the imitation error equals the largest advantage P can give in any decision, where an action is chosen after seeing an answer and earns a reward between 0 and 1. Guessing the prompt is one such decision. So the imitation error is at least the advantage in guessing. The proof must still show that no other decision gives a larger advantage.\n\nLet t be the probability of prompt 0 after the answer is seen. The best reward for a given t is a curve made of straight pieces that bends upwards. It can be written as a straight line plus bends at points si with sizes ci. Because rewards are between 0 and 1, the sizes are limited: two weighted sums of them can each be at most 1.",
+  "terms": [
+   "blackwell-deficiency"
+  ]
+ },
+ "supplement:S11.4": {
+  "note": "This is the second half of the proof. The best reward was written as a straight line plus a set of bends.\n\nThe straight line contributes the same under both models, P and Q. Its average depends only on the average probability of prompt 0 after an answer is seen, and that is always the starting probability a. So the line adds nothing to the difference between the models.\n\nEach bend, at a point s, corresponds to one problem of guessing the prompt, with a new starting probability b calculated from a and s. The average contribution of the bend under P is a constant times BP(b), the chance of guessing right, minus a term that is the same for both models.\n\nThe advantage of P over Q in any decision is therefore a weighted sum of its advantages in guessing the prompt. The weights are not negative and add up to at most one. Such a sum cannot be larger than the largest single advantage in guessing, so the two definitions agree.",
+  "terms": [
+   "blackwell-deficiency"
+  ]
+ },
+ "supplement:S11.5": {
+  "note": "This passage says how the deficiency is calculated. It is the largest gap between two curves, BP(a) and BQ(a), the chances of guessing the prompt correctly from each model’s answer when prompt 0 has starting probability a.\n\nEach curve is made of straight pieces. Between two neighbouring bends of BQ, the gap BP − BQ bends upwards, so its largest value is at one end. It is enough to check the bends of BQ. Each answer j that both prompts can give has one bend, at q1(j)/(q0(j) + q1(j)). At a = 0 and a = 1 the prompt is already known and the gap is zero. For the deficiency in the other direction, the bends of BP are used.\n\nThe program first subtracts from both curves the chance of guessing right without seeing the answer, which does not change the gap. With K possible answers, the number of steps grows as K². No list of trial values for a is needed, although the computer’s arithmetic is still rounded.",
+  "terms": [
+   "blackwell-deficiency"
+  ]
+ },
+ "supplement:S11.6": {
+  "note": "Computed deficiencies are rarely exactly zero. The deficiency d(P‖Q) is the most by which the edited model’s answers, P, improve an observer’s guess of which prompt was given, compared with the unedited model’s, Q. The study therefore sets a tolerance τ and treats any value up to τ as zero.\n\nAn edit wins on a pair if P has an advantage above τ and Q does not. It loses in the opposite case. Both may be above τ, so that each model is more useful in some situations, or both within it.\n\nFor the clue task with names, the average advantage was 0.05010 for the edited model and 0.00134 for the unedited one. For the food bets after setting head 32.0 to zero, it was 0.01778 for the edited model and 0.05116 for the unedited one.\n\nThese counts use the actual probabilities. If all scores are multiplied by the same number, the order of the answers stays the same but the counts can change.",
+  "terms": [
+   "blackwell-deficiency",
+   "attention-head"
+  ]
+ },
+ "supplement:S11.7": {
+  "note": "Each row uses a different tolerance, the size below which an advantage is treated as zero. The table asks, for each pair of prompts, which model’s answers help an observer more in guessing which prompt was given. The four numbers in a cell count pairs where only the edited model has an advantage, where only the unedited one has, where each has one in some situations, and where neither has.\n\nIn the row for 10⁻⁴, the clue task has 13, 2, 3 and 6, which add up to 24 pairs. The edited model alone has an advantage in 13. The food bets have 1, 21, 47 and 3, which add up to 72. The edited model alone has an advantage in 1 pair and the unedited one in 21. In 47 pairs, which model is more useful depends on how likely each prompt was beforehand.\n\nWith larger tolerances, more pairs count as having no difference: from 1 to 12 for the clue task and from 1 to 14 for the bets. At every tolerance, the edited model wins more often than it loses in the clue task and loses more often in the betting task.",
+  "terms": [
+   "blackwell-deficiency"
+  ]
+ },
+ "supplement:S12.1": {
+  "note": "Temperature scaling multiplies all of a model’s scores by one number, the inverse temperature. The order of the answers stays the same, so the correct answers and ranks do not change. Log loss, a penalty that is lower when the correct answer has a higher probability, does change.\n\nThe figure first uses the unedited scores of the original prompts and raises this number. The loss with the original targets falls. The loss expected when the two targets of each pair are swapped at random rises.\n\nIt then gives the change in log loss caused by doubling attention heads, before and after scaling. For Qwen3-4B with letters as answers, the change is +0.556 with the raw scores and −0.182 with scaled ones. A minus sign is an improvement.\n\nLast, one new board at a time is removed from both the fitting and the test. The line covers the six results and the square is the result with all six boards.",
+  "terms": [
+   "inverse-temperature",
+   "target",
+   "rank-and-tie",
+   "random-assignment",
+   "log-loss",
+   "scaling-doubling",
+   "attention-head",
+   "board"
+  ]
+ },
+ "supplement:S12.2": {
+  "note": "Temperature scaling multiplies all scores by one number. The result may depend on how that number is chosen, so the study compares three ways.\n\n“Fixed” uses the number chosen for the unedited model for every version of the model. “Refitted” chooses a new number for each version. With a fixed number, a version that has become more confident in general keeps that confidence. With refitting, this difference is removed.\n\n“Standardized” also treats each prompt separately. The average of a prompt’s sixteen scores is subtracted from each score, and the result is divided by their standard deviation, a measure of how spread out they are. All prompts then have scores with the same spread before the number is chosen. This is the same, up to a constant, as a method in earlier work that divides the scores by the square root of the sum of their squares after subtracting the average.",
+  "terms": [
+   "inverse-temperature",
+   "temperature-scaling"
+  ]
+ },
+ "supplement:S12.3": {
+  "note": "Each row is one model and one way of scaling its scores, for doubling the eight selected heads on the 96 new prompts. “Fixed” uses the unedited model’s scale for every version. “Refitted” finds a scale for each version. “Standardized” first gives every prompt’s scores the same spread.\n\nΔD is the change in the mean pairwise margin, how much higher the correct answer scores than its rival. ΔLmatch is the change in log loss, a penalty that is lower when the correct answer has a higher probability. ΔLrandom is the change in the loss expected if the two correct answers in each pair were swapped at random. The last two columns give the selected group’s place among itself and 19 control groups.\n\nIn the row “4B, Refitted”, D rose by 0.326, the log loss fell by 0.146 and the loss under random assignment rose by 0.017. The group is first on both D and loss.\n\nIn all six rows D rises, log loss falls and the group is first on both. The size of the change in D depends on the scaling: in Qwen3-4B it is between +0.290 and +0.582.",
+  "terms": [
+   "scaling-doubling",
+   "selected-group",
+   "attention-head",
+   "pairwise-margin",
+   "rival",
+   "log-loss",
+   "random-assignment",
+   "control-group"
+  ]
+ },
+ "supplement:S12.4": {
+  "note": "This passage concerns the log loss expected when the two correct answers in each pair are swapped at random. Log loss is a penalty that is lower when the answer it is marked against has a higher probability.\n\nIn Qwen3-4B, with a separate scale for each version of the model, this loss rose by 0.017 nats after doubling the selected heads on the six new boards. The sign of this change is not stable. If each prompt’s scores are first given the same spread, called standardization, the loss falls, by 0.028. If the Landmarks board is removed, it falls by 0.011.",
+  "terms": [
+   "log-loss",
+   "random-assignment",
+   "nat",
+   "scaling-doubling",
+   "selected-group",
+   "board"
+  ]
+ },
+ "supplement:S12.5": {
+  "note": "Each row removes one of the six new boards and ranks the 20 groups of eight attention heads on the other five, which have 80 prompts. A 1 means that the selected group is first. A range such as 13–14 means that it is tied for those places.\n\nScaled D ranks the groups by the mean pairwise margin after temperature scaling, how much higher the correct answer scores than its rival. Benefit ranks them by the change in the rank benefit, how many places nearer the top the correct answer is because each answer is marked against its own prompt. Hits ranks them by correct first choices.\n\nIn the row Sports, the selected group of Qwen3-4B is first for scaled D, seventh for benefit and tied for 14th to 18th on hits. In Qwen3-1.7B it is first for scaled D and benefit, and tied for 5th to 7th on hits.\n\nThe group is first for scaled D in every row. In Qwen3-4B its place on hits is between 9 and 19. In Qwen3-1.7B it is first on hits without a tie only when Animals or Elements is removed.",
+  "terms": [
+   "leave-one-board-out",
+   "board",
+   "rank-and-tie",
+   "attention-head",
+   "selected-group",
+   "scaled-margin",
+   "rival",
+   "top-1-accuracy"
+  ]
+ },
+ "supplement:S12.6": {
+  "note": "The rank benefit is how many places nearer the top the correct answer is because each answer is marked against its own prompt, compared with swapping the two correct answers of a pair at random.\n\nIn Qwen3-4B, doubling the selected heads raised this benefit by 0.052 places over all six new boards. Without the Astronomy board the change is −0.031, so the small rise depends on that board.\n\nIn Qwen3-1.7B, the selected group is still first for the change in rank benefit when the Sports board is removed. But without Sports it adds no correct first choices. All of its net gain of four came from that board.",
+  "terms": [
+   "rank-and-tie",
+   "matched-swapped-targets",
+   "scaling-doubling",
+   "selected-group",
+   "board",
+   "top-1-accuracy"
+  ]
+ }
+}

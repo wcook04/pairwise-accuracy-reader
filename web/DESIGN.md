@@ -14,7 +14,7 @@ Markets terminal: one lead chart to a page, a “?” that explains it, and char
 
 | Page | Address | What is on it |
 | --- | --- | --- |
-| Overview | `#/` | The six figures on one screen, each with its finding and a small drawing from the data |
+| Overview | `#/` | The study explained in eight steps for a reader who knows nothing about it. Each step has a drawing from the data and links to its figure and its section |
 | Figures | `#/figure/<id>?…` | One figure in full. What is chosen in it is in the address |
 | Paper, Supplement | `#/paper/<passage>` | The text, one passage lit, and beside it the live figure for that passage |
 | Glossary | `#/glossary` | The paper’s terms |

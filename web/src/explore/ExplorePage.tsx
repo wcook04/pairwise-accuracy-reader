@@ -3,6 +3,7 @@ import { Suspense, useCallback, useRef } from "react";
 import { navigate, toFigure, type Query } from "../router";
 import { useThumb } from "../thumb";
 import { FIGURE, FIGURES, type FigureId } from "../words";
+import { Guard } from "./Guard";
 import { VIEW } from "./views";
 import "./explore.css";
 
@@ -18,7 +19,7 @@ export function ExplorePage({ id, q }: { id: FigureId; q: Query }) {
         {FIGURES.map((each) => <a key={each} href={toFigure(each)} data-tone={each} aria-current={each === id ? "page" : undefined}><i aria-hidden="true" />{FIGURE[each].name}</a>)}
       </nav>
       <Suspense fallback={<p className="app-state">Loading</p>}>
-        <div className="explore__page"><Page key={id} q={q} set={set} /></div>
+        <div className="explore__page"><Guard key={id}><Page q={q} set={set} /></Guard></div>
       </Suspense>
     </div>
   );

@@ -12,7 +12,7 @@ const root = join(homedir(), "Library/Caches/ms-playwright/chromium_headless_she
 const folder = readdirSync(root).map((d) => join(root, d)).find((d) => statSync(d).isDirectory() && readdirSync(d).some((f) => f.endsWith("headless-shell")));
 const browser = await chromium.launch({ executablePath: join(folder, readdirSync(folder).find((f) => f.endsWith("headless-shell"))) });
 for (const { name, hash = "#/", w = 1440, h = 860, dark = false, full = false, do: steps = [] } of JSON.parse(list)) {
-  const page = await browser.newPage({ viewport: { width: w, height: h }, colorScheme: dark ? "dark" : "light" });
+  const page = await browser.newPage({ viewport: { width: w, height: h }, colorScheme: dark ? "dark" : "light", hasTouch: w < 500, isMobile: w < 500 });
   page.on("console", (m) => m.type() === "error" && console.log(name, "console:", m.text().slice(0, 300)));
   page.on("pageerror", (e) => console.log(name, "error:", e.message.slice(0, 300)));
   await page.goto(`${process.env.SITE ?? "http://127.0.0.1:5293/"}${hash}`, { waitUntil: "networkidle" });
