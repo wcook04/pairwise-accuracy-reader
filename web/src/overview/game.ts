@@ -4,6 +4,10 @@ export const RULES = "https://www.bsbwlibrary.org/wp-content/uploads/2025/02/The
 export const COLUMNS = ["A", "B", "C", "D"] as const;
 /** The yellow die and the blue one, and the square that the code card gives for them. */
 export const ROLL = [2, 1] as const;
+/** The bets: each food with its tickets of the hundred and its payment for a correct guess. */
+export const FOODS = [["Pizza", 54, 4], ["Cake", 18, 7], ["Fish", 2, 4]] as const;
+/** What a guess earns on average: its share of the tickets times its prize, plus the rest times the payment for a wrong guess. */
+export const earns = (tickets: number, prize: number, wrong: number) => (tickets * prize + (100 - tickets) * wrong) / 100;
 export const SQUARE = "B2";
 
 export const squareOf = (at: number): string => `${COLUMNS[at % 4]}${Math.floor(at / 4) + 1}`;

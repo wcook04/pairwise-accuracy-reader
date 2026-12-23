@@ -2,11 +2,11 @@
 // that the first page need not fetch every score. Run after tools/build_data.py:  node scripts/overview.ts
 import { readFileSync, writeFileSync } from "node:fs";
 import { betTotals, kindOf, perBet, type Bets } from "../src/study/bets.ts";
-import { groupsOf, heldOut, hitsOf, marginOf, ordersOf, pairsOf, rowsOf, softmax, totalsOf, type Run } from "../src/study/score.ts";
+import { groupsOf, heldOut, hitsOf, marginOf, ordersOf, pairsOf, rowsOf, softmax, totalsOf, winsOf, type Run } from "../src/study/score.ts";
 
 const at = (file: string) => new URL(`../public/data/${file}`, import.meta.url);
 const load = <T,>(file: string): T => JSON.parse(readFileSync(at(file), "utf8")) as T;
-const original = load<Run>("run-original.json"), rerun = load<Run>("run-rerun.json"), big = load<Run>("run-new4b.json"), bets = load<Bets>("bets.json");
+const original = load<Run>("run-original.json"), rerun = load<Run>("run-rerun.json"), big = load<Run>("run-new4b.json"), small = load<Run>("run-new17b.json"), bets = load<Bets>("bets.json");
 
 const film = (arm: string) => {
   const row = rowsOf(original, arm).find((r) => r.prompt.id === "1-early-0")!;
@@ -21,7 +21,13 @@ const [was, now] = ["unedited", "doubled"].map((arm) => rowsOf(big, arm));
 const right = (row: (typeof was)[number]) => hitsOf([row]) === 1;
 const example = bets.pairs.find((p) => p.grid === "1" && p.table === "1" && p.frame === "points" && p.favourite === "Pizza")!;
 
+/** One character for each round: 1 where the count adds one. */
+const each = (run: Run, arm: string, count: (rows: ReturnType<typeof rowsOf>) => number) => rowsOf(run, arm).map((r) => count([r])).join("");
+const both = (run: Run, count: typeof hitsOf) => ({ before: each(run, "unedited", count), after: each(run, "doubled", count) });
+
 const overview = {
+  rounds: { hits: both(big, hitsOf), wins: both(big, winsOf), small: both(small, hitsOf), smallD: { before: marginOf(rowsOf(small, "unedited")), after: marginOf(rowsOf(small, "doubled")) }, first: { none: each(rerun, "unedited", hitsOf), late: each(rerun, "01_L_2x", hitsOf), early: each(rerun, "10_E_2x", hitsOf), all: each(rerun, "doubled", hitsOf) } },
+  guesses: ["unedited", "doubled"].map((arm) => ["1-early-0", "1-early-1"].map((id) => { const row = rowsOf(original, arm).find((r) => r.prompt.id === id)!; return row.prompt.names[row.z.indexOf(Math.max(...row.z))]; })),
   changed: { both: was.filter((r, i) => right(r) && right(now[i])).length, corrected: was.filter((r, i) => !right(r) && right(now[i])).length, errors: was.filter((r, i) => right(r) && !right(now[i])).length, prompts: was.length },
   round: ["1-early-0", "1-early-1"].map((id) => { const row = rowsOf(original, "unedited").find((r) => r.prompt.id === id)!, { names, clues, target } = row.prompt; return { names, clues, target, p: softmax(row.z) }; }),
   first: { before: hitsOf(rowsOf(original, "unedited")), after: hitsOf(rowsOf(original, "doubled")), prompts: original.prompts.length },

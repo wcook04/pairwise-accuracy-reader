@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import type { Overview } from "../../scripts/overview";
-import { SQUARE, squareOf } from "./game";
+import { earns, FOODS, SQUARE, squareOf } from "./game";
 import { groupsOf, rowsOf, winsOf, hitsOf, heldOut, type Run } from "../study/score";
 
 const read = <T,>(file: string): T => JSON.parse(readFileSync(new URL(`../../public/data/${file}`, import.meta.url), "utf8")) as T;
@@ -39,3 +39,18 @@ test("the first 48 prompts are on six topic cards and the 96 new ones on six oth
 });
 test("every fitted number is below 1", () => { for (const arm of ["unedited", ...groupsOf(big)]) for (const a of Object.values(heldOut(rowsOf(big, arm)).alpha)) expect(a).toBeLessThan(1); });
 test("one pair with the best guess for both payments, 61 with the same guess", () => { expect(["Optimal", "Repeats"].map((k) => o.bets.kinds.filter((x) => x === k).length)).toEqual([1, 61]); });
+test("the squares: one for each round, and their counts", () => {
+  const n = (x: string) => [x.length, [...x].filter((c) => c === "1").length], { hits, wins, small: less, first } = o.rounds;
+  expect([hits.before, hits.after, wins.before, wins.after, less.before, less.after].map(n)).toEqual([[96, 46], [96, 44], [96, 72], [96, 72], [96, 10], [96, 14]]);
+  expect([first.none, first.late, first.early, first.all].map(n)).toEqual([[48, 33], [48, 34], [48, 39], [48, 38]]);
+  expect([...hits.after].filter((c, i) => c > hits.before[i])).toHaveLength(5);
+  expect([...hits.after].filter((c, i) => c < hits.before[i])).toHaveLength(7);
+});
+test("the model's guesses for the pair, before and after", () => { expect(o.guesses).toEqual([["Titanic", "Finding Nemo"], ["Toy Story", "Finding Nemo"]]); });
+test("the best guess differs between the two payments of every pair", () => { for (const p of read<{ pairs: { optimal: string[] }[] }>("bets.json").pairs) expect(p.optimal[0]).not.toBe(p.optimal[1]); });
+test("the average payments: the best food for each payment is the best guess of the example", () => {
+  expect([0, 3].map((w) => [...FOODS].sort((a, b) => earns(b[1], b[2], w) - earns(a[1], a[2], w))[0][0])).toEqual(o.bets.example.best);
+  expect([0, 3].map((w) => FOODS.map(([, n, prize]) => earns(n, prize, w).toFixed(2)))).toEqual([["2.16", "1.26", "0.08"], ["3.54", "3.72", "3.02"]]);
+  expect(FOODS.reduce((sum, [, n]) => sum + n, 13 * 2)).toBe(100);
+});
+test("the heads drawn are the eight selected, four in layers 21 to 24 and four in 29 to 35", () => { expect(o.heads.each.map((h) => h.head)).toEqual(["21.19", "22.11", "23.26", "24.29", "29.6", "29.11", "30.5", "35.25"]); });
