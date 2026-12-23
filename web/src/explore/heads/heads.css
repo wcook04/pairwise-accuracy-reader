@@ -1,0 +1,80 @@
+.hd { display: grid; grid-template-columns: 23.5rem minmax(0, 1fr); gap: 1rem 2.5rem; min-width: 0; }
+.hd--panel { display: flex; flex-direction: column; gap: 0.8rem; }
+.hd__draw { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.hd__lead { flex: 1 1 auto; }
+.hd__lead > .fig__body { display: flex; min-height: 17.5rem; }
+.hd--panel .hd__lead > .fig__body { min-height: 0; }
+.hd__pick { padding-top: 0.7rem; border-top: 1px solid var(--rule); }
+.hd-each, .hd-prompts { flex: none; }
+.hd-prompts { min-height: 18.6rem; }
+:is(.hd-each, .hd-prompts) .fig__top { margin-bottom: 0.4rem; }
+.hd .finding { text-wrap: wrap; }
+.hd-lead { position: relative; flex: 1; min-width: 0; }
+.hd-lead > svg { position: absolute; inset: 0; }
+.fig .hd-lead svg text, .fig .hd-rows svg text { font-size: 0.8125rem; }
+.fig .hd-lead svg .axis__title, .fig .hd-rows svg .axis__title { font-size: 0.84375rem; }
+.fig svg .hd-quiet { fill: var(--ink-2); }
+.hd-num { font-variant-numeric: tabular-nums; }
+
+.hd-slab { fill: color-mix(in oklab, var(--surface) 75%, transparent); stroke: var(--rule); }
+.hd-slab--thin { fill: var(--rule); stroke: none; }
+.hd-stream { fill: none; stroke: var(--other); stroke-linecap: round; }
+.hd-wire { fill: none; stroke: var(--before); stroke-linejoin: round; }
+.hd-join { fill: var(--before); }
+.hd-chip { fill: var(--raised); stroke: var(--rule-control); }
+.hd-hit { fill: transparent; }
+.hd-head { cursor: pointer; outline: none; }
+.hd-head[data-gain="2"] :is(.hd-wire) { stroke: var(--after); }
+.hd-head[data-gain="2"] .hd-join { fill: var(--after); }
+.hd-head[data-gain="2"] .hd-gain { font-weight: 700; }
+.fig svg .hd-head[data-gain="1"] .hd-gain { fill: var(--ink-2); }
+.hd-head:hover .hd-chip { stroke: var(--ink); }
+.hd-head[data-on] .hd-chip { fill: var(--lit-wash); stroke: var(--lit-line); stroke-width: 2; }
+.hd-head[data-on] text { font-weight: 600; }
+.hd-head:focus-visible .hd-chip { stroke: var(--lit); stroke-width: 3; }
+.hd-wire { transition: stroke 300ms var(--ease-move), stroke-width 300ms var(--ease-move); }
+.hd-head .hd-wire--copy { stroke: var(--after); stroke-dasharray: none; }
+.hd-head .hd-wire--cut { stroke: var(--other); stroke-dasharray: 3 3; }
+.hd-second .hd-wire, .hd-second .hd-stream { stroke: color-mix(in oklab, var(--other) 60%, transparent); }
+.hd-second .hd-stream { stroke-width: 3; }
+.hd-second .hd-chip { fill: var(--ground); stroke: var(--rule-strong); }
+.fig svg .hd-second text { fill: var(--ink-2); }
+.hd-span { fill: none; stroke: var(--rule-control); }
+.hd-ctrl { position: absolute; display: flex; align-items: center; justify-content: space-between; gap: 0.3rem 1rem; }
+.hd-ctrl--stack, .hd-ctrl--stack .pick { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+.hd-ctrl--mid.hd-ctrl--stack .pick { align-items: center; }
+.hd-ctrl--mid { translate: -50% 0; }
+
+.hd-mark { cursor: pointer; outline: none; }
+.hd-margin { fill: var(--other); transition: fill 300ms var(--ease-move); }
+.hd-mark[data-on] .hd-margin { fill: var(--after); }
+.hd-own { stroke: var(--before); stroke-width: 2; stroke-dasharray: 3 2; }
+.hd-tip { fill: var(--other); }
+.hd-copied { display: flex; flex-direction: column; gap: 0.2rem; }
+.hd-row { fill: transparent; }
+.hd-mark:hover .hd-hit, .hd-one:hover .hd-hit { fill: color-mix(in oklab, var(--ink) 5%, transparent); }
+.hd-row--on { fill: var(--lit-wash); }
+.hd-mark[data-on] text { font-weight: 600; }
+.hd-mark:focus-visible .hd-hit, .hd-one:focus-visible .hd-hit { stroke: var(--lit); stroke-width: 2; }
+
+.hd-rows { position: relative; }
+.hd-one { cursor: pointer; outline: none; }
+.hd-one[data-on] text { font-weight: 600; }
+.hd-zero { stroke: var(--rule-control); }
+.hd-reach { stroke: var(--other); stroke-width: 2; }
+.hd-zeroed { fill: var(--ground); stroke: var(--after); stroke-width: 2; }
+.hd-doubled { fill: var(--after); }
+.hd-bar { fill: var(--other); }
+
+.hd-prompts table { width: 100%; border-collapse: collapse; font-size: var(--fs-ui); line-height: 1.25; }
+.hd-prompts th { padding: 0 0.6rem 0.25rem 0; color: var(--ink-2); font-size: var(--fs-sm); font-weight: 400; text-align: left; }
+.hd-prompts td { padding: 0.18rem 0.6rem 0.18rem 0; border-top: 1px solid var(--rule); }
+.hd-prompts td + td { color: var(--third); white-space: nowrap; }
+.hd-prompts td[data-hit] { color: var(--target); font-weight: 600; }
+.hd-prompts td.hd-sign { width: 1.2rem; padding-right: 0.3rem; color: var(--ink); font-weight: 700; text-align: right; }
+.hd-prompts td span { color: var(--ink-2); font-weight: 400; }
+@media (max-width: 75em) { .hd { display: flex; flex-direction: column; } }
+@media (pointer: coarse) { .hd-prompts td + td { white-space: normal; } }
+/* Four long names do not fit across a phone: they stand under one another. */
+@media (max-width: 62em) { .hd__pick .seg { display: flex; flex-direction: column; } .hd__pick .pick { display: block; } .hd__pick .seg button { min-height: 44px; text-align: left; } }
+.hd--panel .hd__pick .seg { display: inline-flex; flex-direction: row; }

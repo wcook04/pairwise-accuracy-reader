@@ -1,0 +1,114 @@
+.bt { display: grid; grid-template-columns: 23.5rem minmax(0, 1fr); gap: 1rem 2.5rem; min-width: 0; }
+.bt .finding { text-wrap: wrap; }
+.bt__draw { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); gap: 0.7rem 2.25rem; min-width: 0; }
+.bt__game, .bt__pick, .bt__wide { grid-column: 1 / -1; }
+.bt__pick { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+.bt--panel { display: flex; flex-direction: column; gap: 0.9rem; }
+.bt .fig__top { margin-bottom: 0.5rem; }
+.fig :is(.lines, .paid, .counts) svg text { font-size: 0.8125rem; }
+
+.game { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.game thead th { padding: 0 1rem 0.3rem 0; color: var(--ink-2); font-size: var(--fs-ui); font-weight: 400; text-align: left; }
+.game tbody :is(th, td) { height: 2.9rem; padding: 0.3rem 1rem 0.3rem 0; border-top: 1px solid var(--rule); text-align: left; vertical-align: middle; }
+.game tbody th { font-weight: 600; }
+.game__n { display: inline-block; min-width: 1.6rem; }
+.game__tickets { display: inline-grid; grid-template-columns: repeat(18, 0.32rem); gap: 0.13rem; vertical-align: middle; }
+.game__tickets i { width: 0.32rem; height: 0.44rem; border-radius: 1px; background: var(--other); }
+.game .game__cell { padding-left: 0.7rem; }
+.game__cell[data-best] { background: color-mix(in oklab, var(--target) 11%, transparent); }
+.game__cell[data-best] :is(b, em) { color: var(--target); }
+.game__sum { color: var(--ink-2); white-space: nowrap; }
+.game__sum b { color: var(--ink); font-weight: 700; }
+.game__sum em { margin-left: 0.6rem; font-style: normal; font-weight: 600; }
+.game__tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.15rem; }
+.game__tags > span { padding: 0 0.45rem; border: 1px solid var(--before); border-radius: 3px; font-size: var(--fs-sm); line-height: 1.35; white-space: nowrap; }
+.game__tags > [data-tag="after"] { border-color: var(--after); background: var(--after); color: var(--ground); }
+
+.game__note { display: none; margin-top: 0.35rem; color: var(--ink-2); font-size: var(--fs-ui); }
+.game--small + .game__note { display: block; }
+
+.lines { display: flex; flex-direction: column; height: 100%; }
+.lines__plot { position: relative; flex: 1; min-height: 9rem; }
+.lines__plot svg { position: absolute; inset: 0; touch-action: pan-y; cursor: ew-resize; }
+.lines__line { fill: none; stroke: var(--before); stroke-width: 1.75; }
+.lines__line[data-best] { stroke: var(--target); stroke-width: 3; }
+.lines__rule { stroke: var(--rule-control); stroke-dasharray: 3 3; }
+.lines__now { stroke: var(--lit-line); stroke-width: 2; }
+.lines__dot { fill: var(--lit-line); stroke: var(--ground); stroke-width: 1.5; }
+.lines text[data-best] { fill: var(--target); font-weight: 700; }
+.lines__v { font-variant-numeric: tabular-nums; }
+
+.counts { position: relative; }
+.counts__name { font-weight: 600; }
+.fig svg .counts__arm { fill: var(--ink-2); }
+.counts rect { fill: var(--before); }
+.counts [data-arm="target_1"] rect { fill: var(--after); }
+.bt__why { margin-top: 0.7rem; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.4; }
+.swap td { color: var(--ink-2); }
+.swap b { color: var(--ink); }
+
+.matrix { display: grid; grid-template-columns: 9.5rem 7.6rem auto minmax(8rem, 13rem) 5rem; gap: 3px; justify-content: start; font-size: var(--fs-sm); line-height: 1.2; }
+.matrix__name { display: none; }
+.matrix b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.matrix__corner { color: var(--ink-2); }
+.matrix__col { align-self: end; padding: 0 0.3rem 0.15rem; }
+.matrix__row { align-self: center; padding-right: 0.4rem; }
+.matrix__cell { display: flex; align-items: flex-start; gap: 0.35rem; min-height: 1.75rem; padding: 0.25rem; border-radius: 4px; background: color-mix(in oklab, var(--surface) 80%, transparent); }
+.matrix__cell[data-empty] { background: none; box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink-2); }
+.matrix__cell[data-on] { box-shadow: inset 0 0 0 2px var(--lit-line); }
+.matrix__n { flex: none; min-width: 1.35rem; padding: 0.05rem 0.1rem; border: 0; background: none; font-weight: 700; text-align: right; }
+button.matrix__n { text-decoration: underline; text-decoration-color: var(--rule-control); text-underline-offset: 0.2em; cursor: pointer; }
+.matrix__tiles { display: grid; grid-template-columns: repeat(var(--per, 1), auto); gap: 3px; }
+.matrix__cell[data-col="Repeats"] { --per: 12; }
+.matrix__cell[data-col="Reverse"] { --per: 2; }
+.tile { display: flex; padding: 0; border: 0; border-radius: 3px; background: none; cursor: pointer; overflow: hidden; }
+.tile i { width: 0.95rem; height: 1.2rem; color: var(--c); background: color-mix(in oklab, var(--c) 17%, transparent); font-size: var(--fs-sm); font-style: normal; font-weight: 600; line-height: 1.2rem; text-align: center; transition: background 300ms, color 300ms; }
+.tile i + i { margin-left: 1px; }
+.tile [data-is="target"] { --c: var(--target); } .tile [data-is="rival"] { --c: var(--rival); } .tile [data-is="third"] { --c: var(--third); }
+.tile:hover { box-shadow: 0 0 0 1px var(--ink); }
+.tile[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--lit-line); }
+
+.paid { position: relative; }
+.paid__name { font-weight: 600; }
+.paid__v { font-variant-numeric: tabular-nums; }
+.paid__range { fill: color-mix(in oklab, var(--other) 38%, transparent); }
+.paid__dot { fill: var(--after); }
+[data-is="before"] .paid__dot { fill: var(--ground); stroke: var(--after); stroke-width: 2; }
+[data-is="ref"] .paid__dot { fill: var(--other); }
+.game--small { font-size: var(--fs-ui); }
+.game--small tbody :is(th, td) { height: 0; }
+.game--small :is(.game__calc, .game__whose, .game__tickets) { display: none; }
+@media (max-width: 75em) { .bt { display: flex; flex-direction: column; } .lines__plot { min-height: 18rem; } }
+@media (max-width: 48em) {
+  .bt__draw { display: flex; flex-direction: column; }
+  .game :is(.game__calc, .game__whose, .game__tickets) { display: none; }
+  .game :is(thead th, tbody th, tbody td) { padding-right: 0.4rem; }
+  .game .game__cell { padding-left: 0.35rem; }
+  .game__note { display: block; }
+  .game__sum em { display: block; margin: 0; }
+}
+@media (min-width: 110em) and (min-height: 62em) {
+  .game:not(.game--small) tbody :is(th, td) { height: 4rem; }
+  .matrix__cell { padding: 0.4rem; }
+  .matrix__cell[data-col="Repeats"] { --per: 15; }
+  .tile i { width: 1.2rem; height: 1.6rem; line-height: 1.6rem; }
+}
+@media (min-width: 140em) and (min-height: 74em) {
+  .game:not(.game--small) tbody :is(th, td) { height: 4.3rem; }
+  .matrix__cell[data-col="Repeats"] { --per: 18; }
+  .tile i { width: 1.4rem; height: 1.75rem; line-height: 1.75rem; }
+}
+/* With a finger, or on a narrow window, the pairs stand as lists: one for each group, with tiles large enough to press. */
+@media (pointer: coarse), (max-width: 56em) {
+  .matrix { display: flex; flex-direction: column; gap: 0.6rem; font-size: var(--fs-ui); line-height: 1.35; }
+  .matrix :is(.matrix__corner, .matrix__col, .matrix__row, .matrix__cell[data-empty]) { display: none; }
+  .matrix .matrix__cell { flex-direction: column; padding: 0.5rem; }
+  .matrix .matrix__name { display: block; }
+  .matrix .matrix__n { min-width: 44px; min-height: 44px; padding: 0; text-align: left; }
+  .matrix button.matrix__n::after { content: " in this group"; font-weight: 400; }
+  .matrix .matrix__cell .matrix__tiles { grid-template-columns: repeat(auto-fill, 44px); align-self: stretch; }
+  .matrix .tile { width: 44px; height: 44px; }
+  .matrix .tile i { flex: 1; height: 44px; line-height: 44px; }
+}
+@media (max-width: 62em) { .bt__pick .seg { flex-wrap: wrap; } }
+@media (max-width: 40em) { .bt__pick .pick:first-child, .bt__pick .pick:first-child .seg { display: flex; flex-direction: column; align-items: stretch; width: 100%; } .bt__pick .pick:first-child button { min-height: 44px; text-align: left; } }

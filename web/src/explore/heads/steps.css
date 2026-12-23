@@ -1,0 +1,8 @@
+.steps { display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; }
+.steps h2 { font: 600 0.9375rem/1.3 var(--font-sans); }
+.steps p { color: var(--ink-2); font-size: 0.9375rem; line-height: 1.4; }
+.steps :is(b, i) { color: var(--ink); }
+.steps b { font-weight: 600; }
+.steps b[data-is="target"] { color: var(--target); }
+.steps b[data-is="rival"] { color: var(--rival); }
+@media (max-width: 75em) { .steps { display: block; columns: 21rem; column-gap: 2rem; } .steps section { break-inside: avoid; margin-bottom: 0.7rem; } }
