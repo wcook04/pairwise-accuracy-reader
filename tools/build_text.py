@@ -671,4 +671,4 @@ for name, d in docs.items():
             t = re.sub(r"</?(?:p|div|td|th|tr|br|caption)\b[^>]*>", " ", t)
             t = " ".join(html.unescape(re.sub(r"<[^>]*>", "", t)).split())
             listing.append(f"{name}\t{p['id']}\t{p['kind']}\t{t[:90]}")
-(OUT / "passages.txt").write_text("\n".join(listing) + "\n")
+(Path(__file__).parent / "passages.txt").write_text("\n".join(listing) + "\n")

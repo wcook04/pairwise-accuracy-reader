@@ -9,7 +9,7 @@ interface Entry {
 }
 const read = (file: string) => readFileSync(new URL(`../../public/data/${file}`, import.meta.url), "utf8");
 const terms = JSON.parse(read("glossary.json")) as Entry[];
-const known = new Set(read("passages.txt").trim().split("\n").map((line) => line.split("\t").slice(0, 2).join(":")));
+const known = new Set(readFileSync(new URL("../../../tools/passages.txt", import.meta.url), "utf8").trim().split("\n").map((line) => line.split("\t").slice(0, 2).join(":")));
 
 /** The words of every passage, without its markup. */
 const words = new Map<string, string>();
