@@ -55,9 +55,9 @@ export function Triangle({ c, over, onOver, onChoose }: Props) {
             );
           }))}
           <text x={x0} y={high - 5.6 * em}>The group with the larger margin gave</text>
-          {key(high - 4.1 * em, "fewer", "times fewer correct answers")}
-          {key(high - 2.6 * em, "more", "times more correct answers")}
-          {key(high - 1.1 * em, "same", "times the same number")}
+          {key(high - 4.1 * em, "fewer", "pairs: fewer correct answers")}
+          {key(high - 2.6 * em, "more", "pairs: more correct answers")}
+          {key(high - 1.1 * em, "same", "pairs: the same number")}
         </svg>
       )}
     </div>
