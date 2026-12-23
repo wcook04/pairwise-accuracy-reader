@@ -41,15 +41,15 @@ export function Marks({ before }: Overview["prompt"]) {
 
 export function Groups({ unedited, points }: Overview["groups"]) {
   const [selected, ...controls] = points, D = Math.max(...controls.map((p) => p.D)), hits = Math.max(...controls.map((p) => p.hits));
-  const names = ["Unedited model", "Selected group doubled", "Highest of the 19 control groups"];
+  const names = ["Unedited model", "Selected group doubled", "Control group with the highest value"];
   return <>
-    <Bars title="Mean pairwise margin, in nats" max={selected.D * 1.12} rows={[unedited.D, selected.D, D].map((x, i) => ({ name: names[i], x, says: fmt(x), is: i === 1 ? "after" : undefined }))} />
+    <Bars title="Mean pairwise margin, in nats (96 prompts)" max={selected.D * 1.12} rows={[unedited.D, selected.D, D].map((x, i) => ({ name: names[i], x, says: fmt(x), is: i === 1 ? "after" : undefined }))} />
     <Bars title="Correct answers, out of 96 prompts" max={hits * 1.12} rows={[unedited.hits, selected.hits, hits].map((x, i) => ({ name: names[i], x, says: String(x), is: i === 1 ? "after" : undefined }))} />
   </>;
 }
 
 export const Heads = ({ early, late, all }: Overview["heads"]) => (
-  <Bars title="Increase in the mean pairwise margin, in nats" max={all * 1.12} rows={[{ name: "Four earlier heads doubled", x: early, says: fmt(early, 3) }, { name: "Four later heads doubled", x: late, says: fmt(late, 3) }, { name: "All eight heads doubled", x: all, says: fmt(all, 3), is: "after" }]} />
+  <Bars title="Increase in the mean pairwise margin, in nats (48 prompts)" max={all * 1.12} rows={[{ name: "Four earlier heads doubled", x: early, says: fmt(early, 3) }, { name: "Four later heads doubled", x: late, says: fmt(late, 3) }, { name: "All eight heads doubled", x: all, says: fmt(all, 3), is: "after" }]} />
 );
 
 function Table({ caption, head, rows }: { caption: string; head: ReactNode[]; rows: ReactNode[][] }) {
@@ -62,23 +62,25 @@ function Table({ caption, head, rows }: { caption: string; head: ReactNode[]; ro
   );
 }
 
-export const Swap = ({ before }: Overview["swap"]) => <>
-  <Table caption="Example: the model gives the same answer to both prompts" head={["Prompt", "Model’s answer", "Matched target", "Swapped target"]}
+export const Swap = ({ before, after }: Overview["swap"]) => <>
+  <Table caption="Made-up example: the same answer to both prompts" head={["Prompt", "Model’s answer", "Matched target", "Swapped target"]}
     rows={[["cowboy, pixar, rescue", "Finding Nemo", "Toy Story: wrong", <strong key="a">Finding Nemo: correct</strong>], ["clownfish, pixar, rescue", "Finding Nemo", <strong key="b">Finding Nemo: correct</strong>, "Toy Story: wrong"]]} />
-  <Bars title="Correct answers of the unedited model, out of 96 prompts" max={before.matched * 1.12} rows={[{ name: "Matched targets", x: before.matched, says: String(before.matched), is: "after" }, { name: "Swapped targets", x: before.swapped, says: String(before.swapped) }]} />
+{([["Unedited model", before], ["Selected group doubled", after]] as const).map(([name, t]) => <Bars key={name} title={`${name}: correct answers out of 96`} max={before.matched * 1.12} rows={[{ name: "Matched targets", x: t.matched, says: String(t.matched), is: "after" }, { name: "Swapped targets", x: t.swapped, says: String(t.swapped) }]} />)}
 </>;
 
-export const Scale = ({ D, hits }: Overview["scale"]) => <>
-  <Bars title="Mean pairwise margin, in nats" max={2 * D * 1.12} rows={[{ name: "Scores as measured", x: D, says: fmt(D) }, { name: "Every score multiplied by 2", x: 2 * D, says: fmt(2 * D), is: "after" }]} />
-  <Bars title="Correct answers, out of 96 prompts" max={96} rows={[{ name: "Scores as measured", x: hits, says: String(hits) }, { name: "Every score multiplied by 2", x: hits, says: String(hits), is: "after" }]} />
-</>;
+export function Scale({ before }: Overview["prompt"]) {
+  const score = (name: string) => Math.log(before.find((f) => f.name === name)!.p);
+  return <Table caption="Scores for the prompt cowboy, pixar, rescue" head={["", "Probability", "Score", "Score multiplied by 2"]}
+    rows={[...["Titanic", "Toy Story", "Finding Nemo"].map((name) => [name, percent(Math.exp(score(name)), 0), fmt(score(name)), fmt(2 * score(name))]),
+      ["Highest score", "", ...Array(2).fill(<strong>Titanic</strong>)],
+      ["Margin, Toy Story minus Finding Nemo", "", ...[1, 2].map((k) => <strong key={k}>{fmt(k * (score("Toy Story") - score("Finding Nemo")))} nats</strong>)]]} />;
+}
 
 export const Bets = ({ before, after, example }: Overview["bets"]) => <>
-  <Table caption="Example: one pair of games" head={["Rule", "Best bet", "Model’s bet", "Model’s bet with head 32.0 set to zero"]} rows={["A miss pays 0", "A miss pays 3"].map((rule, i) => [rule, example.best[i], example.before[i], example.after[i]])} />
-  <Bars title="Mean expected payout of a bet, over 72 pairs of games" max={3.2} rows={[{ name: "Unedited model", x: before.paid, says: fmt(before.paid) }, { name: "Head 32.0 set to zero", x: after.paid, says: fmt(after.paid), is: "after" }]} />
+  <Table caption="Example: one pair of games" head={["Rule", "Bet that earns most", "Model’s bet", "Model’s bet with head 32.0 set to zero"]} rows={["Wrong bet pays 0", "Wrong bet pays 3"].map((rule, i) => [rule, example.best[i], example.before[i], example.after[i]])} />
+  <Bars title="Average payout of a bet over 72 pairs of games, in points" max={3.2} rows={[{ name: "Unedited model", x: before.paid, says: fmt(before.paid) }, { name: "Head 32.0 set to zero", x: after.paid, says: fmt(after.paid), is: "after" }]} />
 </>;
 
 export const Changed = ({ both, corrected, errors, prompts }: Overview["changed"]) => (
-  <Table caption={`Qwen3-4B on the ${prompts} new prompts`} head={["", "Unedited model", "Selected group doubled"]}
-    rows={[["Correct both times", both, both], ["Corrected by doubling", "0", corrected], ["Made wrong by doubling", errors, "0"], [<strong key="t">Correct answers</strong>, <strong key="u">{both + errors}</strong>, <strong key="v">{both + corrected}</strong>]]} />
+  <Bars title={`What doubling did to the ${prompts} answers`} max={both + errors} rows={[["Correct before and after", both], ["Wrong before, correct after", corrected], ["Correct before, wrong after", errors], ["Wrong before and after", prompts - both - corrected - errors]].map(([name, x]) => ({ name: name as string, x: x as number, says: String(x) }))} />
 );

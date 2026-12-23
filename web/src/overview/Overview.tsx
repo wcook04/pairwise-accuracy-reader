@@ -31,11 +31,13 @@ export function Overview() {
   const [selected, ...controls] = o.groups.points, more = controls.filter((c) => c.hits > selected.hits).length;
   const same = o.bets.kinds.filter((k) => k === "Repeats").length, pairs = o.bets.kinds.length;
   const { early, late, all } = o.heads;
+  const score = (name: string) => Math.log(o.prompt.before.find((f) => f.name === name)!.p), margin = score("Toy Story") - score("Finding Nemo");
   return (
     <div className="over">
       <header className="over__top">
         <h1>{PAPER}</h1>
-        <p>This is a paper by Will Cook from December 2026. This page explains the study in eight steps, starting with one prompt. Each step links to a figure that you can work through and to the section of the paper it comes from.</p>
+        <p>This is a paper by Will Cook from December 2026. Researchers have tested language models by checking whether they prefer the correct answer to one particular wrong answer. In this study, a change to a model made that preference larger, and the model then chose the correct answer out of sixteen less often: {selected.hits} times in 96, down from {o.groups.unedited.hits}.</p>
+        <p>This page explains the study in eight steps. Each step links to a figure that you can work through and to the section of the paper it comes from.</p>
       </header>
 
       <Step n={1} title="The task given to the model" figure="prompt" passage="1.1" draw={<Answers {...o.prompt} />}>
@@ -46,44 +48,46 @@ export function Overview() {
 
       <Step n={2} title="Pairwise accuracy and top-1 accuracy" figure="prompt" passage="2.2" draw={<Marks {...o.prompt} />}>
         <p>Each prompt has a paired prompt with one clue changed. If <i>cowboy</i> is changed to <i>clownfish</i>, the correct answer becomes Finding Nemo. For the first prompt, Toy Story is called the target and Finding Nemo is called the rival.</p>
-        <p>A pairwise test compares only the target and the rival. Pairwise accuracy is the share of prompts on which the target has the higher probability. Here Toy Story has {p("Toy Story")} and Finding Nemo has {p("Finding Nemo")}, so the prompt counts as correct.</p>
+        <p>A pairwise test compares only the target and the rival. The two prompts differ by one clue, so this comparison shows whether the model uses that clue. Pairwise accuracy is the share of prompts on which the target has the higher probability. Here Toy Story has {p("Toy Story")} and Finding Nemo has {p("Finding Nemo")}, so the prompt counts as correct.</p>
         <p>Top-1 accuracy is the share of prompts on which the target has the highest probability of all sixteen names. Here Titanic is higher, so the same prompt counts as wrong.</p>
       </Step>
 
-      <Step n={3} title="Changing the model and measuring both" figure="groups" passage="5.2" draw={<Groups {...o.groups} />}>
-        <p>Qwen3-4B contains 1,152 units called attention heads. Each head computes an output that is added to the model’s internal state for the text, and this affects the answer. The study tested 42 heads on a separate task and selected the eight whose outputs changed the model’s answer most. It then doubled these eight heads, which means it multiplied their outputs by two.</p>
-        <p>It did the same with 19 control groups of eight other heads, to see what doubling eight heads does when they have not been selected.</p>
-        <p>The pairwise margin measures how much higher the model scores the target than the rival. It is measured in nats, the unit of a natural logarithm. Of the twenty groups, the selected group gave the largest mean margin, {fmt(selected.D)} nats. It also gave {selected.hits} correct answers out of 96, fewer than the unedited model’s {o.groups.unedited.hits}. {number(more)} of the 19 control groups gave more than {selected.hits}.</p>
+      <Step n={3} title="Doubling eight attention heads" figure="groups" passage="5.2" draw={<Groups {...o.groups} />}>
+        <p>The study then changed the model. Qwen3-4B is a long calculation made of many small ones. 1,152 of these are called attention heads. Each head produces a list of numbers, its output, which later parts of the calculation use. The study picked eight heads and multiplied their outputs by two. This is called doubling the heads.</p>
+        <p>The eight heads, called the selected group, were chosen on a different task because their outputs had the largest effect on the model’s answer there. For comparison, the study also doubled 19 control groups. Each has eight heads picked at random from the same layers of the model.</p>
+        <p>The pairwise margin says how far the target is ahead of the rival. A margin of 1 nat means that the target has about 2.7 times the probability of the rival, as Toy Story has in step 2 ({p("Toy Story")} and {p("Finding Nemo")}). A margin of 2 nats means about 7.4 times.</p>
+        <p>The study measured both on 96 new prompts, none of which had been used before. The selected group had the largest mean margin of the twenty groups, {fmt(selected.D)} nats. It had {selected.hits} correct answers, and the unedited model had {o.groups.unedited.hits}. {number(more)} of the 19 control groups had more correct answers than the selected group. So the group with the largest margin did not have the most correct answers.</p>
       </Step>
 
-      <Step n={4} title="Which of the eight heads change the margin" figure="heads" passage="3.2" draw={<Heads {...o.heads} />}>
-        <p>The model processes text in 36 layers, one after another, and each layer has 32 attention heads. Four of the selected heads are in layers 21 to 24. The other four are in layers 29 to 35.</p>
-        <p>The study doubled each four separately, on the 48 prompts it started with. Doubling the four earlier heads increased the margin by {fmt(early, 3)} nats, which is {percent(early / all)} of the increase from doubling all eight. Doubling the four later heads increased it by {fmt(late, 3)} nats, or {percent(late / all)}.</p>
-        <p>The remaining {percent(1 - early / all - late / all)} appears only when all eight are doubled together.</p>
+      <Step n={4} title="Doubling four of the eight heads at a time" figure="heads" passage="3.2" draw={<Heads {...o.heads} />}>
+        <p>The study next asked which of the eight heads increase the margin. The model’s calculation has 36 stages called layers, one after another, with 32 heads in each. Four of the selected heads are in layers 21 to 24, and the other four are in layers 29 to 35.</p>
+        <p>The study doubled each four separately. This test used the 48 prompts that the study began with, so its numbers differ from those in step 3, which come from the 96 new prompts.</p>
+        <p>Doubling all eight heads increased the mean margin by {fmt(all, 3)} nats. Doubling only the four earlier heads increased it by {fmt(early, 3)} nats, which is {percent(early / all)} of that. Doubling only the four later heads increased it by {fmt(late, 3)} nats, which is {percent(late / all)}. The remaining {percent(1 - early / all - late / all)} appears only when all eight are doubled together. So nearly all of the increase can be produced by the four earlier heads alone.</p>
       </Step>
 
       <Step n={5} title="Marking the answers against swapped targets" figure="swap" passage="2.3" draw={<Swap {...o.swap} />}>
-        <p>A model can be correct on one prompt of a pair without using the clue that differs. If it answers Finding Nemo to both prompts, one of the two answers is correct.</p>
-        <p>To measure this, the study kept the model’s answers and exchanged the two targets of each pair. It then counted the correct answers again. A model that gave the same answer to both prompts of every pair would have the same count both times.</p>
-        <p>The unedited model has {o.swap.before.matched} correct answers with the matched targets and {o.swap.before.swapped} with the swapped targets. The difference shows that many of its answers depend on the clue that differs.</p>
+        <p>A model can be correct on one prompt of a pair without using the clue that differs. Suppose it answered Finding Nemo to both prompts. One of the two answers would be correct. The table shows this made-up case.</p>
+        <p>To find out how often correct answers depend on the clue, the study kept the model’s answers and exchanged the two targets of each pair. It then counted the correct answers again. If a model gave the same answer to both prompts of every pair, the two counts would be equal.</p>
+        <p>On the 96 new prompts the unedited model has {o.swap.before.matched} correct answers with the matched targets and {o.swap.before.swapped} with the swapped targets, a difference of {o.swap.before.matched - o.swap.before.swapped}. With the selected group doubled, the counts are {o.swap.after.matched} and {o.swap.after.swapped}, a difference of {o.swap.after.matched - o.swap.after.swapped}. So after doubling, the answers depended slightly more on the clue that differs, although fewer of them were correct.</p>
       </Step>
 
-      <Step n={6} title="Multiplying every score by the same number" figure="scale" passage="5.1" draw={<Scale {...o.scale} />}>
-        <p>A model’s score for an answer is the logarithm of its probability. The pairwise margin is the difference between two scores. If every score is multiplied by two, every difference doubles, so the margin doubles.</p>
-        <p>The order of the sixteen scores stays the same, so the highest one is still the highest and every answer is unchanged. A larger margin can therefore mean only that the model gives more extreme probabilities.</p>
-        <p>To allow for this, the study rescales the scores of each group before comparing margins. This method is called temperature scaling. The selected group still has the largest margin afterwards.</p>
+      <Step n={6} title="Multiplying every score by the same number" figure="scale" passage="5.1" draw={<Scale {...o.prompt} />}>
+        <p>This step shows one way in which the margin can grow while every answer stays the same. The model’s score for an answer is the natural logarithm of its probability. A probability of 100% has a score of 0, and smaller probabilities have scores further below 0. The margin is the target’s score minus the rival’s score.</p>
+        <p>The table multiplies every score by two. The margin of Toy Story over Finding Nemo goes from {fmt(margin)} to {fmt(2 * margin)} nats. Titanic still has the highest score, so the model’s answer is still Titanic. The same happens on every prompt.</p>
+        <p>Doubling a group of heads might increase the margin only in this way. To check, the study found, for each group, the one number to multiply all its scores by that made the model’s probabilities fit the correct answers best. This is called temperature scaling. After it, the selected group still had the largest margin, {fmt(selected.scaled)} nats, and the highest control group had {fmt(Math.max(...controls.map((c) => c.scaled)))}.</p>
       </Step>
 
-      <Step n={7} title="The same comparison on a betting task" figure="bets" passage="6.2" draw={<Bets {...o.bets} />}>
-        <p>In a second task the model bets on the food that will be drawn from 100 tickets. In this example 54 tickets say Pizza, 18 say Cake, and fourteen other foods, including Fish, have two each. A correct bet pays 7 for Cake and 4 for any other food.</p>
-        <p>Each game is played under two rules. When a miss pays 0, Pizza has the highest expected payout. When a miss pays 3, Cake has the highest. The expected payout is what a bet would earn on average over many draws. A model that used the rule would change its bet.</p>
-        <p>The study set the output of one head, number 32.0, to zero. The mean expected payout rose from {fmt(o.bets.before.paid)} to {fmt(o.bets.after.paid)}. Before the change the model bet on Fish {o.bets.before.fish} times, and afterwards never. In {same} of the {pairs} pairs of games it still made the same bet under both rules.</p>
+      <Step n={7} title="Setting one head to zero in a betting task" figure="bets" passage="6.2" draw={<Bets {...o.bets} />}>
+        <p>The study also checked whether a better average result can hide the fact that a model isn’t using the information it is given. In this second task the model bets on the food that will be drawn from 100 tickets. In the example, 54 tickets say Pizza, 18 say Cake, and fourteen other foods, including Fish, have two each. A correct bet pays 7 points for Cake and 4 points for any other food.</p>
+        <p>Each game is played twice, with one rule changed. When a wrong bet pays 0 points, Pizza earns the most on average. When a wrong bet pays 3 points, Cake earns the most. A model that used this rule would change its bet.</p>
+        <p>The study tested 224 heads and chose the one whose removal helped the bets most: layer 32, head 0, written 32.0. It isn’t one of the eight heads in step 3. Setting its output to zero raised the average payout from {fmt(o.bets.before.paid)} to {fmt(o.bets.after.paid)} points. The model had bet on Fish, which has only two tickets, {o.bets.before.fish} times, and it stopped doing so.</p>
+        <p>In {same} of the {pairs} pairs of games it still made the same bet under both rules. So the higher payout does not show that the model had begun to use the rule.</p>
       </Step>
 
-      <Step n={8} title="What the study recommends" passage="7.7" draw={<Changed {...o.changed} />}>
+      <Step n={8} title="What changed, and what the paper recommends" passage="7.7" draw={<Changed {...o.changed} />}>
+        <p>On the 96 new prompts, doubling the selected group corrected {o.changed.corrected} answers and made {o.changed.errors} others wrong. Pairwise accuracy was 72 out of 96 before and after, so it showed no change, and the mean margin increased. Only top-1 accuracy showed that the model had fewer correct answers.</p>
         <p>When the aim is for a model to choose correct answers, the paper recommends reporting top-1 accuracy over all the possible answers together with the pairwise margin. It also recommends counting separately the answers that a change corrects and the answers it makes wrong.</p>
-        <p>Doubling the selected group corrected {o.changed.corrected} answers and made {o.changed.errors} others wrong. Pairwise accuracy was 72 out of 96 both times.</p>
-        <p>The study tested two models from one family, on prompts written by hand. In the smaller model, Qwen3-1.7B, the selected group came first on both the margin and top-1 accuracy.</p>
+        <p>The result was different in a smaller model, Qwen3-1.7B. There the selected group had both the largest margin and the most correct answers of its twenty groups. The study tested only these two models, which belong to one family, on prompts written by hand.</p>
       </Step>
     </div>
   );

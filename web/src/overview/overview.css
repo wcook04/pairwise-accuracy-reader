@@ -8,7 +8,7 @@
 .step h2 span { flex: none; color: var(--ink-2); font-weight: 400; font-variant-numeric: tabular-nums; }
 .step__text > p { margin-top: 0.8rem; font-size: 1.125rem; line-height: 1.55; text-wrap: pretty; }
 .step .step__go { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: 1.2rem; font-size: 1rem; }
-.step__draw { display: grid; gap: 1.6rem; padding: 1.5rem 1.75rem 1.6rem; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--raised); }
+.step__draw { position: sticky; top: calc(var(--topbar-h) + 1rem); display: grid; gap: 1.6rem; padding: 1.5rem 1.75rem 1.6rem; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--raised); }
 
 .bars { margin: 0; }
 .bars figcaption, .plain caption { margin-bottom: 0.7rem; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; text-align: left; }
@@ -31,7 +31,7 @@
 .plain th, .plain td { padding: 0.5rem 0.9rem 0.5rem 0; border-bottom: 1px solid var(--rule); font-weight: 400; text-align: left; vertical-align: top; }
 .plain thead th { color: var(--ink-2); vertical-align: bottom; }
 .plain strong { font-weight: 600; }
-@media (max-width: 60em) { .step { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; } }
+@media (max-width: 60em) { .step__draw { position: static; } .step { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; } }
 @media (max-width: 40em) {
   .over { padding-inline: var(--space-3); }
   .over__top h1 { font-size: 1.75rem; }

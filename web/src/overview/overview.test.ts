@@ -23,3 +23,5 @@ test("in 1.7B the selected group is first on both", () => {
 });
 test("corrections and new errors", () => { expect(o.changed).toEqual({ both: 39, corrected: 5, errors: 7, prompts: 96 }); });
 test("the pair of games", () => { expect(o.bets.example).toEqual({ best: ["Pizza", "Cake"], before: ["Fish", "Fish"], after: ["Pizza", "Pizza"] }); expect([o.bets.before.fish, o.bets.after.fish]).toEqual([45, 0]); });
+test("a margin of 1 nat is about 2.7 times the probability, as for this prompt", () => { const p = (n: string) => o.prompt.before.find((f) => f.name === n)!.p; expect((p("Toy Story") / p("Finding Nemo")).toFixed(1)).toBe("2.7"); expect(Math.exp(2).toFixed(1)).toBe("7.4"); });
+test("after doubling, fewer correct answers and a larger difference between matched and swapped", () => { const { before: b, after: a } = o.swap; expect([b.matched, b.swapped, a.matched, a.swapped]).toEqual([46, 14, 44, 9]); });
