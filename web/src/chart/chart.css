@@ -42,4 +42,6 @@
 
 .tip { position: fixed; top: 0; left: 0; z-index: 60; max-width: 20rem; padding: 0.5rem 0.7rem 0.55rem; border: 1px solid var(--rule-strong); border-radius: var(--radius-card); background: var(--raised); box-shadow: var(--shadow-sheet); color: var(--ink); font-size: var(--fs-ui); line-height: 1.4; pointer-events: none; }
 .tip b { font-weight: 600; }
-@media (pointer: coarse) { .seg button { min-height: 44px; } .slide__track { height: 44px; } .slide__marks button { min-height: 32px; } }
+@media (pointer: coarse) { .seg button { min-height: 44px; } .slide__track { height: 44px; } .slide__marks { height: 44px; } .slide__marks button { min-height: 44px; }
+  /* The mark keeps its size, and the space around it answers too. */
+  .fig__ask { position: relative; } .fig__ask::after { content: ""; position: absolute; inset: -12px; } }
