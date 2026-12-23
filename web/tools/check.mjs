@@ -13,7 +13,34 @@ const pages = ["#/", ...["prompt", "groups", "heads", "swap", "scale", "bets"].m
 
 const b = await open(), found = new Set();
 let pressed = 0, links = 0;
-await Promise.all(pages.map(async (hash) => {
+/** The first screen: the round, then every dot of its chart in every view. The dot under the pointer is chosen, its words fit their cards, and the chart stays where it is. */
+const opening = async () => {
+  const page = await b.newPage({ viewport: { width: w, height: h }, colorScheme: dark ? "dark" : "light", hasTouch: w < 500, isMobile: w < 500, reducedMotion: "reduce" }), say = (what) => found.add(`opening  ${what}`);
+  page.on("pageerror", (e) => say(`error: ${e.message}`));
+  await page.goto(SITE + "#/"); await page.waitForSelector(".deal"); await page.waitForTimeout(600);
+  await page.locator(".deal").first().click();
+  for (const view of ["unchanged", "changed", "guesses that changed"]) {
+    await page.locator(".play__next").click(); await page.waitForTimeout(300);
+    const top = () => page.evaluate(() => [document.querySelector(".field").getBoundingClientRect(), document.querySelector(".play__next").getBoundingClientRect()].map((r) => Math.round(r.top + scrollY)).join()), still = await top();
+    const ids = await page.$$eval(".field__dot:not([data-off])", (ds) => ds.map((d) => d.dataset.id));
+    if (ids.length !== (view.startsWith("guesses") ? 12 : 96)) say(`${ids.length} dots in the view “${view}”`);
+    for (const id of ids) {
+      const mark = page.locator(`[data-id="${id}"] .field__mark`), at = await mark.boundingBox();
+      if (at.y < 60 || at.y > h - 20) await mark.scrollIntoViewIfNeeded();
+      const to = await mark.boundingBox(); await page.mouse.click(to.x + to.width / 2, to.y + to.height / 2); pressed++;
+      for (const x of await page.evaluate((id) => {
+        const out = []; if (document.querySelector(".field__dot[aria-pressed=true]")?.dataset.id !== id) out.push("another dot was chosen");
+        for (const d of document.querySelectorAll(".deal")) { const q = d.getBoundingClientRect(); for (const c of d.children) { const r = document.createRange(); r.selectNodeContents(c); const t = r.getBoundingClientRect(); if (t.width && (t.left < q.left || t.right > q.right || t.top < q.top || t.bottom > q.bottom - 6)) out.push(`does not fit its card: ${c.textContent}`); } }
+        const s = document.querySelector(".field > svg").getBoundingClientRect(); for (const t of document.querySelectorAll(".field text")) { const q = t.getBoundingClientRect(); if (q.left < s.left - 1 || q.right > s.right + 1 || q.bottom > s.bottom + 1) out.push(`cut off: ${t.textContent}`); }
+        if (document.documentElement.scrollWidth > innerWidth + 1) out.push("scrolls sideways");
+        return out;
+      }, id)) say(`${view}, ${id}: ${x}`);
+      if ((await top()) !== still) say(`${view}, ${id}: the chart or the button moved, ${still} to ${await top()}`);
+    }
+  }
+  await page.close();
+};
+await Promise.all([opening(), ...pages.map(async (hash) => {
   const page = await b.newPage({ viewport: { width: w, height: h }, colorScheme: dark ? "dark" : "light", hasTouch: w < 500, isMobile: w < 500 });
   const say = (what) => found.add(`${hash}  ${what}`);
   page.on("pageerror", (e) => say(`error: ${e.message}`));
@@ -56,7 +83,7 @@ await Promise.all(pages.map(async (hash) => {
     if (!(await page.evaluate(() => document.querySelector("#root")?.childElementCount))) { say(`blank after “${name}”`); await go(); }
   }
   await page.close();
-}));
+})]);
 await b.close();
 console.log(`${w}×${h}${dark ? " dark" : ""}: ${pages.length} pages, ${pressed} presses, ${links} links, ${found.size} faults`);
 for (const f of [...found].sort()) console.log("  " + f);

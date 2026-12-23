@@ -14,7 +14,7 @@ Markets terminal: one lead chart to a page, a “?” that explains it, and char
 
 | Page | Address | What is on it |
 | --- | --- | --- |
-| Overview | `#/` | First a round of the game that the visitor plays in the Chameleon’s seat (`overview/Play.tsx`, its 144 rounds in `public/data/play.json`, its sentences in `rounds.ts`). The visitor’s guess stands beside the two that the model gave to the same clues, unchanged and with eight heads doubled, and the cards then show the model’s probabilities. Under it the study in nine short steps, with a row of nine numbered buttons that stays in sight. Every step is acted out by the same four players behind one table, one of them the model, with the same card of words, one sentence at a time (`Scene.tsx` plays the beats, `Round.tsx` is the game, `scenes.tsx` the other eight). Each beat shows one thing, and a scene never changes height between sentences. The same two rounds return throughout: Toy Story, which doubling corrects, and Carbon, which it makes wrong. Each step links to its figure and its section |
+| Overview | `#/` | First a round of the game that the visitor plays in the Chameleon’s seat (`overview/Play.tsx`, from the study’s 96 rounds in `public/data/play.json`, its sentences in `rounds.ts`). The visitor’s guess stands beside the two that the model gave to the same clues, unchanged and with eight heads doubled, and the cards then show the model’s probabilities. One round is enough: the button then leads to all 96 as dots (`Field.tsx`), to the same dots with the model changed, and to the 12 guesses that changed. Across is how many times as probable the secret word is as its rival, correct guesses stand in the upper row and wrong ones in the lower, and a dot opens its round on the cards beside it. Under it the study in nine short steps, with a row of nine numbered buttons that stays in sight. Every step is acted out by the same four players behind one table, one of them the model, with the same card of words, one sentence at a time (`Scene.tsx` plays the beats, `Round.tsx` is the game, `scenes.tsx` the other eight). Each beat shows one thing, and a scene never changes height between sentences. The same two rounds return throughout: Toy Story, which doubling corrects, and Carbon, which it makes wrong. Each step links to its figure and its section |
 | Figures | `#/figure/<id>?…` | One figure in full. What is chosen in it is in the address |
 | Paper, Supplement | `#/paper/<passage>` | The text, one passage lit, and beside it the live figure for that passage |
 | Glossary | `#/glossary` | The paper’s terms |
@@ -26,7 +26,9 @@ The players, their table and the cards are drawn in `overview/play.css`. The fel
 A word must fit its card in every round and at every width from 320 px.
 A card shows its probability as a thin bar along its foot, clear of the words. Play, Back and Next stand beside a step’s heading, so they stay in sight and in place
 while the scene changes. The whole first round fits a laptop window of 1440×790. On the first screen the changed model is called “changed by the study”, and what was changed
-is said in full beneath, because a visitor has not yet met an attention head. The visitor’s own score is a few rounds, so the study’s counts for its 96 new rounds stand under it.
+is said in full beneath, because a visitor has not yet met an attention head. The round is Carbon, which the change made wrong, so a visitor’s first
+round already agrees with the study’s result. No second round is offered: the game wears out after one. The panel keeps its height from one view and one dot to the next, and
+`tools/check.mjs` presses every dot in every view to check it.
 
 A figure is a folder, `src/explore/<id>/`, whose `index.tsx` exports `{ Page, Panel }` (`explore/views.ts`). `Page` has a window
 of its own. `Panel` stands beside the paper in a column 420 to 760 px wide and about 780 px high. Both take the same state `q`, so

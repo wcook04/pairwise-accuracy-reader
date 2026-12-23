@@ -1,16 +1,24 @@
-// The rounds that a visitor can play on the first screen, the order they come in, and what is said of each once a word is chosen.
+// The study's 96 rounds on the first screen: the one that the visitor plays, where each stands on the chart, and what is said of it.
 import type { Play } from "../../scripts/overview";
 import { percent } from "../chart";
 
 export type Played = Play["rounds"][number];
-/** The two rounds that the steps below return to, in their order there: Toy Story, then Carbon. */
-export const FIRST = ["original/1-early-0", "new4b/23-late-0"] as const;
+/** The round that the visitor plays. The change to the model made its guess wrong. */
+export const PLAYED = "new4b/23-late-0";
 
-/** The two rounds of the steps, then the rest in random order. The order of the clues made two versions of every round, and one of them is played. */
-export function deckOf(rounds: readonly Played[], random: () => number = Math.random): Played[] {
-  const rest = rounds.filter((r) => !FIRST.includes(r.id as never)).map((r) => [random(), r] as const).sort((a, b) => a[0] - b[0]).map(([, r]) => r);
-  const seen = new Set<string>(), once = (r: Played) => { const key = `${r.card} ${[...r.clues].sort().join()}`; return seen.has(key) ? false : !!seen.add(key); };
-  return [...FIRST.map((id) => rounds.find((r) => r.id === id)!), ...rest].filter(once);
+/** How many times as probable the secret word is as its rival, as a power of ten. */
+export const ratio = (r: Played, k: 0 | 1) => Math.log10(r.p[k][r.target] / r.p[k][r.rival]);
+/** The same number in a typical round: the geometric mean. */
+export const typical = (rounds: readonly Played[], k: 0 | 1) => 10 ** (rounds.reduce((s, r) => s + ratio(r, k), 0) / rounds.length);
+/** Heights for dots at these places along a line, so that none lies on another and each is as near to the line as it can be. */
+export function swarm(xs: readonly number[], gap: number): number[] {
+  const ys: number[] = [], done: number[] = [];
+  for (const i of [...xs.keys()].sort((a, b) => xs[a] - xs[b])) {
+    const near = done.filter((j) => xs[i] - xs[j] < gap), clear = (y: number) => near.every((j) => Math.hypot(xs[i] - xs[j], y - ys[j]) >= gap - 1e-6);
+    const tries = [0, ...near.flatMap((j) => { const up = Math.sqrt(gap ** 2 - (xs[i] - xs[j]) ** 2); return [ys[j] + up, ys[j] - up]; })];
+    ys[i] = tries.filter(clear).sort((a, b) => Math.abs(a) - Math.abs(b) || a - b)[0]; done.push(i);
+  }
+  return ys;
 }
 
 /** A percentage as it stands on the cards. */
