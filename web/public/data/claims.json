@@ -35,7 +35,7 @@
   },
   {
    "id": "third",
-   "name": "The margin compares two answers",
+   "name": "Pairwise margin compares two answers",
    "says": "The pairwise margin is the score of the correct answer minus the score of its rival. The scores of the other fourteen answers do not enter it, so a change in the score of Titanic alone can change the model’s answer and leave the margin the same.",
    "passages": [
     "2.7",
@@ -46,7 +46,7 @@
   {
    "id": "repeat",
    "name": "Same answer to both prompts",
-   "says": "Two paired prompts differ by one clue and have different correct answers. A model that answers Finding Nemo to both gets one right. If the two correct answers are swapped before marking, it still gets one right.",
+   "says": "Two paired prompts differ by one clue and have different correct answers. A model that answers Finding Nemo to both gets one right. If the two correct answers are swapped before scoring, it still gets one right.",
    "passages": [
     "2.3",
     "2.4",
@@ -57,7 +57,7 @@
   {
    "id": "three",
    "name": "Random assignment keeps three hits",
-   "says": "On the first 48 prompts, doubling the output of eight attention heads gave five more correct answers. If a coin toss decided, for each pair of prompts, whether to swap the two correct answers before marking, three of the five would be expected to remain.",
+   "says": "On the first 48 prompts, doubling the output of eight attention heads gave five more correct answers. If the two correct answers of each pair of prompts were swapped with probability one half before scoring, three of the five would be expected to remain.",
    "passages": [
     "2.6",
     "2.5",
@@ -140,7 +140,7 @@
   },
   {
    "id": "main",
-   "name": "Largest margin, joint-thirteenth accuracy",
+   "name": "Largest margin, thirteenth in accuracy",
    "says": "The study doubled the output of twenty groups of attention heads in Qwen3-4B, one group at a time. The selected group gave the largest pairwise margin, the correct answer’s score minus its rival’s. In top-1 accuracy, how often the first choice is correct, it tied for thirteenth.",
    "passages": [
     "5.3",
@@ -184,7 +184,7 @@
   {
    "id": "omit",
    "name": "Leaving out one board",
-   "says": "A board is a set of sixteen possible answers. The study left out each of the six new boards in turn. In Qwen3-1.7B the selected group of attention heads had the largest scaled margin all six times, and was alone in first place for correct answers only two times.",
+   "says": "A board is a set of sixteen possible answers. The study left out each of the six new boards in turn. In Qwen3-1.7B the selected group of attention heads had the largest scaled margin all six times, and ranked first alone by correct answers only two times.",
    "passages": [
     "5.6",
     "4.1",
@@ -217,7 +217,7 @@
   {
    "id": "letters",
    "name": "Answers given as letters",
-   "says": "The study asked Qwen3-4B to answer with a letter, and doubled the output of the selected attention heads. This corrected 24 answers and made no new errors. Log loss, a penalty that is larger when the correct answer has a lower probability, rose from 4.458 to 5.014 nats.",
+   "says": "The study asked Qwen3-4B to answer with a letter, and doubled the output of the selected attention heads. This corrected 24 answers and made no new errors. Log loss, the negative log probability of the correct answer, rose from 4.458 to 5.014 nats.",
    "passages": [
     "S4.3",
     "S4.1"
@@ -258,7 +258,7 @@
   {
    "id": "kept",
    "name": "Payout after random swaps",
-   "says": "For each pair of payoff rules, suppose a coin toss decides whether the model’s two bets are swapped. Then 99.55% of the increase in payout from zeroing head 32.0 would be expected to remain.",
+   "says": "For each pair of payoff rules, suppose the model’s two bets are swapped with probability one half. Then 99.55% of the increase in payout from zeroing head 32.0 would be expected to remain.",
    "passages": [
     "7.4",
     "6.6",
@@ -290,7 +290,7 @@
   },
   {
    "id": "best",
-   "name": "Best possible marking after swaps",
+   "name": "Upper bound over swaps",
    "says": "For each pair of prompts, the two correct answers may be swapped or left as they are, whichever gives more correct answers. With the best choice for every pair, Qwen3-4B gets 51 of 96 prompts right before the output of the selected attention heads is doubled and 45 after.",
    "passages": [
     "7.3",
@@ -363,7 +363,7 @@
    "from": "main",
    "to": "advice",
    "word": "so",
-   "why": "Ranking the groups by margin alone would lead to choosing one that 12 control groups beat on correct answers.",
+   "why": "Ranking the groups by margin alone would lead to choosing one that gives fewer correct answers than 12 control groups.",
    "by": "site",
    "at": "1.4"
   },
@@ -563,7 +563,7 @@
    "from": "small",
    "to": "omit",
    "word": "but",
-   "why": "The first place for correct answers depends on which boards are included. The group was alone in first place in only two of the six tests.",
+   "why": "The rank by correct answers depends on which boards are included. The group ranked first alone in only two of the six tests.",
    "by": "paper",
    "at": "5.6"
   },
@@ -595,7 +595,7 @@
    "from": "scaled",
    "to": "omit",
    "word": "but",
-   "why": "The first place by scaled margin holds whichever board is left out. The first place by correct answers in Qwen3-1.7B does not.",
+   "why": "The group ranks first by scaled margin whichever board is left out. By correct answers in Qwen3-1.7B it does not.",
    "by": "paper",
    "at": "5.6"
   },

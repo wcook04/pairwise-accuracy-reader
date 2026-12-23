@@ -50,7 +50,7 @@ await Promise.all(pages.map(async (hash) => {
     const el = all[i];
     if (!el || !(await el.isVisible()) || !(await el.isEnabled())) continue;
     const name = ((await el.getAttribute("aria-label")) || (await el.innerText())).trim().slice(0, 40);
-    try { if (await el.evaluate((x) => x instanceof SVGElement)) { const at = await el.boundingBox(); await page.mouse.click(at.x + at.width / 2, at.y + at.height / 2); await page.waitForTimeout(150); if ((await el.getAttribute("aria-pressed")) === "false" && !(await page.evaluate((n) => document.querySelector(`[aria-pressed=true][aria-label="${n}"]`), await el.getAttribute("aria-label")))) throw 0; } else await el.click({ timeout: 1500 }); pressed++; } catch { say(`cannot be pressed: ${name}`); continue; }
+    try { if (w < 500 && !(await el.evaluate((x) => x.closest(".pane")))) { await page.keyboard.press("Escape"); await page.waitForTimeout(80); } /* on a phone the open pane covers the page */ await el.scrollIntoViewIfNeeded(); if (await el.evaluate((x) => x instanceof SVGElement)) { const at = await el.boundingBox(); await page.mouse.click(at.x + at.width / 2, at.y + at.height / 2); await page.waitForTimeout(150); if ((await el.getAttribute("aria-pressed")) === "false" && !(await page.evaluate((n) => document.querySelector(`[aria-pressed=true][aria-label="${n}"]`), await el.getAttribute("aria-label")))) throw 0; } else await el.click({ timeout: 1500 }); pressed++; } catch { say(`cannot be pressed: ${name}`); continue; }
     await page.waitForTimeout(120);
     await look(`after “${name}”: `);
     if (!(await page.evaluate(() => document.querySelector("#root")?.childElementCount))) { say(`blank after “${name}”`); await go(); }

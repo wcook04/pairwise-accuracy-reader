@@ -1,0 +1,278 @@
+{
+ "paper:1.1": {
+  "34.1": "run-original.json, prompt 1-early-0, unedited, in per cent",
+  "8.6": "run-original.json, prompt 1-early-0, unedited, in per cent",
+  "23.4": "printed in the drawing of Figure 1"
+ },
+ "paper:1.2": {
+  "23.4": "printed in the drawing of Figure 1: Toy Story, before and after",
+  "75.2": "printed in the drawing of Figure 1: Toy Story, before and after"
+ },
+ "paper:2.2": {
+  "-1.08": "run-original.json, prompt 1-early-0, unedited, log probability of Titanic",
+  "-1.45": "run-original.json, prompt 1-early-0, unedited, log probability of Toy Story",
+  "-2.45": "run-original.json, prompt 1-early-0, unedited, log probability of Finding Nemo"
+ },
+ "paper:2.7": {
+  "23.4": "run-original.json, prompts 1-early-0 and 1-early-1, unedited, in per cent",
+  "8.6": "run-original.json, prompts 1-early-0 and 1-early-1, unedited, in per cent",
+  "73.8": "run-original.json, prompts 1-early-0 and 1-early-1, unedited, in per cent",
+  "8.8": "run-original.json, prompts 1-early-0 and 1-early-1, unedited, in per cent",
+  "34.1": "run-original.json, prompts 1-early-0 and 1-early-1, unedited, in per cent",
+  "2.72": "e^1 = 2.718…"
+ },
+ "paper:3.4": {
+  "2.320": "printed in the drawing of Figure 3: change in D with the earlier heads doubled and the later outputs from the unedited run"
+ },
+ "paper:3.6": {
+  "28.6": "run-rerun.json, prompt 1-early-0, unedited, in per cent",
+  "0.125": "run-rerun.json, prompt 1-early-0, arm 00_clamp_L_to_10: Toy Story minus Titanic"
+ },
+ "paper:4.2": {
+  "24": "supplement S1.3: the 24 prompts with the distinguishing clue first"
+ },
+ "paper:4.3": {
+  "65.0": "run-new4b.json, unedited and doubled, softmax over the sixteen scores, in per cent; prompt 2-late-0",
+  "43.0": "run-new4b.json, unedited and doubled, softmax over the sixteen scores, in per cent; prompt 2-late-0",
+  "2.2": "run-new4b.json, unedited and doubled, softmax over the sixteen scores, in per cent; prompt 2-late-0",
+  "0.3": "run-new4b.json, unedited and doubled, softmax over the sixteen scores, in per cent; prompt 2-late-0",
+  "30.7": "run-new4b.json, unedited and doubled, softmax over the sixteen scores, in per cent; prompt 2-late-0",
+  "55.2": "run-new4b.json, unedited and doubled, softmax over the sixteen scores, in per cent; prompt 2-late-0",
+  "3.375": "printed in Figure 4 (c)",
+  "5.000": "printed in Figure 4 (c)"
+ },
+ "paper:4.5": {
+  "6": "96 prompts / 16 answers",
+  "1.8": "run-new17b.json, unedited and doubled, prompt 19-early-0, softmax, in per cent",
+  "66.3": "run-new17b.json, unedited and doubled, prompt 19-early-0, softmax, in per cent",
+  "95.7": "run-new17b.json, unedited and doubled, prompt 19-early-0, softmax, in per cent"
+ },
+ "paper:5.1": {
+  "34.1": "run-original.json, prompt 1-early-0, unedited scores multiplied by 1 and by 2, softmax, in per cent",
+  "57.0": "run-original.json, prompt 1-early-0, unedited scores multiplied by 1 and by 2, softmax, in per cent",
+  "1.00": "run-original.json, prompt 1-early-0, unedited: Toy Story’s log score minus Finding Nemo’s"
+ },
+ "paper:5.2": {
+  "0.094": "run-new4b.json, control 53018: change in margin after leave-one-board-out scaling",
+  "0.046": "run-new17b.json, control 61001: change in margin after leave-one-board-out scaling"
+ },
+ "paper:5.3": {
+  "148": "printed in Figure 5 (c)"
+ },
+ "paper:6.2": {
+  "0.46": "Pizza misses on 100 − 54 = 46 tickets of 100",
+  "0.18": "Cake has 18 tickets of 100"
+ },
+ "paper:6.3": {
+  "0.46": "Pizza misses on 100 − 54 = 46 tickets of 100",
+  "0.98": "Fish misses on 100 − 2 = 98 tickets of 100"
+ },
+ "paper:7.2": {
+  "-3.5": "Figure 7(a), row New · 4B, column Random; half of (44 + 9) minus half of (46 + 14)"
+ },
+ "paper:7.3": {
+  "35": "run-new4b.json, unedited and doubled, omitting one board: observed hits before and best-order hits after (ordersOf, totalsOf in score.ts)",
+  "42": "run-new4b.json, unedited and doubled, omitting one board: observed hits before and best-order hits after (ordersOf, totalsOf in score.ts)",
+  "43": "run-new4b.json, unedited and doubled, omitting one board: observed hits before and best-order hits after (ordersOf, totalsOf in score.ts)"
+ },
+ "paper:7.4": {
+  "43": "bets.json, arm target_1 (head 32.0 ablated): pairs with both bets on the food with 54 tickets",
+  "0.370": "the gain 0.37042 of passage 6.6, rounded"
+ },
+ "supplement:S1.3": {
+  "0.32": "qwen17b_discovery.csv, smallest v1 of the clue_top8 rows, 0.3229",
+  "0.57": "qwen17b_discovery.csv, largest v1 of the clue_top8 rows, 0.5729"
+ },
+ "supplement:S1.5": {
+  "0.043": "qwen17b_discovery.csv, bet_top1 row, 0.0434"
+ },
+ "supplement:S2.1": {
+  "-0.25": "Figure S1, row Chicago / Hamilton",
+  "2.13": "run-original.json, 1-early-0, margin 1.00 to 3.13",
+  "3.13": "run-original.json, 1-late-0, margin 1.75 to 4.88",
+  "1.00": "run-original.json, 1-early-1, margin 2.12 to 3.12",
+  "1.25": "run-original.json, 1-late-1, margin 2.62 to 3.87"
+ },
+ "supplement:S2.3": {
+  "5.64": "Figure S1, row E.T. / Titanic",
+  "6.67": "Figure S1, row Brazil / UK"
+ },
+ "supplement:S3.1": {
+  "55.9": "run-original.json, 0-early-0, Chicken, unedited, per cent",
+  "43.6": "run-original.json, 0-early-0, Beef, unedited, per cent",
+  "79.8": "run-original.json, 0-early-0, Beef, doubled, per cent"
+ },
+ "supplement:S3.3": {
+  "664": "run-original.json, target above a wrong name in the unedited model, over all 720 comparisons"
+ },
+ "supplement:S3.4": {
+  "-12.00": "minus the printed loss of 12.00"
+ },
+ "supplement:S4.3": {
+  "2.69": "letters.csv, pair 1, early, side 1, map 0, unedited",
+  "0.01": "letters.csv, pair 1, early, side 1, map 0, doubled",
+  "9.41": "letters.csv, pair 1, early, side 0, map 0, unedited",
+  "13.29": "letters.csv, pair 1, early, side 0, map 0, doubled"
+ },
+ "supplement:S4.4": {
+  "1.00": "run-original.json, 1-early-0, unedited margin",
+  "2.13": "run-original.json, 1-early-1, unedited margin, 2.125",
+  "1.56": "half the sum of the two margins, 1.5625",
+  "32.0": "run-original.json, 1-early-0, unedited, both names, per cent",
+  "82.6": "run-original.json, 1-early-1, unedited, both names, per cent",
+  "0.313": "log(1 + e^-1.00)",
+  "0.112": "log(1 + e^-2.125)",
+  "-1.56": "minus the average margin D, 1.5625",
+  "-0.56": "half the difference of the two margins, -0.5625"
+ },
+ "supplement:S4.5": {
+  "-1.75": "letters.csv, pair 2, late, map 0, side 0 unedited margin",
+  "-1.50": "letters.csv, pair 2, late, map 0, side 0 doubled margin",
+  "3.50": "letters.csv, pair 2, late, map 0, side 1 unedited margin",
+  "7.50": "letters.csv, pair 2, late, map 0, side 1 doubled margin",
+  "0.970": "letters.csv, pair 2, late, map 0, mean of g at the two unedited margins",
+  "0.348": "letters.csv, pair 2, late, map 0, g at their mean, 0.875",
+  "0.851": "letters.csv, pair 2, late, map 0, mean of g at the two doubled margins",
+  "0.049": "letters.csv, pair 2, late, map 0, g at their mean, 3.00"
+ },
+ "supplement:S4.7": {
+  "-0.240": "letters.csv, corrected answers, change in loss weighted as in Table S4",
+  "-0.038": "letters.csv, answers correct before and after, change in loss weighted as in Table S4",
+  "0.240": "letters.csv, corrected answers, change in loss weighted as in Table S4",
+  "0.038": "letters.csv, answers correct before and after, change in loss weighted as in Table S4"
+ },
+ "supplement:S5.3": {
+  "0.626": "run-original.json, mean probability of the target, topics weighted equally, unedited",
+  "0.733": "run-original.json, the same, doubled",
+  "0.098": "run-original.json, mean probability of the rival, topics weighted equally, unedited",
+  "0.088": "run-original.json, the same, doubled",
+  "30": "made-up example",
+  "20": "made-up example: (30% + 10%) / 2"
+ },
+ "supplement:S5.4": {
+  "23.4": "run-original.json, prompt 1-early-0, unedited: Toy Story, in per cent",
+  "8.6": "run-original.json, prompt 1-early-0, unedited: Finding Nemo, in per cent",
+  "0.69": "log 2 = 0.693",
+  "1.00": "run-original.json, prompt 1-early-0, unedited margin",
+  "0.5": "half of the margin 1.00",
+  "-0.5": "minus half of the margin 1.00"
+ },
+ "supplement:S5.5": {
+  "16": "made-up example: half of 32%",
+  "30": "made-up example",
+  "32": "made-up example",
+  "0.38": "run-new4b.json, inverse temperature fitted on all 96 prompts, unedited",
+  "0.34": "run-new4b.json, the same, doubled"
+ },
+ "supplement:S5.6": {
+  "0.38": "run-new4b.json, inverse temperature fitted on all 96 prompts, unedited"
+ },
+ "supplement:S5.7": {
+  "0.018": "bet_scores.csv: D after scaling fell from −0.136 to −0.154 when head 32.0 was zeroed",
+  "-0.322": "the fall of 0.322 printed in the passage",
+  "0.005": "2.729 − 2.724, the two rounded losses printed in the passage"
+ },
+ "supplement:S6.3": {
+  "148": "run-new17b.json, 190 comparisons of the 20 groups by scaled margin and hits; also data/README.md"
+ },
+ "supplement:S6.6": {
+  "3.38": "run-new4b.json, prompt 2-late-0, unedited margin 3.375",
+  "5.00": "run-new4b.json, prompt 2-late-0, doubled margin 5.000"
+ },
+ "supplement:S6.7": {
+  "20": "run-new4b.json, pairs with exactly one hit: 20 unedited, 25 early four, 20 all eight",
+  "25": "run-new4b.json, pairs with exactly one hit, early four"
+ },
+ "supplement:S7.1": {
+  "16": "bfloat16 is a 16-bit number format"
+ },
+ "supplement:S7.4": {
+  "3": "made-up example",
+  "4": "made-up example"
+ },
+ "supplement:S7.7": {
+  "0.375": "scores.csv, prompt 1-early-0, unedited: Titanic −1.08, Toy Story −1.45; printed in paper 3.6 as 0.375"
+ },
+ "supplement:S8.1": {
+  "1.53": "head_anatomy.csv, clue_head 35.25, val1 (target) = 1.5254",
+  "0.97": "head_anatomy.csv, clue_head 35.25, val2 (rival) = 0.9690"
+ },
+ "supplement:S8.8": {
+  "1.94": "head_anatomy.csv, speaker_arm val2: E_2x −4.8846 minus clean −6.8281",
+  "2.24": "head_anatomy.csv, speaker_arm val2: EL_2x −4.5831 minus clean −6.8281"
+ },
+ "supplement:S9.4": {
+  "187": "readouts.csv, task main, top = Fish and wrong, optimal = Pizza",
+  "150": "readouts.csv, task main, top = Fish and wrong, optimal = Cake"
+ },
+ "supplement:S9.6": {
+  "33.18": "the head in block 33, number 18, written layer.head",
+  "0.016": "screen.csv, head 32.22, mean_change",
+  "-0.060": "screen.csv, head 33.16, mean_change",
+  "0.065": "screen.csv, head 33.23, mean_change"
+ },
+ "supplement:S9.8": {
+  "0.18": "18 tickets of 100"
+ },
+ "supplement:S9.9": {
+  "97": "bets.csv, validation rows, target_1 equal to favourite"
+ },
+ "supplement:S10.3": {
+  "2.94": "(2.16 + 3.72) / 2, the best bets under the two rules in the paper’s table of expected payouts; every board uses the same tickets and prizes (design.json)"
+ },
+ "supplement:S10.6": {
+  "0.005": "2.311 − 2.306, Table S15, row Elements"
+ },
+ "supplement:S11.1": {
+  "88.9": "scores.csv, pair 1, order early, both sides, softmax over sixteen names",
+  "77.5": "scores.csv, pair 1, order early, both sides, softmax over sixteen names",
+  "96.7": "scores.csv, pair 1, order early, both sides, softmax over sixteen names",
+  "95.0": "scores.csv, pair 1, order early, both sides, softmax over sixteen names",
+  "0.27": "scores.csv, pair 1, order early, both sides, softmax over sixteen names",
+  "0.150": "scores.csv, pair 1, order early, both sides, softmax over sixteen names",
+  "15.0": "scores.csv, pair 1, order early, both sides, softmax over sixteen names: 0.1496"
+ },
+ "supplement:S11.2": {
+  "90": "an invented case with two answers"
+ },
+ "supplement:S11.3": {
+  "0.6": "the certain reward in an invented decision",
+  "0.4": "1 − 0.6, where the first two lines of the invented decision meet"
+ },
+ "supplement:S11.4": {
+  "0.4": "an invented decision, the one worked in the note on S11.3",
+  "0.2": "an invented gain in guessing",
+  "11.3": "the number of the passage before this one"
+ },
+ "supplement:S11.5": {
+  "23.4": "scores.csv, pair 1, order early, both sides, softmax over sixteen names",
+  "8.8": "scores.csv, pair 1, order early, both sides, softmax over sixteen names",
+  "95.6": "scores.csv, pair 1, order early, both sides, softmax over sixteen names",
+  "80.6": "scores.csv, pair 1, order early, both sides, softmax over sixteen names"
+ },
+ "supplement:S11.6": {
+  "0.05": "0.05010 rounded",
+  "100": "0.05 written as guesses in every 100"
+ },
+ "supplement:S11.7": {
+  "100": "10⁻² written as guesses in every 100"
+ },
+ "supplement:S12.1": {
+  "0.35": "printed inside Figure S4",
+  "0.371": "printed inside Figure S4",
+  "0.337": "printed inside Figure S4",
+  "1.449": "printed inside Figure S4"
+ },
+ "supplement:S12.2": {
+  "0.40": "analysis/audit.py held_out_scores, unedited Qwen3-4B, Animals held out: 0.404",
+  "0.35": "analysis/audit.py held_out_scores, doubled Qwen3-4B, Animals held out: 0.348"
+ },
+ "supplement:S12.4": {
+  "-0.126": "figures.omission_effects, Qwen3-4B without Landmarks: −0.1264",
+  "0.230": "figures.omission_effects, Qwen3-4B without Landmarks: 0.2299"
+ },
+ "supplement:S12.6": {
+  "5": "ood_scores_4b.csv, half the sum of rival rank minus target rank, doubled minus unedited",
+  "7.5": "the same sum on the 16 Astronomy prompts: 14.5 − 7.0"
+ }
+}

@@ -68,8 +68,8 @@ This replaces any earlier instruction about words. The site explains. It never a
    means. If a sentence could stand on a poster, rewrite it as an explanation.
    - No: “Its answer is still wrong.” “Bigger lead, same answers.” “What the margin misses.”
    - Yes: “The model gave Titanic the highest probability. The correct answer is Toy Story, so the model’s answer is wrong.”
-2. **A title names its subject or states the measured result.** “The model’s probability for each of the sixteen films.” “Doubling the selected group changed 12 of
-   the 96 answers.” No questions as titles, no contrast built for effect, no words coloured for emphasis. Colour in text only ties a word to its mark.
+2. **A title names its subject or states the measured result.** “The model’s probability for each of the sixteen films.” “Correct answers before and after doubling: 46 and 44
+   of 96.” No questions as titles, no contrast built for effect, no words coloured for emphasis. Colour in text only ties a word to its mark.
 3. **Use the literature’s term, and define it where it first appears on each page.** The definition comes first or in the same sentence, in everyday words, with an
    example from the figure: “The pairwise margin is how much higher the model scores the correct answer than the rival.” After that use the term, always the
    same one. Do not replace a term with an invented word (“lead”, “parts”, “stronger”, “switched off”). The terms are *attention head, layer, output,
@@ -94,3 +94,36 @@ This replaces any earlier instruction about words. The site explains. It never a
 `node tools/shot.mjs <folder> '[{"name":"a","hash":"#/figure/prompt","w":1440,"h":860,"do":[{"click":"text=Doubled"},{"shot":"b"}]}]'` takes pictures of
 the running site (port 5293) and prints console errors. Look at every picture you take, in light and dark, and at the states between.
 Before you finish: `npx tsc --noEmit`, `npx vitest run`.
+
+## The explanations beside the text
+
+One for each passage, in `public/data/plain.json`. A reader who knows nothing sees the passage on the left and the explanation on the right, and
+may have opened this passage first. After one reading they can say what the passage says, what each symbol, column and number in it means, and
+why the passage is there. Layout (`src/read/note.ts`), blocks parted by a blank line:
+
+- **First, a statement of one or two sentences, at most 45 words**, set large: what this passage reports, defines or shows. It can be read alone.
+- `- name: meaning`, one line for each symbol, column, row, step or thing compared, in the order of the passage. The name is what the passage prints.
+  The meaning is at most 40 words and starts in lower case unless it is a full sentence.
+- `= sum = result words`, one line for each sum. Work the passage’s claim through with its real numbers, or with the example rounds that return
+  through the site: Toy Story against Finding Nemo with Titanic first, and Carbon against Hydrogen. `/` divides, `×` multiplies, `−` is a minus.
+  A test works every sum out.
+- Paragraphs of at most 65 words, sentences of at most 34 words, 260 words in all. Most need 90 to 200. A short passage has a short explanation.
+
+Style: as in the papers that the study cites (Wang et al., Zhang and Nanda, Guo et al., Gardner et al.).
+
+- A heading or title is a noun phrase that names its subject: “Pairwise margin”, “Head selection and controls”, “Results on six held-out boards”. No questions, no “why X
+  matters”, no result put as a hook. A result goes in a sentence.
+- Use their verbs and nouns: an answer *scores higher than* or *ranks above* another, a margin *increases*, a prompt is *scored against* a target, targets are *swapped with
+  probability one half* (random assignment), log loss is *the negative log probability of the correct answer*, heads are *components* of the model.
+- Not: ahead of, beats, moves away from, wins over, first place, a coin toss, marked, a penalty, does the work, small parts.
+
+What to write:
+
+1. Explain what the passage takes for granted: why this was measured, what a number is out of, which way is better, what it is compared with, and what the
+   result means for the study’s question. Say how the passage follows from the one before it where a reader would otherwise be lost.
+2. Give a number something to be judged against: out of how many, before and after, the best control, what guessing would give. Turn nats into a ratio where it helps.
+3. Do not retell the passage in other words, and do not add a line that says nothing new. Cut any sentence that a reader would not miss.
+4. A list only for things that are parallel. An argument is a paragraph. Not every explanation needs a list or a sum.
+5. Define a term in the same sentence where it is first used, in the glossary’s meaning. The paper’s symbols stand as printed, in `<i>`, `<sub>`, `<sup>`.
+6. State no more than the passage and the data support. A reason that the paper does not give is not given as a fact.
+7. A number is printed in the paper, or is the result of a sum shown in the note, or has a source in `src/read/noteSources.json`.

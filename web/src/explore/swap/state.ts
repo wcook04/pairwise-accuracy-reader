@@ -49,7 +49,7 @@ export function pairOf({ study, side }: Pick<Chosen, "study" | "side">, i: numbe
 export function headline(c: Chosen): string {
   const { study, side, flips, total, arm } = c, t = side.totals, n = study.run.prompts.length, k = flips.filter(Boolean).length;
   const who = `${arm === "doubled" ? "After" : "Before"} doubling`, has = (x: number) => `${who}, ${x} of the model’s ${n} answers are correct`;
-  if (k === 0 || k === flips.length) return `${has(t.matched)}. Marked against the target of the paired prompt instead, ${t.swapped} are correct.`;
+  if (k === 0 || k === flips.length) return `${has(t.matched)}. Scored against the target of the paired prompt instead, ${t.swapped} are correct.`;
   const most = total === t.best, before = study.unedited.totals.matched;
   return `${has(total)} with the targets of ${k} pair${s(k)} swapped.${most ? ` No choice of swaps gives more.${arm === "doubled" && t.best < before ? ` Before doubling, ${before} are correct with no swaps.` : ""}` : ""}`;
 }
@@ -61,11 +61,11 @@ export function meaning({ study, side: { totals: t } }: Chosen): string {
 /** What the pair in hand shows, said in full. */
 export function reading(c: Chosen): string {
   const { answers: [x, y], targets: [p, q] } = pairOf(c, c.at), { kept, swapped } = c.side.orders[c.at];
-  if (x === y) return kept ? `The model answered ${x} to both prompts. One answer is correct with either marking, although the model did not tell the two prompts apart.` : `The model answered ${x} to both prompts, and ${x} is neither target. No answer is correct with either marking.`;
+  if (x === y) return kept ? `The model answered ${x} to both prompts. One answer is correct with either assignment of the targets, although the model did not tell the two prompts apart.` : `The model answered ${x} to both prompts, and ${x} is neither target. No answer is correct with either assignment of the targets.`;
   if (kept === 2) return `Each answer is the target of its own prompt. Against the swapped targets, neither is correct.`;
   if (swapped > kept) { const first = x === q; return `The model answered ${first ? x : y}, the target of the other prompt. That answer is correct only against the swapped targets.`; }
   if (kept === 1) return `The answer ${x === p ? x : y} is correct against its matched target. Neither answer is correct against the swapped targets.`;
-  return `Neither ${x} nor ${y} is a target of this pair, so no answer is correct with either marking.`;
+  return `Neither ${x} nor ${y} is a target of this pair, so no answer is correct with either assignment of the targets.`;
 }
 /** A pair to whose two prompts the model gave one and the same answer, which is correct on one of them. */
 export function sameAnswer(c: Chosen): number {

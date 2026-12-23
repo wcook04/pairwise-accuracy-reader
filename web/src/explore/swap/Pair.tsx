@@ -26,7 +26,7 @@ export function Pair({ c, onSwap }: { c: Chosen; onSwap(): void }) {
   return (
     <div className="sw-pair">
       <div className="sw-pair__grid" role="table" aria-label="The pair in hand">
-        <div role="row" className="sw-pair__head"><span role="columnheader">Prompt</span><span role="columnheader">Model’s answer</span><span role="columnheader">{swapped ? "Swapped target" : "Matched target"}</span><span role="columnheader">Marked</span></div>
+        <div role="row" className="sw-pair__head"><span role="columnheader">Prompt</span><span role="columnheader">Model’s answer</span><span role="columnheader">{swapped ? "Swapped target" : "Matched target"}</span><span role="columnheader">Result</span></div>
         {[a, b].map((r, i) => (
           <div role="row" key={i} className="sw-pair__row">
             <span role="cell" className="sw-clues"><small>{i + 1}</small>{r.prompt.clues.map((w, k) => <span key={k} data-differs={k === clue || undefined}>{w}</span>)}</span>

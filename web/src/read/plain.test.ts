@@ -1,6 +1,8 @@
 // The explanations beside the passages (public/data/plain.json): one for every passage, and no number that the paper does not print.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { blocksOf, heavyIn, resultsOf, wrongIn } from "./note";
+import sources from "./noteSources.json";
 
 type Passage = { id: string; kind: string; html: string };
 type Doc = { doc: string; sections: { passages: Passage[] }[] };
@@ -23,23 +25,8 @@ const words = (html: string): string =>
 const own = new Map(passages.map((p) => [p.key, new Set(numbers(words(p.html)))]));
 const printed = new Set(passages.filter((p) => p.kind !== "ref" && p.kind !== "links").flatMap((p) => [...own.get(p.key)!]));
 
-/** Numbers that the notes work out or take from a figure’s drawing. Each has its source. */
-const ALLOWED: Record<string, string[]> = {
-  "paper:1.2": ["23.4", "75.2"], // printed in the drawing of Figure 1: Toy Story, before and after
-  "paper:2.7": ["2.72"], // e^1 = 2.718…
-  "paper:4.4": ["30", "26.5", "-3.5"], // (46 + 14)/2 = 30, (44 + 9)/2 = 26.5, 26.5 − 30 = −3.5
-  "paper:5.5": ["0.163"], // 0.017 + 0.146 = 0.163 = 0.326/2
-  "paper:6.3": ["0.18", "0.46"], // Cake’s 18 tickets of 100; Pizza loses on 100 − 54 = 46 of 100
-  "paper:6.5": ["1.55"], // Fish under both rules: (0.08 + 3.02)/2 = 1.55
-  "paper:7.4": ["0.260", "0.370"], // 2.691 − 2.431 = 0.260; the gain 0.37042 of passage 6.6, rounded
-  "supplement:S2.4": ["4096"], // 2^12
-  "supplement:S6.4": ["16777216"], // 2^24
-  "supplement:S7.1": ["768"], // 48 × 16
-  "supplement:S7.3": ["-0.141", "0.277", "-0.111"], // drawing of Figure S2: 0.166 − 0.307, 0.794 − 0.517, 0.166 − 0.277
-  "supplement:S9.6": ["33.18"], // the head in block 33, number 18, written layer.head
-  "supplement:S9.8": ["0.18"], // 18 tickets of 100
-  "supplement:S9.10": ["0.3704"], // 53.34/144
-};
+/** Numbers that the paper does not print and the note does not work out in a sum: for each its source. */
+const SOURCES = sources as Record<string, Record<string, string>>;
 
 /** A note may hold <i>, <sub> and <sup>, without attributes. Each is closed in its own paragraph, in the right order. */
 const wellFormed = (note: string): boolean =>
@@ -63,9 +50,9 @@ describe("plain.json", () => {
   it("names only terms of the glossary", () => {
     expect(Object.entries(plain).flatMap(([key, { terms }]) => terms.filter((t) => !glossary.has(t)).map((t) => `${key} ${t}`))).toEqual([]);
   });
-  it("prints only numbers of the paper, or numbers whose sum is given above", () => {
+  it("prints only numbers of the paper, results of its own sums, and numbers with a source", () => {
     const strange = Object.entries(plain).flatMap(([key, { note }]) => {
-      const allowed = new Set(ALLOWED[key] ?? []);
+      const allowed = new Set([...Object.keys(SOURCES[key] ?? {}), ...resultsOf(note).flatMap(numbers)]);
       // A note may write a fall of −0.913 as “fell by 0.913”, so the sign is compared only when the note prints a minus.
       const known = (n: string) => allowed.has(n) || printed.has(n) || (!n.startsWith("-") && printed.has(`-${n}`));
       return numbers(note).filter((n) => !known(n)).map((n) => `${key} ${n}`);
@@ -73,7 +60,7 @@ describe("plain.json", () => {
     expect(strange).toEqual([]);
   });
   it("lists no allowed number that its note does not use", () => {
-    expect(Object.entries(ALLOWED).flatMap(([key, list]) => list.filter((n) => !numbers(plain[key]?.note ?? "").includes(n)).map((n) => `${key} ${n}`))).toEqual([]);
+    expect(Object.entries(SOURCES).flatMap(([key, list]) => Object.keys(list).filter((n) => !numbers(plain[key]?.note ?? "").includes(n)).map((n) => `${key} ${n}`))).toEqual([]);
   });
   it("uses no tag but <i>, <sub> and <sup>, and closes each one", () => {
     expect(Object.entries(plain).filter(([, { note }]) => !wellFormed(note)).map(([key]) => key)).toEqual([]);
@@ -81,6 +68,16 @@ describe("plain.json", () => {
   it("finds a wrong tag, an unclosed tag and tags closed in the wrong order", () => {
     expect(wellFormed("<i>s<sub>i</sub></i> and 2<sup>12</sup>")).toBe(true);
     for (const bad of ["<b>x</b>", "<i>x", "x</i>", "<i>s<sub>i</i></sub>", "<i class='a'>x</i>", "a < b"]) expect(wellFormed(bad)).toBe(false);
+  });
+  it("has sums that come out", () => {
+    expect(Object.entries(plain).flatMap(([key, { note }]) => blocksOf(note).flatMap((b) => (b.kind === "sums" ? b.lines : [])).flatMap(wrongIn).map((w) => `${key} ${w}`))).toEqual([]);
+  });
+  it("finds a sum that does not come out", () => {
+    for (const good of ["44 + 9 = 53 prompts", "log(23.4% / 8.6%) = 1.00 nat", "(1.00 + 2.13) / 2 = 1.56", "e<sup>1.516</sup> = 4.55 times", "42 / 96 = 43.8%", "44 − 46 = −2"]) expect(wrongIn(good)).toEqual([]);
+    for (const bad of ["44 + 9 = 54", "log(23.4% / 8.6%) = 1.10", "42 / 96 = 42.8%", "a + b = 3"]) expect(wrongIn(bad)).not.toEqual([]);
+  });
+  it("opens with a short statement, and keeps its paragraphs, rows and sentences short", () => {
+    expect(Object.entries(plain).flatMap(([key, { note }]) => heavyIn(note).map((w) => `${key} ${w}`))).toEqual([]);
   });
   it("says “the study”, never “we”", () => {
     expect(Object.entries(plain).filter(([, { note }]) => /\b(?:we|our|ours|us|ourselves)\b/i.test(note)).map(([key]) => key)).toEqual([]);

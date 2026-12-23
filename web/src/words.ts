@@ -12,12 +12,12 @@ export type FigureId = (typeof FIGURES)[number];
 
 /** Each figure's name, and the sections of the paper it belongs to. */
 export const FIGURE: Record<FigureId, { name: string; section: string }> = {
-  prompt: { name: "One prompt", section: "1" },
-  groups: { name: "Twenty groups of heads", section: "5" },
-  heads: { name: "The eight selected heads", section: "3" },
+  prompt: { name: "Answer probabilities", section: "1" },
+  groups: { name: "Margin and accuracy", section: "5" },
+  heads: { name: "Selected heads", section: "3" },
   swap: { name: "Matched and swapped targets", section: "2, 7" },
-  scale: { name: "Multiplying the scores", section: "2, 5" },
-  bets: { name: "Bets on food", section: "6, 7" },
+  scale: { name: "Temperature scaling", section: "2, 5" },
+  bets: { name: "Betting task", section: "6, 7" },
 };
 
 export const MODEL = { original: "Qwen3-4B", rerun: "Qwen3-4B", new4b: "Qwen3-4B", new17b: "Qwen3-1.7B" } as const;

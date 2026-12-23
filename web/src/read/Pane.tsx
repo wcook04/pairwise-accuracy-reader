@@ -10,6 +10,7 @@ import { FIGURE } from "../words";
 import { useEdges } from "./edges";
 import type { Beside } from "./figures";
 import { GraphTab } from "./GraphTab";
+import { blocksOf } from "./note";
 import { hasGraph, passageName, type Note, type Place, type Text } from "./text";
 
 const TABS: { id: Tab; name: string }[] = [{ id: "figure", name: "Explanation" }, { id: "graph", name: "Graph" }];
@@ -18,11 +19,18 @@ const TABS: { id: Tab; name: string }[] = [{ id: "figure", name: "Explanation" }
 const SYMBOL = /&lt;(\/?)(sub|sup|i)&gt;/g;
 
 function Explanation({ note, terms }: { note: Note; terms: Term[] }) {
-  const parts = useMemo(() => {
+  const blocks = useMemo(() => {
     const own = terms.filter((t) => note.terms?.includes(t.id)), marker = markerOf(own), seen = new Set<string>();
-    return note.note.trim().split(/\n\s*\n/).map((p) => mark(escape(p), marker, seen).replace(SYMBOL, "<$1$2>"));
+    const html = (s: string) => ({ __html: mark(escape(s), marker, seen).replace(SYMBOL, "<$1$2>") }), plain = (s: string) => ({ __html: escape(s).replace(SYMBOL, "<$1$2>") });
+    return blocksOf(note.note).map((b) => b.kind === "text" ? { kind: b.kind, html: html(b.text) } : b.kind === "sums" ? { kind: b.kind, lines: b.lines.map(plain) } : { kind: b.kind, rows: b.rows.map((r) => ({ name: plain(r.name), says: html(r.says) })) });
   }, [note, terms]);
-  return <section className="says" aria-label="Explanation">{parts.map((html, i) => <p key={i} dangerouslySetInnerHTML={{ __html: html }} />)}</section>;
+  return (
+    <section className="says" aria-label="Explanation">{blocks.map((b, i) =>
+      b.kind === "text" ? <p key={i} className={i ? undefined : "says__lead"} dangerouslySetInnerHTML={b.html} />
+        : b.kind === "sums" ? <ul key={i} className="says__sums">{b.lines.map((l, j) => <li key={j} dangerouslySetInnerHTML={l} />)}</ul>
+        : <dl key={i} className="says__rows">{b.rows.map((r, j) => <div key={j}><dt dangerouslySetInnerHTML={r.name} /><dd dangerouslySetInnerHTML={r.says} /></div>)}</dl>)}
+    </section>
+  );
 }
 
 /** Where no figure covers the passage: the terms it needs, each with its definition. */

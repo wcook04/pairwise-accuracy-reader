@@ -54,10 +54,10 @@ export function Tiles({ c, onPress, onFlips }: { c: Chosen; onPress(i: number): 
         <button type="button" className="control" disabled={same(none)} onClick={() => onFlips(none)}>Match all</button>
         <button type="button" className="control" disabled={same(all)} onClick={() => onFlips(all)}>Swap all</button>
         <button type="button" className="control" disabled={total === best} onClick={() => onFlips(most)}>Largest total</button>
-        <button type="button" className="control" onClick={() => onFlips(flips.map(() => Math.random() < 0.5))}>Toss a coin for each pair</button>
+        <button type="button" className="control" onClick={() => onFlips(flips.map(() => Math.random() < 0.5))}>Swap at random</button>
       </div>
       <p className="sw-why">{why}</p>
-      <p>Swapping every pair that gains from it finds the largest total that any choice of swaps can give. A coin toss ignores which target belongs to which prompt. The paper compares the matched count with the average over all tosses, to measure how much of it depends on the pairing.</p>
+      <p>Swapping every pair that gains from it finds the largest total that any choice of swaps can give. Random assignment swaps each pair with probability one half. The paper compares the matched count with the expected count under random assignment, to measure how much of it depends on the pairing.</p>
     </div>
   );
 }

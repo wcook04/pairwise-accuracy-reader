@@ -182,10 +182,10 @@ export function Scaling({ film, groups }: { film: Overview["cases"]["film"]; gro
   const ratio = (p: readonly number[]) => fmt(p[film.names.indexOf(film.target)] / p[film.names.indexOf(film.rival)], 1), most = Math.max(...controls.map((c) => c.scaled));
   const beats: Beat[] = [
     { says: `Here is the ${film.target} round again, in the unchanged model. ${film.target} is ${ratio(film.before)} times as probable as its rival, ${film.rival}.`, ms: 5600 },
-    { says: "Now square every probability, and scale them to add up to 100% again. The gaps between the words grow, and the order stays the same.", ms: 6000 },
+    { says: "Now square every probability, and scale them to add up to 100% again. The probabilities are now further apart, and their order is the same.", ms: 6000 },
     { says: `${film.target} is now ${ratio(after)} times as probable as its rival.`, ms: 4200 },
-    { says: `But ${guess} is still at the top, so the guess is still ${guess}. The secret word moved away from its rival, and the guess did not improve.`, ms: 6400 },
-    { says: "The study allowed for this. It evened out the probabilities of each version of the model until they fitted the correct answers best. The picked eight still put the secret word furthest ahead of its rival.", ms: 0 },
+    { says: `But ${guess} is still at the top, so the guess is still ${guess}. The ratio to the rival is larger, and the guess is the same.`, ms: 6400 },
+    { says: "The study allowed for this. It evened out the probabilities of each version of the model until they fitted the correct answers best. After that, the picked eight still gave the largest increase in how many times as probable the secret word is as its rival.", ms: 0 },
   ];
   return (
     <Scene kind="scaling" beats={beats}>{(beat) => <>
@@ -243,7 +243,7 @@ export function Betting({ bets }: { bets: Overview["bets"] }) {
 export function Advice({ rounds, changed }: { rounds: Overview["rounds"]; changed: Overview["changed"] }) {
   const { hits, wins, small } = rounds, [TOP, FIXED, BROKEN, SMALL] = [1, 2, 3, 4];
   const beats: Beat[] = [
-    { says: `The doubling moved the secret word further ahead of its rival. But it was above its rival in ${count(wins.before)} of the 96 rounds before, and in ${count(wins.after)} after. That count alone shows no change.`, ms: 7200 },
+    { says: `The doubling made the secret word more probable compared with its rival, on average. But it was above its rival in ${count(wins.before)} of the 96 rounds before, and in ${count(wins.after)} after. That count alone shows no change.`, ms: 7200 },
     { says: `The paper recommends that a report also says how often the guess is correct. That is ${count(hits.before)} before, and ${count(hits.after)} after.`, ms: 6000 },
     { says: `It should say how many guesses the change made correct. Here there are ${changed.corrected}.`, ms: 4600 },
     { says: `It should also say how many guesses the change made wrong. Here there are ${changed.errors}.`, ms: 4600 },

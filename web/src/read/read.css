@@ -130,6 +130,15 @@ html[data-keys] .psg:focus-visible::before { outline: var(--focus-ring); outline
 .says + * { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
 .says dl { margin: 0; display: grid; gap: 0.8rem; }
 .says dt { font-weight: 600; }
+.says__lead { font: 500 1.1875rem/1.42 var(--font-serif); text-wrap: pretty; }
+.says > * + * { margin-top: 0.8em !important; }
+/* The names share one column, as wide as the longest of them needs, up to 8.5rem. */
+.says .says__rows { grid-template-columns: fit-content(8.5rem) minmax(0, 1fr); gap: 0 1rem; border-top: 1px solid var(--rule); }
+.says__rows > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; padding: 0.42rem 0; border-bottom: 1px solid var(--rule); line-height: 1.42; }
+.says__rows dt { overflow-wrap: anywhere; hyphens: auto; }
+.says__sums { display: grid; gap: 0.3rem; margin: 0; padding: 0.6rem 0.9rem; border-radius: var(--radius-m); background: var(--ground); list-style: none; font-variant-numeric: tabular-nums; }
+.says__sums li { padding-left: 1.2em; text-indent: -1.2em; }
+
 .says dd { margin: 0; max-width: 50em; }
 .cited { margin: 0.2rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; }
 
