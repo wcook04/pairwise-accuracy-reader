@@ -9,6 +9,11 @@ export const FOODS = [["Pizza", 54, 4], ["Cake", 18, 7], ["Fish", 2, 4]] as cons
 /** What a guess earns on average: its share of the tickets times its prize, plus the rest times the payment for a wrong guess. */
 export const earns = (tickets: number, prize: number, wrong: number) => (tickets * prize + (100 - tickets) * wrong) / 100;
 export const SQUARE = "B2";
+/** The code card: eight rows for the blue die, six columns for the yellow one, and in each place a square of the card of words. */
+export const CODES = [
+  ["D4", "B2", "C2", "A3", "C1", "B3"], ["A2", "A4", "D3", "A1", "C3", "D1"], ["C3", "D3", "A2", "B1", "A3", "C4"], ["B3", "D2", "B1", "D4", "A4", "A1"],
+  ["D2", "A2", "C2", "A3", "B3", "B1"], ["A1", "B4", "A4", "B2", "C3", "C2"], ["D3", "B4", "C1", "D4", "C1", "C4"], ["B4", "C4", "B2", "D2", "D1", "D1"],
+] as const;
 
 export const squareOf = (at: number): string => `${COLUMNS[at % 4]}${Math.floor(at / 4) + 1}`;
 

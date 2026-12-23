@@ -1,13 +1,14 @@
-// The study explained in order, for a reader who knows nothing about it: eight steps, each acted out by the same players with
+// The study explained in order, for a reader who knows nothing about it: nine steps, each acted out by the same players with
 // the same card of words, one sentence at a time. The numbers come from scripts/overview.ts.
 import { use, type ReactNode } from "react";
 import type { Overview as Numbers } from "../../scripts/overview";
+import { fmt } from "../chart";
 import { toFigure, toPassage } from "../router";
 import { load } from "../study/load";
 import { FIGURE, PAPER, type FigureId } from "../words";
 import { promptText, RULES } from "./game";
 import { Round } from "./Round";
-import { Advice, Betting, Changing, Marking, Scaling, UsesClue, Which } from "./scenes";
+import { Advice, Betting, Changing, Many, Marking, Scaling, UsesClue, Which } from "./scenes";
 import "./overview.css";
 
 function Step({ n, title, figure, passage, scene, children }: { n: number; title: string; figure?: FigureId; passage?: string; scene: ReactNode; children?: ReactNode }) {
@@ -30,24 +31,27 @@ export function Overview() {
     <div className="over">
       <header className="over__top">
         <h1>{PAPER}</h1>
-        <p>In this paper from December 2026, Will Cook changed a language model and tested it on a guessing game. This page explains the study in eight short steps.</p>
+        <p>In this paper from December 2026, Will Cook changed a language model and tested it on a guessing game. This page explains the study in nine short steps.</p>
       </header>
       <Step n={1} title="The game" scene={<Round data={o.round[0]} />}>
-        <p className="step__note">The clues were written for the study, which uses only the guess. In the full game the Chameleon also gives a clue, and the players vote on who the Chameleon is. <a href={RULES}>Rules from the publisher (PDF)</a></p>
+        <p className="step__note">Any player can be the Chameleon, and three to eight people can play. In the full game the Chameleon also has to say a clue, and the players then vote on who the Chameleon is. The study uses only the model’s guess, and its clues were written for the study. <a href={RULES}>Rules from the publisher (PDF)</a></p>
       </Step>
-      <Step n={2} title="Two ways to mark the guess" figure="prompt" passage="2.2" scene={<Marking round={o.round} />}>
+      <Step n={2} title="Two ways to mark the guess" figure="prompt" passage="2.2" scene={<Marking round={o.round} film={o.cases.film} />}>
         <details className="asked-text"><summary>Show the text given to the model (the prompt)</summary><pre>{promptText(o.round[0].names, o.round[0].clues)}</pre></details>
       </Step>
-      <Step n={3} title="Changing the model" figure="groups" passage="5.2" scene={<Changing rounds={o.rounds} groups={o.groups} />}>
-        <p className="step__note">A nat is the unit of the margin. At a margin of 1 nat the secret word is about 2.7 times as probable as its rival.</p>
+      <Step n={3} title="Changing the model" figure="prompt" passage="2.2" scene={<Changing cases={o.cases} looks={o.looks} />} />
+      <Step n={4} title="The same change in 96 rounds" figure="groups" passage="5.2" scene={<Many cases={o.cases} rounds={o.rounds} groups={o.groups} />}>
+        <p className="step__note">“In a typical round” is the geometric mean of the 96 rounds. The paper gives its natural logarithm, called the pairwise margin: {fmt(o.groups.unedited.D)} nats before and {fmt(o.groups.points[0].D)} after.</p>
       </Step>
-      <Step n={4} title="Which of the eight heads raise the margin" figure="heads" passage="3.2" scene={<Which heads={o.heads} rounds={o.rounds} />} />
-      <Step n={5} title="Checking that the model uses the clue" figure="swap" passage="2.3" scene={<UsesClue round={o.round} guesses={o.guesses} swap={o.swap} />} />
-      <Step n={6} title="A margin can grow without changing any guess" figure="scale" passage="5.1" scene={<Scaling round={o.round} groups={o.groups} />}>
-        <p className="step__note">Temperature scaling multiplies the scores of each version of the model by the number that best fits them to the correct answers.</p>
+      <Step n={5} title="Which of the eight heads do it" figure="heads" passage="3.2" scene={<Which heads={o.heads} />}>
+        <p className="step__note">In the 96 new rounds, doubling all eight made the secret word {fmt(Math.exp(o.groups.points[0].D - o.groups.unedited.D), 1)} times as probable as before, compared with its rival. In the first {o.first.prompts} rounds it also gave more correct guesses: {o.first.after}, up from {o.first.before}. In the new rounds it did not.</p>
       </Step>
-      <Step n={7} title="A second test: bets" figure="bets" passage="6.2" scene={<Betting bets={o.bets} />} />
-      <Step n={8} title="What the paper recommends" passage="7.7" scene={<Advice rounds={o.rounds} changed={o.changed} groups={o.groups} />} />
+      <Step n={6} title="Does the model use the clue" figure="swap" passage="2.3" scene={<UsesClue round={o.round} swap={o.swap} />} />
+      <Step n={7} title="Further ahead of the rival, with the same guess" figure="scale" passage="5.1" scene={<Scaling film={o.cases.film} groups={o.groups} />}>
+        <p className="step__note">The method that evens out the probabilities is called temperature scaling.</p>
+      </Step>
+      <Step n={8} title="A second test: bets" figure="bets" passage="6.2" scene={<Betting bets={o.bets} />} />
+      <Step n={9} title="What the paper recommends" passage="7.7" scene={<Advice rounds={o.rounds} changed={o.changed} />} />
     </div>
   );
 }

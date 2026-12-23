@@ -14,7 +14,7 @@ Markets terminal: one lead chart to a page, a “?” that explains it, and char
 
 | Page | Address | What is on it |
 | --- | --- | --- |
-| Overview | `#/` | The study explained in eight short steps for a reader who knows nothing about it. Every step is acted out by the same four players, one of them the model, with the same card of words, one sentence at a time (`overview/Scene.tsx` plays the beats, `Round.tsx` is the game, `scenes.tsx` the other seven). Each links to its figure and its section |
+| Overview | `#/` | The study explained in nine short steps for a reader who knows nothing about it. Every step is acted out by the same four players, one of them the model, with the same card of words, one sentence at a time (`overview/Scene.tsx` plays the beats, `Round.tsx` is the game, `scenes.tsx` the other eight). Each beat shows one thing. The same two rounds return throughout: Toy Story, which doubling corrects, and Carbon, which it makes wrong). Each links to its figure and its section |
 | Figures | `#/figure/<id>?…` | One figure in full. What is chosen in it is in the address |
 | Paper, Supplement | `#/paper/<passage>` | The text, one passage lit, and beside it the live figure for that passage |
 | Glossary | `#/glossary` | The paper’s terms |

@@ -1,24 +1,55 @@
-// The pieces the scenes share: the model's 1,152 heads, a square for each round, bars, and the line that shows a margin.
+// The pieces the scenes share: the model's 1,152 heads, words in order of probability, a square for each round, and bars.
 import type { CSSProperties, ReactNode } from "react";
-import { fmt } from "../chart";
+import { percent } from "../chart";
 
 const LAYERS = 36, EACH = 32, at = (layer: number, head: number) => [22 + layer * 10, 18 + head * 6.3] as const;
+const spot = (name: string) => at(...(name.split(".").map(Number) as [number, number]));
 const DOTS = Array.from({ length: LAYERS * EACH }, (_, i) => `M${at(Math.floor(i / EACH), i % EACH).join(" ")}h0`).join("");
+/** What goes in: the three clues, and the card of words. The shares are the attention that a head gives to each. */
+export interface Inputs { clues: readonly string[]; from?: { head: string; shares: readonly number[] } }
 /** The model with its attention heads drawn inside its own head: one column of dots for each layer. A head is named layer.number. */
-export const Brain = ({ caption, picked, on = [], off = [], sweep }: { caption: ReactNode; picked: readonly string[]; on?: readonly string[]; off?: readonly string[]; sweep?: boolean }) => (
-  <figure className="brain">
-    <figcaption>{caption}</figcaption>
-    <div><svg viewBox="0 0 394 334" aria-hidden="true">
-      <path className="brain__limb" d="M197 258 V272 M170 283 Q160 296 156 318 M224 283 Q234 296 238 318" />
-      <path className="brain__skin" d="M168 332 L166 286 Q166 274 197 273 Q228 274 228 286 L226 332" />
-      <rect className="brain__skin" x="2" y="2" width="390" height="256" rx="26" />
-      {sweep && <rect className="brain__sweep" x="12" y="12" width="26" height="208" rx="6" />}
-      <circle className="brain__eye" cx="172" cy="238" r="5" /><circle className="brain__eye" cx="222" cy="238" r="5" />
-      <path className="brain__dots" d={DOTS} />
-      {picked.map((h) => { const [x, y] = at(...(h.split(".").map(Number) as [number, number])); return <circle key={h} className="brain__head" data-on={on.includes(h) || undefined} data-off={off.includes(h) || undefined} cx={x} cy={y} r="4.2" />; })}
-    </svg></div>
-  </figure>
-);
+export const Brain = ({ caption, picked, on = [], off = [], sweep, dots = true, inputs, note }: { caption: ReactNode; picked: readonly string[]; on?: readonly string[]; off?: readonly string[]; sweep?: unknown; dots?: boolean; inputs?: Inputs; note?: string }) => {
+  const from = inputs?.from, end = from && spot(from.head);
+  return (
+    <figure className="brain" data-inputs={inputs ? "" : undefined}>
+      <figcaption>{caption}</figcaption>
+      <div><svg viewBox={inputs ? "-142 0 536 334" : "0 0 394 334"} aria-hidden="true">
+        <path className="brain__limb" d="M197 258 V272 M170 283 Q160 296 156 318 M224 283 Q234 296 238 318" />
+        <path className="brain__skin" d="M168 332 L166 286 Q166 274 197 273 Q228 274 228 286 L226 332" />
+        <rect className="brain__skin" x="2" y="2" width="390" height="256" rx="26" />
+        {sweep !== undefined && <rect key={String(sweep)} className="brain__sweep" x="12" y="12" width="26" height="208" rx="6" />}
+        <circle className="brain__eye" cx="172" cy="238" r="5" /><circle className="brain__eye" cx="222" cy="238" r="5" />
+        <path className="brain__dots" data-shown={dots || undefined} d={DOTS} />
+        {inputs && [...inputs.clues, "16 words"].map((word, i) => {
+          const y = 34 + i * 48 + (i === 3 ? 18 : 0), share = from?.shares[i];
+          return <g key={i} className="brain__input">
+            {end && share !== undefined ? <path className="brain__look" d={`M-34 ${y} C60 ${y} ${end[0] - 90} ${end[1]} ${end[0]} ${end[1]}`} strokeWidth={Math.max(1.5, 26 * share)} /> : <path className="brain__wire" d={`M-34 ${y} H2`} />}
+            <rect x="-140" y={y - 18} width="106" height="36" rx="8" data-card={i === 3 || undefined} /><text key={word} x="-87" y={y + 7}>{word}</text>
+          </g>;
+        })}
+        {picked.map((h) => { const [x, y] = spot(h); return <circle key={h} className="brain__head" data-on={on.includes(h) || undefined} data-off={off.includes(h) || undefined} cx={x} cy={y} r="4.2" />; })}
+      </svg></div>
+      {inputs && <p className="brain__note">{note}</p>}
+    </figure>
+  );
+};
+
+/** Words in order of their probability, the most probable at the top. A word that overtakes another moves past it. */
+export function Chances({ title, names, p, is = {}, only, label = [] }: { title: ReactNode; names: readonly string[]; p: readonly number[]; is?: Record<string, "target" | "rival" | "third">; only?: readonly string[]; label?: readonly string[] }) {
+  const order = [...names.keys()].sort((a, b) => p[b] - p[a]);
+  return (
+    <figure className="chances">
+      <figcaption><span>{title}</span></figcaption>
+      <ol style={{ "--n": names.length } as CSSProperties}>{names.map((name, i) => (
+        <li key={name} data-is={is[name]} data-out={(only && !only.includes(name)) || undefined} style={{ "--rank": order.indexOf(i), "--p": p[i] } as CSSProperties}>
+          <span>{name}{label.includes(name) && <small>{is[name] === "rival" ? "the rival" : "secret word"}</small>}</span><i><b>{p[i] < 0.01 ? "<1%" : percent(p[i], 0)}</b></i>
+        </li>
+      ))}</ol>
+    </figure>
+  );
+}
+/** How a guess is marked. */
+export const Mark = ({ name, right }: { name: ReactNode; right: boolean }) => <p className="mark" data-right={right || undefined}><span>{name}</span><b>{right ? "✓ correct" : "✗ wrong"}</b></p>;
 
 /** One square for each round, filled where it counts. With `was`, the rounds that changed carry a plus or a minus. */
 export function Squares({ title, now, was, total, say, show }: { title: ReactNode; now: string; was?: string; total?: ReactNode; say: string; show?: "gained" | "lost" }) {
@@ -42,11 +73,3 @@ export const Bars = ({ title, rows, max }: { title: ReactNode; rows: readonly Ba
   </figure>
 );
 
-/** How far the secret word is ahead of its rival. */
-export const Ahead = ({ title, x, max }: { title: ReactNode; x: number; max: number }) => (
-  <figure className="ahead" style={{ "--x": x / max } as CSSProperties}>
-    <figcaption>{title}</figcaption>
-    <div role="img" aria-label={`The secret word is ${fmt(x)} nats ahead of its rival`}><b data-is="rival">Rival</b><i><span>{fmt(x)} nats</span></i><b data-is="target">Secret word</b></div>
-    <ol aria-hidden="true">{Array.from({ length: max + 1 }, (_, i) => <li key={i} style={{ "--at": i / max } as CSSProperties}>{i}</li>)}</ol>
-  </figure>
-);

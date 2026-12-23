@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import type { Overview } from "../../scripts/overview";
-import { earns, FOODS, SQUARE, squareOf } from "./game";
+import { CODES, earns, FOODS, ROLL, SQUARE, squareOf } from "./game";
 import { groupsOf, rowsOf, winsOf, hitsOf, heldOut, type Run } from "../study/score";
 
 const read = <T,>(file: string): T => JSON.parse(readFileSync(new URL(`../../public/data/${file}`, import.meta.url), "utf8")) as T;
@@ -46,7 +46,22 @@ test("the squares: one for each round, and their counts", () => {
   expect([...hits.after].filter((c, i) => c > hits.before[i])).toHaveLength(5);
   expect([...hits.after].filter((c, i) => c < hits.before[i])).toHaveLength(7);
 });
-test("the model's guesses for the pair, before and after", () => { expect(o.guesses).toEqual([["Titanic", "Finding Nemo"], ["Toy Story", "Finding Nemo"]]); });
+const top = (names: string[], p: number[]) => names[p.indexOf(Math.max(...p))];
+test("the code card: the roll gives the square, and each of the sixteen squares stands on it three times", () => {
+  expect(CODES[ROLL[1] - 1][ROLL[0] - 1]).toBe(SQUARE);
+  const seen = new Map<string, number>(); for (const c of CODES.flat()) seen.set(c, (seen.get(c) ?? 0) + 1);
+  expect([seen.size, ...new Set(seen.values())]).toEqual([16, 3]);
+});
+test("doubling corrects the film round and makes the element round wrong, where the secret word still moves away from its rival", () => {
+  const { film, element } = o.cases;
+  expect([top(film.names, film.before), top(film.names, film.after), film.target, film.rival]).toEqual(["Titanic", "Toy Story", "Toy Story", "Finding Nemo"]);
+  expect([top(element.names, element.before), top(element.names, element.after), element.target, element.rival]).toEqual(["Carbon", "Oxygen", "Carbon", "Silicon"]);
+  const ratio = (c: typeof film, p: number[]) => p[c.names.indexOf(c.target)] / p[c.names.indexOf(c.rival)];
+  for (const c of [film, element]) { expect(ratio(c, c.after)).toBeGreaterThan(ratio(c, c.before)); expect(c.names).toHaveLength(6); }
+  expect([...film.names].sort((a, b) => film.before[film.names.indexOf(b)] - film.before[film.names.indexOf(a)])[1]).toBe("Toy Story");
+});
+test("one head looks mostly at the clues and the other mostly at the sixteen words", () => { const { clues, words } = o.looks; expect(clues.changed + clues.fixed).toBeGreaterThan(0.5); expect(words.words).toBeGreaterThan(0.8); });
+test("in a typical round the secret word goes from 59 to 268 times as probable as its rival", () => { expect([o.groups.unedited.D, selected.D].map((d) => Math.round(Math.exp(d)))).toEqual([59, 268]); });
 test("the best guess differs between the two payments of every pair", () => { for (const p of read<{ pairs: { optimal: string[] }[] }>("bets.json").pairs) expect(p.optimal[0]).not.toBe(p.optimal[1]); });
 test("the average payments: the best food for each payment is the best guess of the example", () => {
   expect([0, 3].map((w) => [...FOODS].sort((a, b) => earns(b[1], b[2], w) - earns(a[1], a[2], w))[0][0])).toEqual(o.bets.example.best);
