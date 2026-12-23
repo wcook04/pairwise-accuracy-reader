@@ -1,0 +1,46 @@
+{
+ "paper": "https://github.com/wcook04/pairwise-accuracy",
+ "commit": "4437c0b493e91f897b7083c4383f759044ad0a11",
+ "files": [
+  {
+   "file": "run-original.json",
+   "bytes": 62318,
+   "sha256": "289e948e8ece017edf830c0a7b11e3323cbce8006cac23b463713774f2f38254"
+  },
+  {
+   "file": "run-rerun.json",
+   "bytes": 588223,
+   "sha256": "d33fb7f2b5711cff21ebc1aa445813fe7aa1822a90f48b55c0613826093266af"
+  },
+  {
+   "file": "run-new4b.json",
+   "bytes": 657121,
+   "sha256": "a8aba3266cbc95a8cc34236704e9a5636be58f8bce10973823545f50243a6e8f"
+  },
+  {
+   "file": "run-new17b.json",
+   "bytes": 586369,
+   "sha256": "449f60e7cf5d8d7bcfb7a3377f3d73661e15550563402b80572997082e77c5c8"
+  },
+  {
+   "file": "heads.json",
+   "bytes": 12328,
+   "sha256": "58f851d85349451ad698cfbcd7aa7511f7663532f6b8e703a488121336ba1d9f"
+  },
+  {
+   "file": "bets.json",
+   "bytes": 118993,
+   "sha256": "f082a5145b18e189e15739c5422261b66b9fb5564c417118f1b49be7f4f2c47f"
+  },
+  {
+   "file": "boards.json",
+   "bytes": 298480,
+   "sha256": "d6a51f4af177814c9c5fedbf4b8266b0a814aab12df2b77ce710ee536d665196"
+  },
+  {
+   "file": "clue-replies.json",
+   "bytes": 14230,
+   "sha256": "c72b767ddaaf83af5f219cf5c63987001d7c9ff28b2bfa60c02da9b1f960a5ea"
+  }
+ ]
+}

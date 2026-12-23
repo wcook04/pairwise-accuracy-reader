@@ -1,0 +1,683 @@
+{
+ "main": "main",
+ "claims": [
+  {
+   "id": "question",
+   "name": "Pairwise margin and top-1 accuracy",
+   "says": "The study asks whether a change to a language model that raises the score of the correct answer over one wrong answer, the rival, also raises top-1 accuracy. Top-1 accuracy is how often the model’s first choice out of sixteen answers is correct.",
+   "passages": [
+    "1.4",
+    "abstract",
+    "2.2"
+   ],
+   "figure": "prompt"
+  },
+  {
+   "id": "titanic",
+   "name": "Toy Story prompt: Titanic chosen",
+   "says": "The model was asked which film fits the clues cowboy, pixar, rescue. It scored the correct answer, Toy Story, above Finding Nemo, and scored Titanic above both. So its answer was Titanic, which is wrong.",
+   "passages": [
+    "1.1",
+    "1.2"
+   ],
+   "figure": "prompt"
+  },
+  {
+   "id": "fixes",
+   "name": "First 48 prompts: 38 correct",
+   "says": "The study doubled the output of eight attention heads, which are small components of the model, on 48 prompts. Correct first choices rose from 33 to 38. The correct answer scored above its rival on 43 prompts before and after.",
+   "passages": [
+    "1.2",
+    "2.8",
+    "2.6"
+   ],
+   "figure": "prompt"
+  },
+  {
+   "id": "third",
+   "name": "The margin compares two answers",
+   "says": "The pairwise margin is the score of the correct answer minus the score of its rival. The scores of the other fourteen answers do not enter it, so a change in the score of Titanic alone can change the model’s answer and leave the margin the same.",
+   "passages": [
+    "2.7",
+    "2.2"
+   ],
+   "figure": "prompt"
+  },
+  {
+   "id": "repeat",
+   "name": "Same answer to both prompts",
+   "says": "Two paired prompts differ by one clue and have different correct answers. A model that answers Finding Nemo to both gets one right. If the two correct answers are swapped before marking, it still gets one right.",
+   "passages": [
+    "2.3",
+    "2.4",
+    "2.1"
+   ],
+   "figure": "swap"
+  },
+  {
+   "id": "three",
+   "name": "Random assignment keeps three hits",
+   "says": "On the first 48 prompts, doubling the output of eight attention heads gave five more correct answers. If a coin toss decided, for each pair of prompts, whether to swap the two correct answers before marking, three of the five would be expected to remain.",
+   "passages": [
+    "2.6",
+    "2.5",
+    "2.8"
+   ],
+   "figure": "swap"
+  },
+  {
+   "id": "chosen",
+   "name": "How eight heads were selected",
+   "says": "An attention head is a small component of the model. On a separate task, using a code card to turn a word into a letter, the study copied the output of each of 42 heads from one prompt into another and measured the change. It selected the eight heads with the largest effect.",
+   "passages": [
+    "3.1",
+    "S1.1"
+   ],
+   "figure": "heads"
+  },
+  {
+   "id": "stand",
+   "name": "Selected group against first controls",
+   "says": "The pairwise margin is how much higher the model scores the correct answer than the rival. On the first prompts, doubling the output of the eight selected attention heads raised it by 3.072 nats. Doubling any of the 19 control groups, picked for comparison, raised it by 0.809 nats at most.",
+   "passages": [
+    "S2.3",
+    "S2.1"
+   ],
+   "figure": "heads"
+  },
+  {
+   "id": "four",
+   "name": "Effect of four earlier heads",
+   "says": "The pairwise margin is how much higher the model scores the correct answer than the rival. Doubling the output of only the four earlier attention heads of the selected eight gave 92.5% of the increase in margin from doubling all eight. Doubling only the four later heads raised it by 0.065 nats.",
+   "passages": [
+    "3.2",
+    "3.4"
+   ],
+   "figure": "heads"
+  },
+  {
+   "id": "respond",
+   "name": "Patching the four later heads",
+   "says": "The study doubled the output of the four earlier attention heads in one run, then copied the outputs of the four later heads from that run into an unedited run. This is activation patching. It raised the pairwise margin by 0.519 nats. The reverse copy lowered it by 0.517 nats.",
+   "passages": [
+    "3.5",
+    "3.3"
+   ],
+   "figure": "heads"
+  },
+  {
+   "id": "new",
+   "name": "Test on 96 new prompts",
+   "says": "Attention heads are small components of a model. On 96 prompts with new answers and new sets of clues, the study doubled the output of the selected group of eight heads in each of two models. It separately doubled each of 19 control groups picked for comparison.",
+   "passages": [
+    "4.1",
+    "4.2",
+    "abstract"
+   ],
+   "figure": "groups"
+  },
+  {
+   "id": "lead",
+   "name": "Selected group: largest margin increase",
+   "says": "The pairwise margin is how much higher the model scores the correct answer than the rival. On the 96 new prompts, doubling the output of the eight selected attention heads of Qwen3-4B raised it by 1.516 nats. The best of the 19 control groups raised it by 0.303 nats.",
+   "passages": [
+    "4.3",
+    "4.4",
+    "4.2",
+    "4.1"
+   ],
+   "figure": "groups"
+  },
+  {
+   "id": "broken",
+   "name": "Five corrections, seven new errors",
+   "says": "The study doubled the output of the eight selected attention heads, small components of Qwen3-4B, on 96 new prompts. Five wrong answers became correct and seven correct answers became wrong, so correct answers fell from 46 to 44. The correct answer scored above its rival on 72 prompts before and after.",
+   "passages": [
+    "4.4",
+    "4.6"
+   ],
+   "figure": "groups"
+  },
+  {
+   "id": "main",
+   "name": "Largest margin, joint-thirteenth accuracy",
+   "says": "The study doubled the output of twenty groups of attention heads in Qwen3-4B, one group at a time. The selected group gave the largest pairwise margin, the correct answer’s score minus its rival’s. In top-1 accuracy, how often the first choice is correct, it tied for thirteenth.",
+   "passages": [
+    "5.3",
+    "5.2",
+    "abstract"
+   ],
+   "figure": "groups"
+  },
+  {
+   "id": "disagree",
+   "name": "Margin against accuracy, 190 comparisons",
+   "says": "The study compared twenty groups of attention heads in twos, after doubling the output of each. The group with the larger pairwise margin, the correct answer’s score minus its rival’s, gave fewer correct answers in 47 of 190 comparisons in Qwen3-4B, and in 25 of 190 in Qwen3-1.7B.",
+   "passages": [
+    "5.4",
+    "S6.3",
+    "abstract"
+   ],
+   "figure": "groups"
+  },
+  {
+   "id": "shared",
+   "name": "Comparisons share groups and prompts",
+   "says": "Each group of attention heads appears in many of the 190 comparisons, and every comparison uses the same prompts. Two control groups may also contain some of the same heads.",
+   "passages": [
+    "S1.4",
+    "5.4"
+   ],
+   "figure": "groups"
+  },
+  {
+   "id": "small",
+   "name": "Qwen3-1.7B: first on both",
+   "says": "In the smaller model, Qwen3-1.7B, doubling the output of the selected group of eight attention heads gave the largest pairwise margin and the most correct answers, 14 where the unedited model gave 10. All four extra correct answers came from one dice roll on the Sports board.",
+   "passages": [
+    "4.5",
+    "4.6",
+    "5.2"
+   ],
+   "figure": "groups"
+  },
+  {
+   "id": "omit",
+   "name": "Leaving out one board",
+   "says": "A board is a set of sixteen possible answers. The study left out each of the six new boards in turn. In Qwen3-1.7B the selected group of attention heads had the largest scaled margin all six times, and was alone in first place for correct answers only two times.",
+   "passages": [
+    "5.6",
+    "4.1",
+    "2.1"
+   ],
+   "figure": "groups"
+  },
+  {
+   "id": "double",
+   "name": "Doubling all sixteen scores",
+   "says": "If every one of the model’s sixteen scores is doubled, the pairwise margin, which is the correct answer’s score minus its rival’s, doubles too. The order of the answers stays the same, so no answer changes.",
+   "passages": [
+    "5.1",
+    "2.2"
+   ],
+   "figure": "scale"
+  },
+  {
+   "id": "scaled",
+   "name": "Margins after temperature scaling",
+   "says": "Temperature scaling multiplies all of a model’s scores by one number, chosen to fit its probabilities to the correct answers. After this step, doubling the output of the eight selected attention heads still gave the largest pairwise margin of the twenty groups in both models.",
+   "passages": [
+    "5.5",
+    "5.2",
+    "5.1",
+    "abstract"
+   ],
+   "figure": "scale"
+  },
+  {
+   "id": "letters",
+   "name": "Answers given as letters",
+   "says": "The study asked Qwen3-4B to answer with a letter, and doubled the output of the selected attention heads. This corrected 24 answers and made no new errors. Log loss, a penalty that is larger when the correct answer has a lower probability, rose from 4.458 to 5.014 nats.",
+   "passages": [
+    "S4.3",
+    "S4.1"
+   ],
+   "figure": "scale"
+  },
+  {
+   "id": "payout",
+   "name": "Bets with head 32.0 zeroed",
+   "says": "Qwen3-4B bets on one of sixteen foods. The study zeroed attention head 32.0, which means multiplying its output by zero. The number of bets with the highest expected payout rose from 41 to 63 out of 144, and the mean payout rose by 0.37042 per bet.",
+   "passages": [
+    "6.6",
+    "6.4",
+    "6.2"
+   ],
+   "figure": "bets"
+  },
+  {
+   "id": "test",
+   "name": "Bets under two payoff rules",
+   "says": "A payoff rule says what each bet pays. The study paired two rules that have different best bets and recorded the model’s bet under each. It then swapped the two bets and worked out the payout again.",
+   "passages": [
+    "6.1",
+    "6.3"
+   ],
+   "figure": "bets"
+  },
+  {
+   "id": "same",
+   "name": "Bets repeated in 61 pairs",
+   "says": "Each pair has the same foods under two payoff rules, and the best bet differs between them. With head 32.0 zeroed, the model made the same bet under both rules in 61 of 72 pairs.",
+   "passages": [
+    "6.5",
+    "6.4"
+   ],
+   "figure": "bets"
+  },
+  {
+   "id": "kept",
+   "name": "Payout after random swaps",
+   "says": "For each pair of payoff rules, suppose a coin toss decides whether the model’s two bets are swapped. Then 99.55% of the increase in payout from zeroing head 32.0 would be expected to remain.",
+   "passages": [
+    "7.4",
+    "6.6",
+    "6.4"
+   ],
+   "figure": "bets"
+  },
+  {
+   "id": "fish",
+   "name": "Fish bets: 45, then none",
+   "says": "Fish is never the bet with the highest expected payout. The model bet on it 45 times before head 32.0 was zeroed and never afterwards. If Fish is removed from the original ranking of the foods, the top food matches 141 of the 144 bets made afterwards.",
+   "passages": [
+    "7.5",
+    "6.3",
+    "6.4"
+   ],
+   "figure": "bets"
+  },
+  {
+   "id": "after",
+   "name": "Fish check chosen after errors",
+   "says": "The study checked whether removing Fish from the original ranking predicts the bets made with head 32.0 zeroed. The study chose this check after seeing the errors. The paper says that agreement alone cannot establish the mechanism.",
+   "passages": [
+    "S9.10",
+    "7.5",
+    "6.4"
+   ],
+   "figure": "bets"
+  },
+  {
+   "id": "best",
+   "name": "Best possible marking after swaps",
+   "says": "For each pair of prompts, the two correct answers may be swapped or left as they are, whichever gives more correct answers. With the best choice for every pair, Qwen3-4B gets 51 of 96 prompts right before the output of the selected attention heads is doubled and 45 after.",
+   "passages": [
+    "7.3",
+    "7.1",
+    "7.2"
+   ],
+   "figure": "swap"
+  },
+  {
+   "id": "scope",
+   "name": "Limit: two related models",
+   "says": "The study tested two models from one family, on prompts written by hand. The attention heads to change were selected in a different way in each model.",
+   "passages": [
+    "7.6"
+   ],
+   "figure": "groups"
+  },
+  {
+   "id": "advice",
+   "name": "Recommendation: report both measures",
+   "says": "When the goal is to improve a model’s answers, the paper recommends reporting top-1 accuracy, how often the first choice is correct, beside the pairwise margin. It also recommends counting corrected answers and new errors separately.",
+   "passages": [
+    "7.7"
+   ],
+   "figure": "groups"
+  }
+ ],
+ "links": [
+  {
+   "from": "main",
+   "to": "broken",
+   "word": "because",
+   "why": "The selected group lost seven correct answers and gained five. Twelve control groups ended with more correct answers than its 44.",
+   "by": "paper",
+   "at": "5.2"
+  },
+  {
+   "from": "question",
+   "to": "main",
+   "word": "but",
+   "why": "The group with the largest pairwise margin ranks joint thirteenth of twenty by top-1 accuracy, so a larger margin did not bring more correct answers here.",
+   "by": "paper",
+   "at": "abstract"
+  },
+  {
+   "from": "lead",
+   "to": "main",
+   "word": "but",
+   "why": "The selected group ranks first when groups are ordered by margin, and joint thirteenth when the same groups are ordered by correct answers.",
+   "by": "paper",
+   "at": "5.3"
+  },
+  {
+   "from": "disagree",
+   "to": "main",
+   "word": "for example",
+   "why": "The selected group has a larger margin than every control group, and 12 of those control groups give more correct answers.",
+   "by": "site",
+   "at": "5.2"
+  },
+  {
+   "from": "main",
+   "to": "small",
+   "word": "except",
+   "why": "This result is for Qwen3-4B. In Qwen3-1.7B the selected group ranks first on both measures.",
+   "by": "paper",
+   "at": "5.2"
+  },
+  {
+   "from": "main",
+   "to": "advice",
+   "word": "so",
+   "why": "Ranking the groups by margin alone would lead to choosing one that 12 control groups beat on correct answers.",
+   "by": "site",
+   "at": "1.4"
+  },
+  {
+   "from": "question",
+   "to": "titanic",
+   "word": "for example",
+   "why": "On this prompt the correct answer scores above its rival, and the model’s first choice is still wrong.",
+   "by": "site",
+   "at": "1.1"
+  },
+  {
+   "from": "titanic",
+   "to": "third",
+   "word": "because",
+   "why": "The margin compares only Toy Story with Finding Nemo. The score of Titanic, which the model chose, does not enter it.",
+   "by": "paper",
+   "at": "2.7"
+  },
+  {
+   "from": "fixes",
+   "to": "titanic",
+   "word": "for example",
+   "why": "This prompt is one of the five corrections. Doubling the eight heads moved Toy Story from second place to first.",
+   "by": "paper",
+   "at": "1.2"
+  },
+  {
+   "from": "fixes",
+   "to": "third",
+   "word": "because",
+   "why": "All five corrected answers already scored above their rivals. The answer that had been chosen was some other one, which the margin does not include.",
+   "by": "site",
+   "at": "1.2"
+  },
+  {
+   "from": "fixes",
+   "to": "broken",
+   "word": "but",
+   "why": "The same eight heads were doubled on new prompts, and there the number of correct answers fell by two.",
+   "by": "site",
+   "at": "4.6"
+  },
+  {
+   "from": "fixes",
+   "to": "three",
+   "word": "but",
+   "why": "Three of the five extra correct answers would be expected even with randomly swapped targets. Two come from matching answers to their own prompts.",
+   "by": "paper",
+   "at": "2.6"
+  },
+  {
+   "from": "fixes",
+   "to": "letters",
+   "word": "but",
+   "why": "With film and food names as answers, log loss fell as accuracy rose. With letters as answers, log loss rose as accuracy rose.",
+   "by": "site",
+   "at": "S4.3"
+  },
+  {
+   "from": "three",
+   "to": "repeat",
+   "word": "because",
+   "why": "If the model gives one answer to both prompts of a pair, exactly one is correct with or without the swap, so swapping does not lower the count.",
+   "by": "site",
+   "at": "2.3"
+  },
+  {
+   "from": "three",
+   "to": "best",
+   "word": "but",
+   "why": "On the first prompts, part of the gain remains after swapping. On the new prompts, even the best swaps give fewer correct answers after doubling than before.",
+   "by": "site",
+   "at": "7.3"
+  },
+  {
+   "from": "repeat",
+   "to": "test",
+   "word": "so",
+   "why": "A repeated answer scores the same after a swap. The study therefore swaps bets between two payoff rules, just as it swapped the correct answers.",
+   "by": "paper",
+   "at": "6.1"
+  },
+  {
+   "from": "chosen",
+   "to": "stand",
+   "word": "but",
+   "why": "The heads were selected on a different task, and doubling them raised the margin here by more than doubling any control group.",
+   "by": "site",
+   "at": "S2.3"
+  },
+  {
+   "from": "chosen",
+   "to": "new",
+   "word": "so",
+   "why": "The new prompts test the same eight heads of Qwen3-4B, with no new selection.",
+   "by": "paper",
+   "at": "4.2"
+  },
+  {
+   "from": "stand",
+   "to": "four",
+   "word": "because",
+   "why": "Doubling just the four earlier heads gives nearly all of the increase that doubling all eight gives.",
+   "by": "paper",
+   "at": "3.2"
+  },
+  {
+   "from": "stand",
+   "to": "lead",
+   "word": "so",
+   "why": "The comparison with control groups was repeated on new prompts, and the selected group again raised the margin most.",
+   "by": "site",
+   "at": "4.3"
+  },
+  {
+   "from": "four",
+   "to": "respond",
+   "word": "but",
+   "why": "Doubling the later heads alone has little effect. Patching shows that their outputs change when the earlier heads are doubled, and that this change raises the margin.",
+   "by": "paper",
+   "at": "3.5"
+  },
+  {
+   "from": "respond",
+   "to": "titanic",
+   "word": "for example",
+   "why": "On this prompt, copying the outputs of the later heads was enough to change the answer from Titanic to Toy Story.",
+   "by": "paper",
+   "at": "3.5"
+  },
+  {
+   "from": "new",
+   "to": "lead",
+   "word": "so",
+   "why": "The margin of each group in this result was measured on these 96 prompts.",
+   "by": "paper",
+   "at": "4.3"
+  },
+  {
+   "from": "new",
+   "to": "small",
+   "word": "so",
+   "why": "Qwen3-1.7B was given the same 96 prompts as Qwen3-4B, with its own selected group and control groups.",
+   "by": "paper",
+   "at": "abstract"
+  },
+  {
+   "from": "lead",
+   "to": "broken",
+   "word": "but",
+   "why": "Doubling the same heads on the same prompts raised the mean margin and lowered the number of correct answers by two.",
+   "by": "paper",
+   "at": "4.4"
+  },
+  {
+   "from": "lead",
+   "to": "double",
+   "word": "but",
+   "why": "A larger margin can come from larger scores for every answer, and that changes no answer.",
+   "by": "paper",
+   "at": "5.1"
+  },
+  {
+   "from": "broken",
+   "to": "third",
+   "word": "because",
+   "why": "For one pair of prompts, both correct answers gained on their rivals and both were then outscored by Pluto, which the margin does not include.",
+   "by": "paper",
+   "at": "4.3"
+  },
+  {
+   "from": "broken",
+   "to": "advice",
+   "word": "so",
+   "why": "The paper gives this result as its reason. The count of 72 is the same before and after, and it does not show the five corrections and seven new errors.",
+   "by": "paper",
+   "at": "7.7"
+  },
+  {
+   "from": "disagree",
+   "to": "shared",
+   "word": "but",
+   "why": "One group or one prompt affects many of the 190 comparisons, so they are not 190 independent tests.",
+   "by": "site",
+   "at": "5.4"
+  },
+  {
+   "from": "new",
+   "to": "shared",
+   "word": "but",
+   "why": "All twenty groups were tested on the same 96 prompts, so an unusual prompt can affect many comparisons at once.",
+   "by": "site",
+   "at": "5.4"
+  },
+  {
+   "from": "small",
+   "to": "omit",
+   "word": "but",
+   "why": "The first place for correct answers depends on which boards are included. The group was alone in first place in only two of the six tests.",
+   "by": "paper",
+   "at": "5.6"
+  },
+  {
+   "from": "small",
+   "to": "scope",
+   "word": "but",
+   "why": "The heads were selected by a different method in each model, so the size of the model is not the only difference between the two results.",
+   "by": "site",
+   "at": "7.6"
+  },
+  {
+   "from": "double",
+   "to": "scaled",
+   "word": "so",
+   "why": "Larger scores alone can raise the margin. The study therefore applies temperature scaling to every group before comparing the margins again.",
+   "by": "paper",
+   "at": "5.1"
+  },
+  {
+   "from": "scaled",
+   "to": "disagree",
+   "word": "but",
+   "why": "The 190 comparisons use these scaled margins, and the group with the larger one still often gives fewer correct answers.",
+   "by": "paper",
+   "at": "5.4"
+  },
+  {
+   "from": "scaled",
+   "to": "omit",
+   "word": "but",
+   "why": "The first place by scaled margin holds whichever board is left out. The first place by correct answers in Qwen3-1.7B does not.",
+   "by": "paper",
+   "at": "5.6"
+  },
+  {
+   "from": "double",
+   "to": "letters",
+   "word": "but",
+   "why": "Doubling every score changes the probabilities and no answer. Doubling these heads changed 24 answers from wrong to correct while log loss got worse.",
+   "by": "site",
+   "at": "S4.3"
+  },
+  {
+   "from": "payout",
+   "to": "test",
+   "word": "so",
+   "why": "A higher payout does not show that the model uses the payoff rule. The study therefore compares each bet under its own rule and under the other rule.",
+   "by": "paper",
+   "at": "6.1"
+  },
+  {
+   "from": "payout",
+   "to": "same",
+   "word": "but",
+   "why": "The mean payout rose, and in most pairs the model still made one bet for both rules, although the best bet differs.",
+   "by": "paper",
+   "at": "6.6"
+  },
+  {
+   "from": "payout",
+   "to": "fish",
+   "word": "because",
+   "why": "Fish has a lower expected payout than Pizza or Cake under both rules, so a change from Fish to either of them raises the payout.",
+   "by": "paper",
+   "at": "7.5"
+  },
+  {
+   "from": "test",
+   "to": "kept",
+   "word": "so",
+   "why": "The swap shows how much of the increase in payout depends on giving each bet to its own rule. Almost none of it does.",
+   "by": "paper",
+   "at": "6.6"
+  },
+  {
+   "from": "kept",
+   "to": "same",
+   "word": "because",
+   "why": "When the two bets of a pair are the same, swapping them changes nothing.",
+   "by": "paper",
+   "at": "7.4"
+  },
+  {
+   "from": "fish",
+   "to": "after",
+   "word": "but",
+   "why": "The check that matches 141 of the 144 bets was chosen after the results were seen, so it is weaker evidence than a check chosen before.",
+   "by": "site",
+   "at": "7.5"
+  },
+  {
+   "from": "best",
+   "to": "kept",
+   "word": "but",
+   "why": "For the clue prompts, the best swaps after doubling score below the best before. For the bets, even the worst swaps after zeroing pay more than the best before.",
+   "by": "site",
+   "at": "7.4"
+  },
+  {
+   "from": "advice",
+   "to": "scope",
+   "word": "but",
+   "why": "The results behind this recommendation come from two models in one family.",
+   "by": "site",
+   "at": "7.6"
+  },
+  {
+   "from": "after",
+   "to": "scope",
+   "word": "so",
+   "why": "How zeroing head 32.0 changes the bets is not established, and the paper also leaves open the effect on the outcome of a game.",
+   "by": "site",
+   "at": "7.6"
+  }
+ ]
+}
