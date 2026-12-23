@@ -398,6 +398,7 @@ a.essay-switch__option:active {
   .topbar { gap: 0.3rem; }
   .essay-switch__option { padding-inline: 0.55rem; }
 }
+@media (max-width: 22em) { .topbar { padding: 0 0.4rem; } .topbar__owner { display: none; } .topbar__view { padding: 0 0.25rem; } }
 
 /* ---- Shared parts --------------------------------------------------------------------- */
 

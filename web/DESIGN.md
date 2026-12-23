@@ -14,10 +14,19 @@ Markets terminal: one lead chart to a page, a “?” that explains it, and char
 
 | Page | Address | What is on it |
 | --- | --- | --- |
-| Overview | `#/` | The study explained in nine short steps for a reader who knows nothing about it. Every step is acted out by the same four players, one of them the model, with the same card of words, one sentence at a time (`overview/Scene.tsx` plays the beats, `Round.tsx` is the game, `scenes.tsx` the other eight). Each beat shows one thing. The same two rounds return throughout: Toy Story, which doubling corrects, and Carbon, which it makes wrong). Each links to its figure and its section |
+| Overview | `#/` | First a round of the game that the visitor plays in the Chameleon’s seat (`overview/Play.tsx`, its 144 rounds in `public/data/play.json`, its sentences in `rounds.ts`). The visitor’s guess stands beside the two that the model gave to the same clues, unchanged and with eight heads doubled, and the cards then show the model’s probabilities. Under it the study in nine short steps, with a row of nine numbered buttons that stays in sight. Every step is acted out by the same four players behind one table, one of them the model, with the same card of words, one sentence at a time (`Scene.tsx` plays the beats, `Round.tsx` is the game, `scenes.tsx` the other eight). Each beat shows one thing, and a scene never changes height between sentences. The same two rounds return throughout: Toy Story, which doubling corrects, and Carbon, which it makes wrong. Each step links to its figure and its section |
 | Figures | `#/figure/<id>?…` | One figure in full. What is chosen in it is in the address |
 | Paper, Supplement | `#/paper/<passage>` | The text, one passage lit, and beside it the live figure for that passage |
 | Glossary | `#/glossary` | The paper’s terms |
+
+Beside or above a figure’s drawing, `Steps` (`explore/heads/Steps.tsx`) gives the task, the measure, the change and the result. It starts with the round drawn small
+(`RoundOf`). Each part is one or two sentences that define their terms, and “More” opens the full paragraph, one at a time.
+
+The players, their table and the cards are drawn in `overview/play.css`. The felt (`--felt`) belongs to the game and is used for nothing else. Cards stay paper in the dark theme.
+A word must fit its card in every round and at every width from 320 px.
+A card shows its probability as a thin bar along its foot, clear of the words. Play, Back and Next stand beside a step’s heading, so they stay in sight and in place
+while the scene changes. The whole first round fits a laptop window of 1440×790. On the first screen the changed model is called “changed by the study”, and what was changed
+is said in full beneath, because a visitor has not yet met an attention head. The visitor’s own score is a few rounds, so the study’s counts for its 96 new rounds stand under it.
 
 A figure is a folder, `src/explore/<id>/`, whose `index.tsx` exports `{ Page, Panel }` (`explore/views.ts`). `Page` has a window
 of its own. `Panel` stands beside the paper in a column 420 to 760 px wide and about 780 px high. Both take the same state `q`, so

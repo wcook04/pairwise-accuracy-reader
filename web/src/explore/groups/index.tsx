@@ -6,6 +6,7 @@ import { Fig, fmt, Seg, tip, type Explanation } from "../../chart";
 import { useHeads } from "../../study/load";
 import type { Row } from "../../study/score";
 import { MODEL, topicName } from "../../words";
+import { RoundOf, Steps, type Step } from "../heads/Steps";
 import type { FigureView, ViewProps } from "../views";
 import { Card, Short } from "./Card";
 import { Cloud } from "./Cloud";
@@ -107,26 +108,13 @@ const Beside = ({ f, short }: { f: Figure; short?: boolean }) => <div className=
 
 function Method({ c }: { c: Chosen }) {
   const e = exampleOf(c.run), { layers, heads } = useHeads()[c.m], name = (r: Row) => r.prompt.names[r.top], x = (r: Row) => fmt(r.margin, 1);
-  return (
-    <div className="gr__method">
-      <section>
-        <h3>The task</h3>
-        <p>The language model {MODEL[c.m]} played {c.run.prompts.length} rounds of <a href="#/">the party game The Chameleon</a>. In each it has to guess which of sixteen words is the secret word from three clues. Its answer is the word it scores highest. For the clues <i>{e.clues.join(", ")}</i> the correct answer, called the <b data-is="target">target</b>, is {e.target}. The <b data-is="rival">rival</b> is {e.rival}, which would be correct if <i>{e.clue}</i> were <i>{e.other}</i>.</p>
-      </section>
-      <section>
-        <h3>The two measurements</h3>
-        <p>The <b>pairwise margin</b> is how much higher the model scores the target than the rival. A margin of 1 nat means that the target is 2.7 times as probable as the rival. <b>Top-1 accuracy</b> counts the prompts where the target scores highest of all sixteen. The study measures both, because the margin compares only two of the sixteen answers.</p>
-      </section>
-      <section>
-        <h3>The edit</h3>
-        <p>{MODEL[c.m]} works through the text in {layers} stages, called <b>layers</b>. Each layer has {heads} <b>attention heads</b>, components that carry information from earlier words to later ones. <b>Doubling</b> multiplies a head’s output by two. The study doubled eight heads at a time. The <b>selected group</b> is eight heads {c.m === "new4b" ? "that had the largest effect on the model’s answers in an earlier test" : "that raised the margin most when each was doubled alone, on 48 earlier prompts"}. The 19 <b>control groups</b> are eight heads picked at random from the same layers, for comparison.</p>
-      </section>
-      <section>
-        <h3>One prompt before and after the edit</h3>
-        <p>For <i>{e.clues.join(", ")}</i>, doubling the selected group raised the margin of {e.target} over {e.rival} from {x(e.before)} to {x(e.after)} nats. It also made {name(e.after)} score higher than {e.target}. The model’s answer changed from {name(e.before)}, which is correct, to {name(e.after)}, which is incorrect.</p>
-      </section>
-    </div>
-  );
+  const steps: Step[] = [
+    { name: "The task", short: <>The language model {MODEL[c.m]} guesses which of sixteen words is the secret word from three clues. The correct answer here, the <b data-is="target">target</b>, is {e.target}. The <b data-is="rival">rival</b>, {e.rival}, would be correct if <i>{e.clue}</i> were <i>{e.other}</i>.</>, says: <>The language model {MODEL[c.m]} played {c.run.prompts.length} rounds of <a href="#/">the party game The Chameleon</a>. In each it has to guess which of sixteen words is the secret word from three clues. Its answer is the word it scores highest. For the clues <i>{e.clues.join(", ")}</i> the correct answer, called the <b data-is="target">target</b>, is {e.target}. The <b data-is="rival">rival</b> is {e.rival}, which would be correct if <i>{e.clue}</i> were <i>{e.other}</i>.</> },
+    { name: "The two measurements", short: <>The <b>pairwise margin</b> is how much higher the model scores the target than the rival, in nats, the unit of a natural logarithm. <b>Top-1 accuracy</b> counts the prompts where the target scores highest of all sixteen.</>, says: <>The <b>pairwise margin</b> is how much higher the model scores the target than the rival. A margin of 1 nat means that the target is 2.7 times as probable as the rival. <b>Top-1 accuracy</b> counts the prompts where the target scores highest of all sixteen. The study measures both, because the margin compares only two of the sixteen answers.</> },
+    { name: "The edit", short: <><b>Doubling</b> multiplies the outputs of eight <b>attention heads</b>, components of the model, by two. The <b>selected group</b> was chosen in an earlier test. The 19 <b>control groups</b> were picked at random.</>, says: <>{MODEL[c.m]} works through the text in {layers} stages, called <b>layers</b>. Each layer has {heads} <b>attention heads</b>, components that carry information from earlier words to later ones. <b>Doubling</b> multiplies a head’s output by two. The study doubled eight heads at a time. The <b>selected group</b> is eight heads {c.m === "new4b" ? "that had the largest effect on the model’s answers in an earlier test" : "that raised the margin most when each was doubled alone, on 48 earlier prompts"}. The 19 <b>control groups</b> are eight heads picked at random from the same layers, for comparison.</> },
+    { name: "One prompt before and after the edit", short: <>Doubling the selected group raised the margin of {e.target} over {e.rival} from {x(e.before)} to {x(e.after)} nats. The answer changed from {name(e.before)}, which is correct, to {name(e.after)}, which is incorrect.</>, says: <>For <i>{e.clues.join(", ")}</i>, doubling the selected group raised the margin of {e.target} over {e.rival} from {x(e.before)} to {x(e.after)} nats. It also made {name(e.after)} score higher than {e.target}. The model’s answer changed from {name(e.before)}, which is correct, to {name(e.after)}, which is incorrect.</> },
+  ];
+  return <Steps steps={steps} round={<RoundOf clues={e.clues} target={e.target} answer={name(e.before)} />} />;
 }
 
 function Page(props: ViewProps) {

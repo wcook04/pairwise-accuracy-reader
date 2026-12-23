@@ -25,7 +25,7 @@ export function Marking({ round: [a, b], film, rounds }: { round: Overview["roun
     { says: `Another way: ignore ${guess}, and compare the probabilities of the secret word and one chosen word. Here that is ${b.target}, called the rival.`, ms: 6000 },
     { says: `${a.target} has ${at(a.target)} and ${b.target} has ${at(b.target)}. The secret word is more probable than its rival, so this counts as correct.`, ms: 5600 },
     { says: `The study does not pick the rival after seeing the guess. It is the secret word of a paired round, where the first clue is ${b.clues[0]} in place of ${a.clues[0]}.`, ms: 7000 },
-    { says: "The model is not told the secret word, and only the scoring uses it. The second way is still much easier: random guesses would be scored correct in half of the rounds. The first way, they would be scored correct in 1 of 16.", ms: 9000 },
+    { says: "The model is not told the secret word. Random guesses would be scored correct in half of the rounds the second way, and in 1 of 16 the first way, so the second way is easier.", ms: 9000 },
     { says: "So the same round is scored wrong the first way and correct the second way.", ms: 5000 },
     { says: "Studies of language models often compare two words, as in the second way. That does not show whether the model’s guess is correct, so this study uses both ways.", ms: 0 },
   ];
@@ -34,7 +34,7 @@ export function Marking({ round: [a, b], film, rounds }: { round: Overview["roun
       const r = beat === WHY ? b : a;
       return <>
         <Seats sitters={[...three(r.clues, <Secret word={r.target} is={beat === WHY ? "rival" : "target"} />), { name: MODEL, says: beat === WHY ? "?" : guess, thinks: true, is: beat >= TOP && beat !== WHY ? "third" : undefined, card: <NoCard /> }]} />
-        {beat === CHANCE ? <div className="round__table"><Bars title={`Rounds scored correct, out of ${all} later rounds`} max={all} rows={[{ name: "First way, random guesses", x: all / 16, says: String(all / 16) }, { name: "First way, the model", x: top, says: String(top), after: true }, { name: "Second way, random guesses", x: all / 2, says: String(all / 2) }, { name: "Second way, the model", x: above, says: String(above), after: true }]} /></div> : <div className="round__table" data-waiting={beat === WHY || undefined}>
+        {beat === CHANCE ? <div className="round__table"><Bars title={`Rounds scored correct, out of ${all} that the study used later`} max={all} rows={[{ name: "First way, random guesses", x: all / 16, says: String(all / 16) }, { name: "First way, the model", x: top, says: String(top), after: true }, { name: "Second way, random guesses", x: all / 2, says: String(all / 2) }, { name: "Second way, the model", x: above, says: String(above), after: true }]} /></div> : <div className="round__table" data-waiting={beat === WHY || undefined}>
           <Chances title={LIST} names={film.names} p={film.before} is={{ [a.target]: "target", [guess]: "third", ...(beat >= OTHER && { [b.target]: "rival" as const }) }} label={beat >= OTHER ? [a.target, b.target] : [a.target]} only={beat >= OTHER && beat <= WHY ? [a.target, b.target] : undefined} />
           <div className="marks">
             {beat >= TOP && <Mark name={<>Does the secret word have the highest probability?<small>top‑1 accuracy</small></>} right={false} />}
@@ -55,7 +55,7 @@ export function Changing({ cases: { film, element }, looks }: { cases: Overview[
     { says: "Inside are 1,152 small units called attention heads, drawn here as dots.", ms: 4200 },
     { says: "Each head looks back at parts of the text and passes on 128 numbers. This one looks mostly at the clues.", ms: 6400 },
     { says: "This one looks mostly at the sixteen words.", ms: 4000 },
-    { says: "In an earlier test, the study copied the numbers of one head from one text into another, for 42 heads in turn. It picked the eight that most raised the probability of the first text’s answer, compared with the second’s.", ms: 9600 },
+    { says: "The study chose eight heads in an earlier test, on another task with clues. It tested 42 heads, one at a time, and picked the eight that most raised the probability of one answer compared with another.", ms: 9600 },
     { says: "It multiplied the numbers from these eight heads by two. Nothing else in the model was changed.", ms: 5200 },
     { says: `The same clues go in. The probability of ${film.target} is now ${at(film, "after", film.target)}, up from ${at(film, "before", film.target)}. It is the highest of the sixteen, so the guess is correct.`, ms: 6400 },
     { says: `Here is another round, with the unchanged model. The secret word is ${element.target}. The model guesses ${was}, which is correct.`, ms: 5800 },
@@ -69,7 +69,7 @@ export function Changing({ cases: { film, element }, looks }: { cases: Overview[
       return <>
         <Brain caption={doubled ? <b>{MODEL}, eight heads doubled</b> : <b>{MODEL}, unchanged</b>} dots={beat >= DOTS} picked={head ? [head.head] : beat >= PICK ? HEADS : []} on={head ? [head.head] : doubled ? HEADS : []} sweep={beat === 0 || (beat >= AFTER && beat < MEANS) ? beat : undefined}
           inputs={{ clues: c.clues, from: head && { head: head.head, shares: [head.changed, head.fixed / 2, head.fixed / 2, head.words] } }}
-          note={beat === CLUES ? `${percent(share, 0)} of this head’s attention is on the clues. Average over 48 rounds.` : beat === WORDS ? `${percent(looks.words.words, 0)} of this head’s attention is on the sixteen words. Average over 48 rounds.` : ""} />
+          note={beat === CLUES ? `${percent(share, 0)} of this head’s attention is on the clues. Average over 48 rounds.` : beat === WORDS ? `${percent(looks.words.words, 0)} of this head’s attention is on the sixteen words. Average over 48 rounds.` : beat === 0 || (beat >= AFTER && beat < MEANS) ? "The moving bar shows the order in which the model calculates, from left to right." : ""} />
         {beat === MEANS ? <div className="round__table"><Change title="The model’s guess" rows={[film, element].map((r) => { const [x, y] = [best(r.names, r.before), best(r.names, r.after)]; return { name: `${r.target} round`, from: x, to: y, right: [x === r.target, y === r.target] as const }; })} /></div> : <div className="round__table" data-waiting={beat === DOUBLE || undefined}>
           <Chances key={c.target} title={LIST} names={c.names} p={out} is={{ [c.target]: "target", ...(guess !== c.target && { [guess]: "third" as const }) }} label={[c.target]} />
           <div className="marks"><Mark key={guess + beat} name={<>Guess: {guess}</>} right={guess === c.target} /></div>
@@ -86,10 +86,11 @@ const nth = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2
 export function Many({ cases: { film, element }, rounds, groups }: { cases: Overview["cases"]; rounds: Overview["rounds"]; groups: Overview["groups"] }) {
   const { before, after } = rounds.hits, [selected, ...controls] = groups.points, more = controls.filter((c) => c.hits > selected.hits).length, turned = (to: string) => [...after].filter((c, i) => c === to && before[i] !== to).length;
   const ratio = (when: "before" | "after") => film[when][film.names.indexOf(film.target)] / film[when][film.names.indexOf(film.rival)], gap = (when: "before" | "after") => element[when][element.names.indexOf(element.target)] / element[when][element.names.indexOf(element.rival)], say = (x: number) => fmt(x, x < 10 ? 1 : 0), third = best(element.names, element.after), big = (x: number) => Math.round(x).toLocaleString("en-GB"), at = (when: "before" | "after", n: string) => { const p = element[when][element.names.indexOf(n)]; return percent(p, p < 0.005 ? 2 : 0); }, [AFTER, ALL, NOW, WHY, RIVAL, OTHERS, MEANS] = [1, 2, 4, 5, 6, 7, 8], tied = controls.some((c) => c.hits === selected.hits);
+  const [won, still] = [count(rounds.wins.before), count(rounds.wins.after)], kept = won === still ? `It was the more probable of the two in ${won} rounds, before and after.` : `It was the more probable of the two in ${won} rounds before and ${still} after.`;
   const beats: Beat[] = [
     { says: `The comparison with the rival can also give a number: how many times as probable the secret word is as its rival. In the unchanged model, ${film.target} was ${say(ratio("before"))} times as probable as ${film.rival}.`, ms: 5600 },
     { says: `With the eight heads doubled, it is ${say(ratio("after"))} times as probable.`, ms: 4400 },
-    { says: `The study then used 96 new rounds. In a typical one, the secret word was ${times(groups.unedited.D)} times as probable as its rival in the unchanged model, and ${times(selected.D)} times with the eight heads doubled.`, ms: 7600 },
+    { says: `The study then used 96 new rounds. In a typical one, the secret word was ${times(groups.unedited.D)} times as probable as its rival in the unchanged model, and ${times(selected.D)} times with the eight heads doubled. ${kept}`, ms: 9400 },
     { says: `Now count the correct guesses. The unchanged model is correct in ${count(before)} of the 96 rounds.`, ms: 5800 },
     { says: `With the eight heads doubled, it is correct in ${count(after)} rounds: ${turned("1")} guesses became correct and ${turned("0")} became wrong.`, ms: 6000 },
     { says: `The ${element.target} round is one of the ${turned("0")} that became wrong. The doubling raised the probability of ${third} from ${at("before", third)} to ${at("after", third)}, and lowered that of ${element.target} from ${at("before", element.target)} to ${at("after", element.target)}. ${third} now has the highest probability, so the model guesses ${third}.`, ms: 9600 },
@@ -195,7 +196,7 @@ export function Scaling({ film, groups }: { film: Overview["cases"]["film"]; gro
     { says: "Now square every probability, and scale them to add up to 100% again. The highest probabilities rise and the lowest ones fall, and their order stays the same.", ms: 6000 },
     { says: `${film.target} is now ${ratio(after)} times as probable as its rival.`, ms: 4200 },
     { says: `But ${guess} still has the highest probability, so the guess is still ${guess}. ${film.target} became more probable compared with its rival, and the guess did not change.`, ms: 6400 },
-    { says: `The study allowed for this. It evened out the probabilities of each version of the model, by the amount that fitted the correct answers best. After that, the picked eight still gave the highest number of the twenty groups: the secret word was ${times(selected.scaled)} times as probable as its rival.`, ms: 11000 },
+    { says: `The study allowed for this by evening out the probabilities. In each version of the model it brought them closer together, by the amount that fitted the correct answers best, which makes every ratio smaller. The picked eight still gave the highest number of the twenty groups: the secret word was ${times(selected.scaled)} times as probable as its rival.`, ms: 11000 },
     { says: "So the calculation shown here, which raises high probabilities and lowers low ones, does not explain all of the increase in this comparison. Doubling the eight heads makes the secret word more probable compared with its rival, and the model still gives fewer correct guesses.", ms: 0 },
   ];
   return (
@@ -238,7 +239,7 @@ export function Betting({ bets }: { bets: Overview["bets"] }) {
         </tr>
       );
       return <>
-        {beat >= MONEY ? <Side card={beat === ALL ? "one head at zero" : "before and after"} /> : <Seats sitters={[...[1, 2, 3].map((n) => ({ name: `Player ${n}`, pose: beat === 0 ? "speak" as const : "look" as const, card: undefined })), { name: MODEL, says: guess ?? "?", thinks: !guess, pose: guess ? "speak" : "look", card: beat >= CUT ? <>Chameleon<small>one head at zero</small></> : <>Chameleon<small>caught</small></> }]} />}
+        {beat >= MONEY ? <Side card={beat === ALL ? "one head at zero" : "before and after"} /> : <Seats sitters={[...[1, 2, 3].map((n) => ({ name: `Player ${n}`, pose: "look" as const, card: undefined })), { name: MODEL, says: guess ?? "?", thinks: !guess, pose: guess ? "speak" : "look", card: beat >= CUT ? <>Chameleon<small>one head at zero</small></> : <>Chameleon<small>caught</small></> }]} />}
         <div className="round__table">
           {beat === MONEY ? <Bars title="Average payment over the 72 pairs, in points" max={3.4} rows={[{ name: "Unchanged", x: before.paid, says: fmt(before.paid) }, { name: "One head at zero", x: after.paid, says: fmt(after.paid), after: true }]} />
             : beat === ALL ? <><Squares title="Same guess in both cases, one square for each pair" say="Pairs with the same guess in both cases" now={kinds.map((k) => (k === "Repeats" ? "1" : "0")).join("")} /><p className="key"><span><i data-in="" />same guess in both cases</span><span><i />different guesses</span></p></>

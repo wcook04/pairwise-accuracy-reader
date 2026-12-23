@@ -56,11 +56,11 @@ export function Cloud({ c, over, onOver, onChoose }: Props) {
     onChoose(next.arm);
     svg.current?.querySelector<SVGElement>(`[data-arm="${next.arm}"]`)?.focus();
   };
-  // Where points lie over one another, the one nearest to the pointer answers.
-  const nearest = (e: MouseEvent): Group => {
+  // Where points lie over one another, the one nearest to the pointer answers, and a second press chooses the next one under it.
+  const nearest = (e: MouseEvent, again = false): Group => {
     const box = svg.current!.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
-    const far = (p: Group) => Math.hypot(X(p.margin) - x, Y(p.hits) - y);
-    return field.groups.reduce((a, b) => (far(b) < far(a) ? b : a));
+    const far = (p: Group) => Math.hypot(X(p.margin) - x, Y(p.hits) - y), [first, second] = [...field.groups].sort((a, b) => far(a) - far(b));
+    return again && first === g && far(second) <= r ? second : first;
   };
   const point = (arm: string) => svg.current!.querySelector<SVGElement>(`[data-arm="${arm}"]`)!;
   const card = (p: Group) => <><b>{nameOf(p.arm)}</b><br />Pairwise margin {p.margin.toFixed(digits).replace("-", "−")} nats, {placeWords(p.places.margin)} of 20<br />{p.hits} correct answers, {placeWords(p.places.hits)}</>;
@@ -97,7 +97,7 @@ export function Cloud({ c, over, onOver, onChoose }: Props) {
             return (
               <g key={p.arm === SELECTED ? p.arm : Number(p.arm.slice(-2))} data-arm={p.arm} className="gr__point" style={at(p)} role="button" tabIndex={p === g ? 0 : -1} aria-pressed={lit}
                 aria-label={`${nameOf(p.arm)}: pairwise margin ${p.margin.toFixed(digits)}, ${p.hits} correct answers`}
-                onClick={(e) => onChoose((e.detail ? nearest(e) : p).arm)} onKeyDown={(e) => keys(e, i)}
+                onClick={(e) => onChoose((e.detail ? nearest(e, true) : p).arm)} onKeyDown={(e) => keys(e, i)}
                 onPointerMove={(e) => { if (e.pointerType !== "mouse") return; const to = nearest(e); if (over[0] === to.arm) return; onOver([to.arm]); tip.show(point(to.arm), card(to)); }} onPointerLeave={() => { onOver([]); tip.hide(); }}>
                 <circle className="gr__hit" r={Math.max(14, r * 1.7)} />
                 {(lit || near) && <circle className="gr__ring" data-lit={lit || undefined} r={r + 5} />}

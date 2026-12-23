@@ -1,9 +1,16 @@
 /* Eight steps down the page, each a heading, a scene (round.css) and the way on to the figure and the paper. */
-.over { max-width: 92rem; margin: 0 auto; padding: var(--space-5) var(--space-5) 5rem; }
-.over__top { max-width: 52rem; margin-bottom: var(--space-5); }
+.over { max-width: 92rem; margin: 0 auto; padding: 0.8rem var(--space-5) 5rem; }
+.over__top { margin-bottom: 0.8rem; }
 .over__top h1 { font: 500 2.125rem/1.2 var(--font-serif); letter-spacing: -0.01em; text-wrap: balance; }
-.over__top p { margin-top: var(--space-3); color: var(--ink-2); font-size: 1.125rem; line-height: 1.5; }
-.step { padding: 2.25rem 0; border-top: 1px solid var(--rule); }
+.over__top p { max-width: 74rem; margin-top: 0.45rem; color: var(--ink-2); font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
+.rail { position: sticky; top: var(--topbar-h); z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 2.5rem calc(-1 * var(--space-5)) 0; padding: 0.5rem var(--space-5); border-bottom: 1px solid var(--rule); background: var(--ground); }
+.rail p { display: flex; flex-wrap: wrap; gap: 0 1rem; min-width: 0; font-size: 1.0625rem; line-height: 1.3; } .rail p span { color: var(--ink-2); }
+.rail ol { position: relative; display: flex; gap: 0.7rem; margin: 0; padding: 0; list-style: none; } .rail li { position: relative; }
+.rail li + li::before { content: ""; position: absolute; top: 50%; right: 100%; width: 0.7rem; height: 1.5px; background: var(--rule-control); }
+.rail button { display: grid; place-items: center; width: 2.1rem; aspect-ratio: 1; padding: 0; border: 1.5px solid var(--rule-control); border-radius: 50%; background: var(--ground); color: var(--ink); font: 500 1rem/1 var(--font-sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: background 200ms, color 200ms, border-color 200ms; }
+.rail button[data-past] { border-color: var(--tone-heads); color: var(--tone-heads); } .rail button[aria-current] { border-color: var(--ink); background: var(--ink); color: var(--ground); font-weight: 700; } .rail button:hover:not([aria-current]) { border-color: var(--ink); }
+.step { padding: 1.75rem 0; border-top: 1px solid var(--rule); scroll-margin-top: calc(var(--topbar-h) + 3rem); }
+.rail + .step { border-top: 0; }
 .step h2 { display: flex; gap: 0.7em; font: 600 1.375rem/1.3 var(--font-sans); text-wrap: balance; }
 .step h2 span { flex: none; color: var(--ink-2); font-weight: 400; font-variant-numeric: tabular-nums; }
 .step__note { margin-top: 0.8rem; color: var(--ink-2); font-size: 1.0625rem; line-height: 1.45; }
@@ -11,4 +18,5 @@
 .asked-text { margin-top: 0.8rem; font-size: 1.0625rem; }
 .asked-text summary { width: fit-content; cursor: pointer; }
 .asked-text pre { margin-top: 0.7rem; padding: 0.9rem 1rem; border: 1px solid var(--rule); border-radius: var(--radius-m); background: var(--raised); font-size: 0.875rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-@media (max-width: 40em) { .over { padding-inline: var(--space-3); } .over__top h1 { font-size: 1.75rem; } .step__go .control { min-height: 44px; } }
+@media (max-width: 40em) { .rail { margin-inline: calc(-1 * var(--space-3)); padding-inline: var(--space-3); } .rail p { display: none; } .rail ol { flex: 1; justify-content: space-between; gap: 0; } .rail li + li::before { display: none; } .rail button { width: 2.25rem; } .over { padding-inline: var(--space-3); } .over__top h1 { font-size: 1.75rem; } .step__go .control { min-height: 44px; } }
+@media (max-width: 24em) { .rail button { width: min(2.25rem, 10vw); } }

@@ -8,12 +8,6 @@
 .gr .fig__controls .pick { flex-wrap: wrap; }
 .gr .finding { font-size: 1.4375rem; }
 .gr:not(.gr--panel) { display: grid; grid-template-columns: 22.5rem minmax(0, 1fr); gap: var(--space-6); }
-.gr__method { display: flex; flex-direction: column; gap: 0.8em; font-size: clamp(0.875rem, 1.5vh, 1.15rem); line-height: 1.42; }
-.gr__method p + p { margin-top: 0.4em; }
-.gr__method h3 { font: 600 1.14em/1.35 var(--font-sans); }
-.gr__method b { font-weight: 600; }
-.gr__method b[data-is="target"] { color: var(--target); }
-.gr__method b[data-is="rival"] { color: var(--rival); }
 .gr > .fig > .fig__body { display: flex; flex-direction: column; }
 .gr__grid { flex: 1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-2) var(--space-5); min-height: 0; }
 .gr__lead, .gr__beside { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2); min-width: 0; }
@@ -76,7 +70,7 @@
 .gr__changes > .gr__heads { display: flex; justify-content: space-between; margin-top: var(--space-2); border-bottom: 1px solid var(--rule); }
 .gr__changes em { color: var(--target); font-style: normal; font-weight: 600; }
 .gr__tall { display: none; }
-@media (min-height: 1050px) and (min-width: 1600px) { .gr__tall { display: block; margin-top: var(--space-3); } }
+@media (min-height: 1180px) and (min-width: 1600px) { .gr__tall { display: block; margin-top: var(--space-3); } }
 .gr__tall h4, .gr__changes h4 { margin: var(--space-2) 0 1px; font: 600 var(--fs-ui)/1.4 var(--font-sans); }
 .gr__changes ul { margin: 0; padding: 0; list-style: none; }
 .gr__changes a { display: grid; grid-template-columns: 0.9rem 1fr auto; gap: 0.3rem; padding: 0.05rem 0; font-size: var(--fs-ui); line-height: 1.35; text-decoration: none; }
@@ -94,12 +88,9 @@
 
 @media (max-width: 75rem) {
   .gr:not(.gr--panel) { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-  .gr__method section { break-inside: avoid; margin-bottom: var(--space-3); }
-  .gr__method { display: block; columns: 2; column-gap: var(--space-5); padding-bottom: var(--space-3); border-bottom: 1px solid var(--rule); }
 }
 @media (max-width: 60rem) {
   .gr__grid { display: flex; flex-direction: column; }
   .gr__grid .gr__plot { flex: none; height: 24rem; }
-  .gr__method { columns: 1; }
   .gr__changes a { min-height: 44px; align-items: center; }
 }

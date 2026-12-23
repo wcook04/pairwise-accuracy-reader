@@ -54,4 +54,14 @@ const overview = {
 };
 export type Overview = typeof overview;
 writeFileSync(at("overview.json"), JSON.stringify(overview));
+
+/** The rounds that a visitor can play: the clues, the card, and the model's probability for every word before and after the eight heads are doubled. */
+const played = [original, big].flatMap((run) => {
+  const cards = [...new Set(run.prompts.map((p) => p.names.join("|")))];
+  const [before, after] = ["unedited", "doubled"].map((arm) => rowsOf(run, arm)), short = (xs: number[]) => xs.map((x) => +x.toPrecision(6));
+  return run.prompts.map((p, i) => ({ id: `${run.id}/${p.id}`, card: `${run.id}/${cards.indexOf(p.names.join("|"))}`, clues: p.clues, target: before[i].ti, rival: before[i].ri, guess: [before[i].top, after[i].top], p: [short(softmax(before[i].z)), short(softmax(after[i].z))] }));
+});
+const play = { cards: Object.fromEntries([original, big].flatMap((run) => [...new Set(run.prompts.map((p) => p.names.join("|")))].map((c, i) => [`${run.id}/${i}`, c.split("|")]))), rounds: played };
+export type Play = typeof play;
+writeFileSync(at("play.json"), JSON.stringify(play));
 console.log(JSON.stringify(overview).slice(0, 900));

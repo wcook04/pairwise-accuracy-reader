@@ -16,11 +16,6 @@
 .sw-totals { grid-area: totals; }
 .sw--panel .sw-totals { min-height: 17rem; }
 
-.sw-method { display: flex; flex-direction: column; gap: 0.8em; font-size: clamp(0.875rem, 1.5vh, 1.15rem); line-height: 1.42; }
-.sw-method h3 { font: 600 1.14em/1.35 var(--font-sans); }
-.sw-method p + p { margin-top: 0.4em; }
-.sw-method button { padding: 0; border: 0; background: none; font: inherit; text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 0.18em; cursor: pointer; }
-.sw-method b[data-is="target"] { color: var(--target); }
 
 .sw-pair__grid { display: grid; grid-template-columns: 1.55fr 1.05fr 1.25fr 4.1rem; gap: var(--space-2); }
 .sw-pair__head, .sw-pair__row { display: contents; }
@@ -91,11 +86,9 @@
 
 @media (max-width: 75rem) {
   .sw:not(.sw--panel) { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-  .sw-method { display: block; columns: 2; column-gap: var(--space-5); padding-bottom: var(--space-3); border-bottom: 1px solid var(--rule); }
 }
-@media (max-width: 75rem) { .sw-method section { break-inside: avoid; margin-bottom: var(--space-3); } }
+
 @media (max-width: 60rem) {
-  .sw-method { columns: 1; }
   .sw__grid, .sw__grid[data-see] { display: flex; flex-direction: column; }
   .sw-totals { flex: none; min-height: 17rem; }
   .sw-side { width: 100%; }

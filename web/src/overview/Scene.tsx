@@ -33,6 +33,14 @@ export function Scene({ kind, beats, stage, children }: { kind: string; beats: r
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing, beat]);
 
+  // A scene never gets shorter from one sentence to the next, so the page under it stays where it is.
+  const tall = useRef({ width: 0, height: 0 });
+  useLayoutEffect(() => {
+    const el = box.current!, t = tall.current;
+    if (t.width !== innerWidth) { tall.current = { width: innerWidth, height: 0 }; el.style.minHeight = ""; }
+    tall.current.height = Math.max(tall.current.height, el.offsetHeight); el.style.minHeight = `${tall.current.height}px`;
+  }, [beat, box]);
+
   const go = (to: number) => { setWants(false); setForward(to > beat); setBeat(to); };
   const press = () => {
     if (playing) return setWants(false);
@@ -41,7 +49,7 @@ export function Scene({ kind, beats, stage, children }: { kind: string; beats: r
   };
   return (
     <div className={`round round--${kind}`} ref={box} data-beat={beat}>
-      <p className="round__says" aria-live={playing ? "off" : "polite"}>{beats[beat].says}</p>
+      <div className="round__says"><p aria-live={playing ? "off" : "polite"}>{beats[beat].says}</p>{beats.map((b, i) => <p key={i} className="round__ghost" aria-hidden="true">{b.says}</p>)}</div>
       {children(beat, forward)}
       <div className="round__keys">
         <button type="button" className="control" onClick={press}>{playing ? "Pause" : beat === last ? "Play again" : "Play"}</button>

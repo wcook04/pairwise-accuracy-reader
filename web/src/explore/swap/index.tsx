@@ -1,5 +1,6 @@
 // Figure 4: matched and swapped targets. The model's answers stay as they are, and each pair of prompts is marked twice.
 import { Fig, fmt, Seg, type Explanation } from "../../chart";
+import { RoundOf, Steps, type Step } from "../heads/Steps";
 import type { FigureView, ViewProps } from "../views";
 import { Pair, PairTable } from "./Pair";
 import { Scale } from "./Scale";
@@ -38,34 +39,14 @@ function explain(c: Chosen): Explanation {
 function Method({ f: { c, show } }: { f: Figure }) {
   const same = sameAnswer(c), twin = same < 0 ? null : pairOf(c, same);
   const { study, set, at } = c, { a, b, targets, clue } = pairOf(c, at), n = study.run.prompts.length;
-  return (
-    <div className="sw-method">
-      <section>
-        <h3>The task</h3>
-        <p>The language model {modelOf(set)} played {n} rounds of <a href="#/">the party game The Chameleon</a>. In each it has to guess which of sixteen words is the secret word from three clues. The text of a round is called a prompt, and the secret word is called the <b data-is="target">target</b>. The prompts form {study.pairs.length} pairs. The two prompts of a pair differ in one clue. In the pair shown here, the target is {targets[0]} when the clue is <i>{a.prompt.clues[clue]}</i>, and {targets[1]} when it is <i>{b.prompt.clues[clue]}</i>.</p>
-      </section>
-      <section>
-        <h3>Matched and swapped targets</h3>
-        <p>The study first scores each answer against the target of its own prompt, its <b>matched target</b>. This count is the usual <span className="sw-one">top-1</span> accuracy. It then exchanges the two targets of each pair and scores the same answers again, against the <b>swapped targets</b>.</p>
-      </section>
-      <section>
-        <h3>Purpose of the swapped targets</h3>
-        <p>A model can be correct without using the clue that changes. {twin && <>For the pair <button type="button" onClick={() => show(same)}>{twin.targets.join(" and ")}</button>, the clues are <i>{twin.a.prompt.clues.join(", ")}</i> and <i>{twin.b.prompt.clues.join(", ")}</i>. The model{c.arm === "doubled" ? " after doubling" : ""} answered {twin.answers[0]} to both prompts. {twin.answers[0]} is the target of one of the two prompts, so one answer is correct, and one is still correct after the targets are swapped. </>}If the model gave one answer to both prompts of every pair, the two counts would be equal. The larger their difference, the more often the model changed its answer to fit the clue.</p>
-      </section>
-      <section>
-        <h3>The edit</h3>
-        <p><b>Doubling</b> multiplies the output of eight selected <b>attention heads</b> by two. An attention head is a component of the model that carries information from earlier words to later ones.</p>
-      </section>
-      <section>
-        <h3>The result</h3>
-        <p>{result(c)}</p>
-      </section>
-      <section>
-        <h3>Interpretation</h3>
-        <p>{together(c)}</p>
-      </section>
-    </div>
-  );
+  const steps: Step[] = [
+    { name: "The task", short: <>{modelOf(set)} is a language model. The {n} prompts form pairs that differ in one clue. With <i>{a.prompt.clues[clue]}</i> the target is {targets[0]}, and with <i>{b.prompt.clues[clue]}</i> it is {targets[1]}.</>, says: <>The language model {modelOf(set)} played {n} rounds of <a href="#/">the party game The Chameleon</a>. In each it has to guess which of sixteen words is the secret word from three clues. The text of a round is called a prompt, and the secret word is called the <b data-is="target">target</b>. The prompts form {study.pairs.length} pairs. The two prompts of a pair differ in one clue. In the pair shown here, the target is {targets[0]} when the clue is <i>{a.prompt.clues[clue]}</i>, and {targets[1]} when it is <i>{b.prompt.clues[clue]}</i>.</> },
+    { name: "Matched and swapped targets", short: <>Each answer is scored against its own prompt’s target, the <b>matched target</b>, and then against the other prompt’s, the <b>swapped target</b>.</>, says: <>The study first scores each answer against the target of its own prompt, its <b>matched target</b>. This count is the usual <span className="sw-one">top-1</span> accuracy. It then exchanges the two targets of each pair and scores the same answers again, against the <b>swapped targets</b>.</> },
+    { name: "Purpose of the swapped targets", short: <>A model that ignored the clue that changes would have the same count both times. A larger difference means that more answers depend on it.</>, says: <>A model can be correct without using the clue that changes. {twin && <>For the pair <button type="button" onClick={() => show(same)}>{twin.targets.join(" and ")}</button>, the clues are <i>{twin.a.prompt.clues.join(", ")}</i> and <i>{twin.b.prompt.clues.join(", ")}</i>. The model{c.arm === "doubled" ? " after doubling" : ""} answered {twin.answers[0]} to both prompts. {twin.answers[0]} is the target of one of the two prompts, so one answer is correct, and one is still correct after the targets are swapped. </>}If the model gave one answer to both prompts of every pair, the two counts would be equal. The larger their difference, the more often the model changed its answer to fit the clue.</> },
+    { name: "The edit and its result", says: <><b>Doubling</b> multiplies the outputs of eight <b>attention heads</b>, components of the model, by two. {result(c)}</> },
+    { name: "Interpretation", says: <>{together(c)}</> },
+  ];
+  return <Steps steps={steps} round={<RoundOf clues={a.prompt.clues} target={targets[0]} answer={pairOf(c, at).answers[0]} />} />;
 }
 
 function Random({ c }: { c: Chosen }) {

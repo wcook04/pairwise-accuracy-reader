@@ -46,7 +46,7 @@ function Play({ names, clues, target, p, beat, guess, stage }: Data & { beat: nu
   }, [beat]);
 
   const people = clues.map((clue, i) => ({ name: `Player ${i + 1}`, says: beat >= CLUES ? clue : "", pose: beat === CLUES ? "speak" as const : beat >= DICE ? "look" as const : "idle" as const, card: beat < DEAL ? undefined : known ? <Secret word={target} /> : "Code card" }));
-  const model = { name: beat >= MODEL ? "Qwen3‑4B" : "Player 4", says: beat >= GUESS ? guess : beat >= BLIND ? "?" : "", thinks: true, is: beat >= WRONG ? "third" as const : undefined, pose: beat >= DICE ? "look" as const : "idle" as const, card: beat >= NONE ? <NoCard /> : undefined };
+  const model = { name: beat >= MODEL ? "Qwen3‑4B" : "Player 4", says: beat >= GUESS ? guess : beat >= BLIND ? "?" : "", thinks: true, is: beat >= WRONG ? "third" as const : undefined, pose: beat >= DICE ? "look" as const : "idle" as const, card: beat >= NONE ? <NoCard /> : undefined, tail: beat >= NONE };
   return <>
     <div className="round__left" data-held={beat === CODE || undefined}>
       <Seats sitters={[...people, model]} />

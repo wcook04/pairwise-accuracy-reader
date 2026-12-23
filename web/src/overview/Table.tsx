@@ -4,14 +4,15 @@ import { percent } from "../chart";
 import { CODES, COLUMNS, ROLL } from "./game";
 import { Player, type PoseName } from "./Player";
 
-export interface Sitter { name: string; says?: string; thinks?: boolean; is?: "third" | "target" | "rival"; card?: ReactNode; pose?: PoseName }
-/** The model sits fourth. */
+export interface Sitter { name: string; says?: string; thinks?: boolean; is?: "third" | "target" | "rival"; card?: ReactNode; pose?: PoseName; /** The fourth seat is the visitor's, on the first screen. */ you?: boolean; /** Whether this player is known to be the Chameleon. */ tail?: boolean }
+/** The players behind the table, their cards on it. The model sits fourth. */
 export const Seats = ({ sitters }: { sitters: readonly Sitter[] }) => (
   <div className="round__seats">
-    {sitters.map(({ name, says = "", thinks, is, card, pose = "look" }, i) => (
-      <div key={i} className="seat" data-model={i === 3 || undefined} style={{ "--i": i } as CSSProperties}>
+    <span className="round__felt" aria-hidden="true" />
+    {sitters.map(({ name, says = "", thinks, is, card, pose = "look", you, tail = true }, i) => (
+      <div key={i} className="seat" data-model={(i === 3 && !you) || undefined} data-you={you || undefined} style={{ "--i": i } as CSSProperties}>
         <span className="seat__says" data-shown={says !== "" || undefined} data-thought={thinks || undefined} data-is={is}><span key={says}>{says}</span></span>
-        <Player model={i === 3} pose={pose} />
+        <Player seated model={i === 3 && !you} pose={pose} who={i < 3 ? (i as 0 | 1 | 2) : undefined} tail={i === 3 && tail} />
         <b className="seat__name">{name}</b>
         <span className="seat__card" data-shown={card !== undefined || undefined} data-chameleon={i === 3 || undefined}>{card}</span>
       </div>
@@ -23,7 +24,7 @@ export const NoCard = () => <>Chameleon<small>no card</small></>;
 
 export function Board({ names, p, target, guess, edge }: { names: readonly string[]; p?: readonly number[]; target?: string; guess?: string; edge?: string }) {
   return (
-    <div className="round__board">
+    <div className="round__board felt">
       {COLUMNS.map((c) => <span key={c} className="round__edge" data-on={c === edge?.[0] || undefined}>{c}</span>)}
       {names.map((name, i) => [
         i % 4 === 0 && <span key={`row-${i}`} className="round__edge round__edge--row" data-on={String(i / 4 + 1) === edge?.[1] || undefined}>{i / 4 + 1}</span>,

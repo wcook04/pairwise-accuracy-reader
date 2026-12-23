@@ -13,7 +13,8 @@ export const Brain = ({ caption, picked, on = [], off = [], sweep, dots = true, 
   return (
     <figure className="brain" data-inputs={inputs ? "" : undefined}>
       <figcaption>{caption}</figcaption>
-      <div><svg viewBox={inputs ? "-142 0 536 334" : "0 0 394 334"} aria-hidden="true">
+      <div><svg viewBox={inputs ? "-142 -26 536 360" : "0 -26 394 360"} aria-hidden="true">
+        <path className="brain__limb" d="M197 2 V-12" /><circle className="brain__eye" cx="197" cy="-16" r="6" />
         <path className="brain__limb" d="M197 258 V272 M170 283 Q160 296 156 318 M224 283 Q234 296 238 318" />
         <path className="brain__skin" d="M168 332 L166 286 Q166 274 197 273 Q228 274 228 286 L226 332" />
         <rect className="brain__skin" x="2" y="2" width="390" height="256" rx="26" />

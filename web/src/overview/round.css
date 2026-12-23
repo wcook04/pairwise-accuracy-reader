@@ -1,7 +1,7 @@
 /* A scene: the sentence, the players or the model at the left, the table at the right, the controls. */
 .round { position: relative; display: grid; grid-template: auto 1fr auto / minmax(0, 1fr) minmax(0, 1.05fr); gap: 1.25rem 2.5rem; margin-top: 1.1rem; padding: 1.5rem 1.75rem 1.25rem; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--raised); }
 .round__says { grid-column: 1 / -1; min-height: 1.35em; font: 500 1.625rem/1.35 var(--font-serif); text-wrap: balance; }
-.round .round__says { min-height: 2.7em; }
+.round .round__says { display: grid; min-height: 2.7em; } .round__says > * { grid-area: 1 / 1; } .round__ghost { visibility: hidden; }
 .round__seats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; align-self: center; }
 .seat { display: grid; grid-template-rows: 2.6rem auto auto 4.1rem; justify-items: center; row-gap: 0.55rem; text-align: center; }
 .player { width: min(100%, 10.5rem); fill: none; stroke: var(--ink); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -34,7 +34,7 @@
 .round__edge:first-child { grid-column: 2; }
 .round__edge[data-on] { background: var(--target); color: var(--raised); font-weight: 600; }
 .round__word { position: relative; display: grid; place-content: center; justify-items: center; height: 4.1rem; padding: 0.2rem 0.35rem; overflow: hidden; border: 1px solid var(--rule-strong); border-radius: var(--radius-m); background: var(--ground); font-size: 1rem; font-weight: 500; line-height: 1.15; text-align: center; transition: border-color 300ms, box-shadow 300ms, color 300ms, opacity 400ms; }
-.round__word::before { content: ""; position: absolute; inset: auto 0 0; height: calc(100% * var(--p)); background: color-mix(in oklab, var(--other) 34%, transparent); transition: height 900ms var(--ease-move) 200ms; }
+.round__word::before { content: ""; position: absolute; inset: auto auto 0.25rem 0.4rem; width: calc((100% - 0.8rem) * var(--p)); height: 0.3rem; border-radius: 0.15rem; background: currentColor; opacity: 0.7; transition: width 900ms var(--ease-move) 200ms; }
 .round__word > * { position: relative; }
 .round__word small { height: 0; font-size: 0.9375rem; opacity: 0; transition: height 300ms, opacity 300ms 500ms; }
 .round__word small[data-shown] { height: 1.15em; opacity: 1; }
@@ -43,6 +43,7 @@
 .round__word[data-guess] { transition-delay: 1200ms; }
 .round__flying { position: absolute; z-index: 3; top: 0; left: 0; padding: 0.3rem 0.7rem; border-radius: var(--radius-m); background: var(--ink); color: var(--raised); font-weight: 600; white-space: nowrap; pointer-events: none; }
 .round__keys { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.5rem; }
+@media (min-width: 60em) { .round__keys { position: absolute; right: 0; bottom: calc(100% + 0.5rem); } .round__count { min-width: 4.4rem; text-align: right; } }
 .round__keys .control:first-child { min-width: 6.5rem; justify-content: center; }
 .round__keys .control:disabled { opacity: 0.4; cursor: default; }
 .round__count { margin-left: auto; color: var(--ink-2); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
@@ -151,7 +152,7 @@
 .round__dice > span { display: flex; align-items: center; gap: 0.6rem; }
 .round__dice svg { width: 3.4rem; fill: #2b2410; } .round__dice rect { fill: #f2d45c; stroke: #a98a14; stroke-width: 1.4; }
 .round__dice [data-die="1"] svg { fill: #fff; } .round__dice [data-die="1"] rect { fill: #2f6fb5; stroke: #1f4f85; }
-.round__dice:not([data-rolled]) { visibility: hidden; } .round__table[data-waiting] > * { opacity: 0.18; } .round__table > * { transition: opacity 300ms; }
+.round__table[data-waiting] > * { opacity: 0.18; } .round__table > * { transition: opacity 300ms; }
 .round__dice b { min-width: 6.2rem; font-size: 1.0625rem; font-weight: 600; }
 .round--game[data-beat="3"] .round__dice svg { animation: roll 1100ms cubic-bezier(0.2, 0.7, 0.3, 1); }
 .round--game[data-beat="3"] .round__dice [data-die="1"] svg { animation-duration: 1400ms; }
@@ -201,19 +202,18 @@
 .brain__dots:not([data-shown]) { opacity: 0; } .brain__dots { transition: opacity 700ms; }
 
 /* the model standing alone beside a result */
-.side.seat { display: grid; grid-template: auto auto auto / minmax(0, 1fr); align-self: center; justify-self: center; } .side .player { width: 11rem; } .side .seat__card { min-height: 2.6rem; padding-inline: 1rem; border-style: solid; font-size: 1.0625rem; } .side[data-doubled] .seat__card { background: var(--tone-heads); color: var(--raised); }
-.round--many { grid-template-columns: minmax(0, 0.45fr) minmax(0, 1fr); } .round--many .round__table, .round--clue .round__table { min-height: 17rem; } .round--many .round__says, .round--clue .round__says { text-wrap: pretty; }
+.side.seat { display: grid; grid-template: auto auto auto / minmax(0, 1fr); align-self: center; justify-self: center; } .side .player { width: 11rem; } .side .seat__card { min-height: 2.6rem; background: var(--ground); padding-inline: 1rem; border-style: solid; font-size: 1.0625rem; } .side[data-doubled] .seat__card { background: var(--tone-heads); color: var(--raised); }
+.round--many, .round:has(> .side) { grid-template-columns: minmax(0, 0.32fr) minmax(0, 1fr); } .round--many .round__table, .round--clue .round__table { min-height: 17rem; } .round--many .round__says, .round--clue .round__says { text-wrap: pretty; }
 .tickets__pay { position: relative; display: block; height: 1.5rem; } .tickets__pay::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(100% * var(--x)); border-radius: 0 2px 2px 0; background: var(--other); transition: width 800ms var(--ease-move); }
 .tickets td .tickets__pay b { position: absolute; left: calc(100% * var(--x) + 0.4rem); top: 50%; width: auto; translate: 0 -50%; white-space: nowrap; transition: left 800ms var(--ease-move); } .tickets__pay[data-best]::before { background: var(--target); } .tickets__pay[data-best] b { color: var(--target); }
 .tickets em { color: var(--target); font-style: normal; font-weight: 600; } .tickets thead b { width: auto; color: var(--ink); }
 @media (max-width: 75em) { .round { column-gap: 1.25rem; } .round__says { font-size: 1.4375rem; min-height: 2.7em; } .seat__card { min-width: 0; padding-inline: 0.3rem; } .round__word { font-size: 0.9375rem; }
   .tickets__pile { grid-template-columns: repeat(14, 0.4rem); } .tickets td b { width: 100%; } .tickets th, .tickets td { padding-right: 0.5rem; }   .advice.seat { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.6rem; } .advice > div { padding: 0.8rem 1rem; } .advice li { grid-template-columns: 1.2rem minmax(0, 1fr); padding: 0.35rem 0; row-gap: 0.1rem; } .advice li b { grid-column: 2; text-align: left; } .advice li b:empty { display: none; }
 }
-@media (max-width: 60em) { .round.round { grid-template: none / minmax(0, 1fr); } }
+@media (max-width: 59.99em) { .round.round { grid-template: none / minmax(0, 1fr); } .round__keys { grid-row: 2; } }
 @media (max-width: 40em) {
   .round { gap: 0.9rem; padding: 1rem 0.75rem; }
   .round__says { min-height: 4.05em; font-size: 1.1875rem; }
-  .round__keys { grid-row: 2; }
   .round__seats { gap: 0.35rem; }
   .seat { grid-template-rows: 2.1rem auto 1.3em 3.4rem; }
   .player { width: min(100%, 5.4rem); }
@@ -230,7 +230,7 @@
   .round__word small { font-size: 0.8125rem; }
   .round__keys .control { min-height: 44px; }
   .round figcaption { font-size: 1rem; }
-  .brain > div { aspect-ratio: 394 / 264; overflow: hidden; } .brain[data-inputs] > div { aspect-ratio: 536 / 264; } .brain figcaption { gap: 0; }
+  .brain > div { aspect-ratio: 394 / 290; overflow: hidden; } .brain[data-inputs] > div { aspect-ratio: 536 / 290; } .brain figcaption { gap: 0; }
   .round:not(.round--game) .round__says { min-height: 4.05em; }
   .squares > div { grid-template-columns: repeat(16, minmax(0, 1fr)); } .squares i { font-size: 0.875rem; }
   .bars li, .round--clue .bars li { grid-template-columns: minmax(0, 1fr); row-gap: 0.15rem; font-size: 1rem; } .bars li > span { text-align: left; } .bars i { height: 1.4rem; }

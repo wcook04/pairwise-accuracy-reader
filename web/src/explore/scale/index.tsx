@@ -51,10 +51,9 @@ function Task({ s }: { s: State }) {
   const { row, target, rival, measured, p0 } = s, { twin, differs } = twinOf(s.run, row.prompt), at = p0[row.ti];
   return (
     <p className="scale__task">
-      {s.model}, a language model, plays <a href="#/">the party game The Chameleon</a>. It has to guess which of sixteen {s.many} is the secret word from the clues <i>{row.prompt.clues.join(", ")}</i>.{s.arm === "doubled" && " The outputs of eight of its attention heads were multiplied by two."} It gave each {s.one} a probability, and the highest is its answer.
-      The target (the correct answer) is <Name part="target">{target}</Name>, with a probability of {pct(at)}. Its <b>log probability</b> is the natural logarithm of {at < 0.01 ? at.toPrecision(2) : at.toFixed(3)}, which is {fmt(measured[row.ti])}.
-      The rival, <Name part="rival">{rival}</Name>, is the correct answer to a paired prompt that has <i>{twin.clues[differs]}</i> in place of <i>{row.prompt.clues[differs]}</i>. Its log probability is {fmt(measured[row.ri])}.
-      The <b>pairwise margin</b> is the target’s log probability minus the rival’s: {fmt(row.margin)} nats, the unit of a natural logarithm.
+      {s.model} guesses which of sixteen {s.many} is the secret word in a round of <a href="#/">the party game The Chameleon</a>. The clues are <i>{row.prompt.clues.join(", ")}</i>.{s.arm === "doubled" && " The outputs of eight of its attention heads were multiplied by two."} The correct answer, called the target, is <Name part="target">{target}</Name>.
+      The rival, <Name part="rival">{rival}</Name>, is correct when <i>{twin.clues[differs]}</i> replaces <i>{row.prompt.clues[differs]}</i>.
+      The model gave {target} a probability of {pct(at)}. The natural logarithm of {at < 0.01 ? at.toPrecision(2) : at.toFixed(3)}, its <b>log probability</b>, is {fmt(measured[row.ti])}. The <b>pairwise margin</b> is the target’s log probability minus the rival’s: {fmt(row.margin)} nats.
     </p>
   );
 }

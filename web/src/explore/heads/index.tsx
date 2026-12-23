@@ -6,7 +6,7 @@ import type { FigureView, ViewProps } from "../views";
 import { Copied, type Comparison } from "./Copied";
 import { Lead } from "./Lead";
 import { Rows } from "./Rows";
-import { Steps, type Step } from "./Steps";
+import { RoundOf, Steps, type Step } from "./Steps";
 import { allSettings, changing, copies, headsOf, measure, queryOf, settingOf, type Gain, type Head, type Measured } from "./model";
 import "./heads.css";
 
@@ -38,25 +38,26 @@ function example({ base }: Figure) {
 function steps(f: Figure, show: Shown): Step[] {
   const { now, own, base, layers, perLayer, gain, share, heads } = f, { prompt, margin, clue, instead } = example(f);
   const span = (group: Head["group"]) => { const l = heads.filter((h) => h.group === group).map((h) => Number(h.id.split(".")[0])); return `${Math.min(...l)} to ${Math.max(...l)}`; };
-  const task: Step = { name: "The task", says: <>The language model Qwen3-4B plays <a href="#/">the party game The Chameleon</a>. It has to guess which of sixteen words is the secret word from three clues. The text of one round is called a <b>prompt</b>. For <i>{prompt.clues.join(", ")}</i> the correct answer is <b data-is="target">{prompt.target}</b>.</> };
-  const measured: Step = { name: "Metric", says: <>The model gives each name a score, and a higher score means a more probable name. With <i>{instead}</i> in place of <i>{clue}</i> the correct answer would be <b data-is="rival">{prompt.rival}</b>, which is called the rival. The <b>pairwise margin</b> compares these two names only: it is the score of the correct answer minus the score of the rival, here {fmt(margin)} nats in the unedited model.{show !== "copy" && <> At 1 nat the correct answer is about {Math.E.toFixed(1)} times as probable as the rival.</>} The study takes the mean over {base.rows.length} prompts.</> };
+  const task: Step = { name: "The task", short: <>The language model Qwen3-4B guesses which of sixteen words is the secret word from three clues. Here the correct answer is <b data-is="target">{prompt.target}</b>.</>, says: <>The language model Qwen3-4B plays <a href="#/">the party game The Chameleon</a>. It has to guess which of sixteen words is the secret word from three clues. The text of one round is called a <b>prompt</b>. For <i>{prompt.clues.join(", ")}</i> the correct answer is <b data-is="target">{prompt.target}</b>.</> };
+  const measured: Step = { name: "Metric", short: <>The <b>pairwise margin</b> is how much higher the model scores the correct answer than its rival, here <b data-is="rival">{prompt.rival}</b>: {fmt(margin)} nats, the unit of a natural logarithm. This is the study’s second run of the 48 prompts, so margins differ slightly from the first.</>, says: <>The model gives each name a score, and a higher score means a more probable name. With <i>{instead}</i> in place of <i>{clue}</i> the correct answer would be <b data-is="rival">{prompt.rival}</b>, which is called the rival. The <b>pairwise margin</b> compares these two names only: it is the score of the correct answer minus the score of the rival, here {fmt(margin)} nats in the unedited model.{show !== "copy" && <> At 1 nat the correct answer is about {Math.E.toFixed(1)} times as probable as the rival.</>} The study takes the mean over {base.rows.length} prompts.</> };
   if (show === "copy") {
     const second = ordinary((3 - now.setting.early) as Gain), first = ordinary(now.setting.early), { copied } = f.pairs.find((p) => p.own.arm === own.arm)!;
     return [
       task, measured,
-      { name: "Activation patching", says: <>An <b>attention head</b> is a component of the model that reads the running result and adds its output to it. The four late heads read a result that already contains what the four early heads added. The study copies outputs to measure how much of the early heads’ effect passes through the late ones.</> },
-      { name: "Patched outputs", says: <>Each prompt is run twice. In this run the four early heads are {first}, and in the second run {second}. The outputs of the four late heads in this run are replaced with their outputs from the second run. This is called <b>activation patching</b>.</> },
+      { name: "Activation patching", short: <>The four late <b>attention heads</b> read a result that already contains the outputs of the four early ones. The study copies outputs to measure how much of the early heads’ effect passes through the late ones.</>, says: <>An <b>attention head</b> is a component of the model that reads the running result and adds its output to it. The four late heads read a result that already contains what the four early heads added. The study copies outputs to measure how much of the early heads’ effect passes through the late ones.</> },
+      { name: "Patched outputs", short: <>Each prompt is run twice, with the early heads {first} and then {second}. The late heads’ outputs in the first run are replaced with those of the second.</>, says: <>Each prompt is run twice. In this run the four early heads are {first}, and in the second run {second}. The outputs of the four late heads in this run are replaced with their outputs from the second run. This is called <b>activation patching</b>.</> },
       { name: "Result", says: <>With their own outputs the mean margin is {fmt(own.D, 3)} nats. With the copied outputs it is {fmt(copied.D, 3)}, a change of {fmt(copied.D - own.D, 3, true)}.</> },
       { name: "Interpretation", says: <>If the late heads did not respond to the early ones, copying their outputs would change nothing. The change shows that part of the early heads’ effect on the margin passes through these four late heads. The study did not test other groups of late heads.</> },
     ];
   }
   return [
     task, measured,
-    { name: "Intervention", says: <>The model works through {layers} layers in order, each with {perLayer} <b>attention heads</b>. A head reads the running result and adds its output to it. The study tested {TRIED} heads beforehand and chose the eight that had the largest effect on the model’s answers. Four are in layers {span("early")} and four in layers {span("late")}. <b>Doubling</b> a head multiplies its output by 2. <b>Zeroing</b> a head multiplies its output by 0.</> },
-    { name: "Result", says: <>Doubling all eight raised the mean margin by {fmt(gain.eight, 3)} nats. Doubling the early four alone raised it by {fmt(gain.early, 3)}, which is {percent(share)} of that, and the late four alone by {fmt(gain.late, 3)}.</> },
-    { name: "Interpretation", says: <>Doubling the early four alone gave {percent(share)} of the increase, so of the eight heads these change the margin the most. The largest margin did not come with the most correct answers: with all eight doubled {f.four[3].hits} of {base.rows.length} answers were correct, and with the early four doubled {f.four[2].hits}.</> },
+    { name: "Intervention", short: <>The study doubled the outputs of eight <b>attention heads</b>, components of the model. It also set the output of each to zero.</>, says: <>The model works through {layers} layers in order, each with {perLayer} <b>attention heads</b>. A head reads the running result and adds its output to it. The study tested {TRIED} heads beforehand and chose the eight that had the largest effect on the model’s answers. Four are in layers {span("early")} and four in layers {span("late")}. <b>Doubling</b> a head multiplies its output by 2. <b>Zeroing</b> a head multiplies its output by 0.</> },
+    { name: "Result", short: <>Doubling all eight raised the mean margin by {fmt(gain.eight, 3)} nats, and doubling the early four alone raised it by {fmt(gain.early, 3)}.</>, says: <>Doubling all eight raised the mean margin by {fmt(gain.eight, 3)} nats. Doubling the early four alone raised it by {fmt(gain.early, 3)}, which is {percent(share)} of that, and the late four alone by {fmt(gain.late, 3)}.</> },
+    { name: "Interpretation", short: <>The largest margin did not come with the most correct answers: {f.four[3].hits} of {base.rows.length} with all eight doubled, and {f.four[2].hits} with the early four.</>, says: <>Doubling the early four alone gave {percent(share)} of the increase, so of the eight heads these change the margin the most. The largest margin did not come with the most correct answers: with all eight doubled {f.four[3].hits} of {base.rows.length} answers were correct, and with the early four doubled {f.four[2].hits}.</> },
   ];
 }
+function Example({ f }: { f: Figure }) { const { prompt, top } = f.base.rows.find((r) => r.prompt.id === EXAMPLE)!; return <RoundOf clues={prompt.clues} target={prompt.target} answer={prompt.names[top]} />; }
 function finding({ now, base, own }: Figure) {
   const { early, late, from } = now.setting;
   const go = (a: Measured, name = "mean pairwise margin") => `the ${name} from ${fmt(a.D)} to ${fmt(now.D)} nats`;
@@ -145,7 +146,7 @@ function Body({ q, set, panel = false }: ViewProps & { panel?: boolean }) {
   const open = (id: Shown) => set(id === "copy" ? { show: id, ...queryOf({ ...now.setting, from: (3 - now.setting.early) as Gain }) } : { show: id === "each" ? undefined : id, ...queryOf({ ...now.setting, from: undefined }) });
   return (
     <div className={panel ? "hd hd--panel" : "hd"}>
-      {!panel && <Steps steps={steps(f, show)} />}
+      {!panel && <Steps steps={steps(f, show)} round={<Example f={f} />} />}
       <div className="hd__draw">
         <Fig className="hd__lead" title={panel ? finding(f) : <span className="finding">{finding(f)}</span>} sub={panel ? `The margin is the correct answer’s score minus the rival’s, as a mean over ${base.rows.length} prompts.` : undefined} explain={leadExplain(f)}>
           <Lead {...{ heads, layers, four, now, base, own, set }} clues={example(f).prompt.clues} head={head.id} stacked={panel} />
