@@ -1,5 +1,27 @@
 [
  {
+  "id": "chameleon",
+  "term": "The Chameleon",
+  "also": [
+   "secret word"
+  ],
+  "plain": "A party game with sixteen words on the table, one of which is the secret word. Every player knows the secret word except one, the Chameleon, and each says one word related to it as a clue. The players then vote on who the Chameleon is, and a Chameleon who is caught may guess the secret word.",
+  "example": "The clues cowboy, pixar and rescue are for the secret word Toy Story.",
+  "here": "The language model is the Chameleon. It is given three clues and has to guess the secret word. In the betting task it is told that it has been caught and has one last guess.",
+  "passages": [
+   "paper:2.1"
+  ],
+  "figure": "prompt",
+  "sources": [
+   {
+    "cite": "Big Potato Games, The Chameleon rulebook",
+    "url": "https://www.bsbwlibrary.org/wp-content/uploads/2025/02/The-Chameleon.pdf",
+    "where": "“How to play The Chameleon”",
+    "says": "The Chameleon has no code card and has to pretend to know the secret word. If caught, the Chameleon escapes by guessing it."
+   }
+  ]
+ },
+ {
   "id": "language-model",
   "term": "Language model",
   "also": [
@@ -87,7 +109,7 @@
    "Topic Card",
    "grid"
   ],
-  "plain": "A board is a list of sixteen words or names on one topic, set out in a grid. A roll of the dice picks one of the sixteen as the secret word. This comes from the game The Chameleon, in which players give clues to the secret word.",
+  "plain": "A board is a card with sixteen words on one topic, in four rows and four columns. Two dice are rolled, and a code card says which square the roll means. The word in that square is the secret word.",
   "example": "The new tests use six boards with four rolls each, and one of the boards is Sports.",
   "here": "The game calls the board a Topic Card. In the paper one roll gives four prompts: two secret words, each with the clue that identifies it placed first or last.",
   "passages": [

@@ -19,7 +19,7 @@ export function Counts({ pairs, fill = false }: { pairs: readonly BetPair[]; /**
   return (
     <div ref={box} className="counts" style={fill ? { height: "100%", minHeight: 4 * least + 48 * u } : { height: H }}>
       {w > 0 && <svg width={w} height={H} role="img" aria-label={ORDER.map((k) => `${KIND[k].name}: ${countKind(pairs, "top", k)} pairs before, ${countKind(pairs, "target_1", k)} after`).join(". ")}>
-        <AxisX scale={x} ticks={[0, 10, 20, 30, 40, 50, 60, 70]} title={`Number of pairs of games, of ${pairs.length}`} y={foot} x0={x0} x1={x1} />
+        <AxisX scale={x} ticks={[0, 10, 20, 30, 40, 50, 60, 70]} title={`Number of pairs, of ${pairs.length}`} y={foot} x0={x0} x1={x1} />
         {ORDER.map((k, i) => (
           <g key={k}>
             <text className="counts__name" x={0} y={i * row + 14 * u}>{KIND[k].name}</text>

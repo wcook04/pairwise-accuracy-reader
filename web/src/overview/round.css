@@ -1,0 +1,78 @@
+/* The round, acted out: the caption, the four players at the left, the dice and the card on the table at the right. */
+.round { position: relative; display: grid; grid-template: auto 1fr auto / minmax(0, 1fr) minmax(0, 1.05fr); gap: 1.25rem 2.5rem; margin-top: 1.1rem; padding: 1.5rem 1.75rem 1.25rem; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--raised); }
+.round__says { grid-column: 1 / -1; min-height: 1.35em; font: 500 1.625rem/1.35 var(--font-serif); text-wrap: balance; }
+.round__seats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; align-self: center; }
+.seat { display: grid; grid-template-rows: 2.6rem auto auto 4.1rem; justify-items: center; row-gap: 0.55rem; text-align: center; }
+.player { width: min(100%, 10.5rem); fill: none; stroke: var(--ink); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.player__body { fill: color-mix(in oklab, var(--ink) 15%, var(--raised)); }
+.seat[data-model] .player__body { fill: color-mix(in oklab, var(--tone-heads) 38%, var(--raised)); }
+.player__eye { fill: var(--ink); stroke: none; }
+.seat__name { font-size: 1rem; font-weight: 600; line-height: 1.25; }
+.seat__says { position: relative; align-self: end; display: grid; place-items: center; min-width: 2.4rem; min-height: 2.4rem; padding: 0.3rem 0.8rem; border: 1.5px solid var(--ink); border-radius: 1.2rem; background: var(--raised); font-size: 1.125rem; font-weight: 600; line-height: 1.1; opacity: 0; scale: 0.7; transform-origin: 50% 120%; transition: opacity 220ms, scale 320ms var(--ease-move); }
+.seat__says::after { content: ""; position: absolute; left: 50%; bottom: -0.46rem; width: 0.75rem; height: 0.75rem; border: solid var(--ink); border-width: 0 1.5px 1.5px 0; background: inherit; transform: translateX(-50%) rotate(45deg); }
+.seat__says[data-shown] { opacity: 1; scale: 1; }
+.seat__says[data-thought] { border-style: dashed; border-color: var(--ink-2); font-weight: 400; }
+.seat__says[data-thought]::after { width: 0.4rem; height: 0.4rem; bottom: -0.7rem; border: 1.5px solid var(--ink-2); border-radius: 50%; }
+.round[data-beat="3"] .seat:not([data-model]) .seat__says { transition-delay: 1s; }
+.round[data-beat="4"] .seat__says > span { animation: said 420ms var(--ease-move) backwards; animation-delay: calc(var(--i) * 900ms + 200ms); }
+.round[data-beat="4"] .seat[data-model] .seat__says > span { animation: none; }
+.round[data-beat="6"] .seat[data-model] .seat__says > span { animation: said 300ms var(--ease-move) 2250ms backwards; }
+@keyframes said { from { opacity: 0; scale: 0.5; } }
+.seat__says[data-wrong] { border-color: var(--third); color: var(--third); }
+.seat__says[data-wrong]::after { border-color: var(--third); }
+.seat__card { align-self: start; display: grid; align-content: center; gap: 0.1rem; min-width: 6.4rem; min-height: 3.6rem; padding: 0.35rem 0.6rem; border: 1px solid var(--rule-control); border-radius: 0.5rem; background: var(--ground); font-size: 0.9375rem; line-height: 1.3; visibility: hidden; }
+.seat__card[data-shown] { visibility: visible; }
+.seat__card[data-chameleon] { border-color: var(--tone-heads); color: var(--tone-heads); font-weight: 600; }
+.seat__code { font-size: 1rem; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity 300ms 1100ms; }
+.seat__code[data-shown] { opacity: 1; }
+.round__table { display: grid; gap: 0.9rem; align-content: center; }
+.round__dice { display: flex; justify-content: center; gap: 0.7rem; }
+.round__dice span { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 1px solid #a98a14; border-radius: 0.55rem; background: #f2d45c; color: #2b2410; font-size: 1.375rem; font-weight: 600; }
+.round__dice [data-die="1"] { border-color: #1f4f85; background: #2f6fb5; color: #fff; }
+.round[data-beat="2"] .round__dice span { animation: roll 900ms cubic-bezier(0.2, 0.7, 0.3, 1); }
+.round[data-beat="2"] .round__dice [data-die="1"] { animation-duration: 1050ms; }
+@keyframes roll { from { transform: translate(-7rem, -1.5rem) rotate(-540deg); } 60% { transform: translate(0.4rem, 0) rotate(20deg); } }
+.round__board { display: grid; grid-template-columns: 1.4rem repeat(4, minmax(0, 1fr)); gap: 0.4rem; }
+.round__edge { display: grid; place-items: center; border-radius: 0.3rem; color: var(--ink-2); font-size: 0.9375rem; transition: color 200ms 1100ms, background 200ms 1100ms; }
+.round__edge:first-child { grid-column: 2; }
+.round__edge[data-on] { background: var(--target); color: var(--raised); font-weight: 600; }
+.round__word { position: relative; display: grid; place-content: center; justify-items: center; height: 4.1rem; padding: 0.2rem 0.35rem; overflow: hidden; border: 1px solid var(--rule-strong); border-radius: var(--radius-m); background: var(--ground); font-size: 1rem; font-weight: 500; line-height: 1.15; text-align: center; transition: border-color 300ms, box-shadow 300ms; }
+.round__word::before { content: ""; position: absolute; inset: auto 0 0; height: calc(100% * var(--p)); background: color-mix(in oklab, var(--other) 34%, transparent); transition: height 900ms var(--ease-move) 200ms; }
+.round__word > * { position: relative; }
+.round__word small { height: 0; font-size: 0.9375rem; opacity: 0; transition: height 300ms, opacity 300ms 500ms; }
+.round__word small[data-shown] { height: 1.15em; opacity: 1; }
+.round__word[data-secret] { border-color: var(--target); box-shadow: inset 0 0 0 2px var(--target); color: var(--target); }
+.round[data-beat="3"] .round__word[data-secret] { transition-delay: 800ms; }
+.round__word[data-guess] { border-color: var(--third); box-shadow: inset 0 0 0 2px var(--third); color: var(--third); }
+.round[data-beat="6"] .round__word[data-guess] { transition-delay: 1200ms; }
+.round__flying { position: absolute; z-index: 3; top: 0; left: 0; padding: 0.3rem 0.7rem; border-radius: var(--radius-m); background: var(--ink); color: var(--raised); font-weight: 600; white-space: nowrap; pointer-events: none; }
+.round__keys { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.5rem; }
+.round__keys .control:first-child { min-width: 6.5rem; justify-content: center; }
+.round__keys .control:disabled { opacity: 0.4; cursor: default; }
+.round__count { margin-left: auto; color: var(--ink-2); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.round__note { margin-top: 0.8rem; color: var(--ink-2); font-size: 1.0625rem; line-height: 1.45; }
+.step.step--wide { display: block; }
+
+.asked-text { margin-top: 0.8rem; font-size: 1.0625rem; }
+.asked-text summary { width: fit-content; cursor: pointer; }
+.asked-text pre { margin-top: 0.7rem; padding: 0.9rem 1rem; border: 1px solid var(--rule); border-radius: var(--radius-m); background: var(--raised); font-size: 0.875rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 75em) { .round { column-gap: 1.25rem; } .round__says { font-size: 1.4375rem; min-height: 2.7em; } .seat__card { min-width: 0; padding-inline: 0.3rem; } .round__word { font-size: 0.9375rem; } }
+@media (max-width: 60em) { .round { grid-template: none / minmax(0, 1fr); } }
+@media (max-width: 40em) {
+  .round { gap: 0.9rem; padding: 1rem 0.75rem; }
+  .round__says { min-height: 4.05em; font-size: 1.1875rem; }
+  .round__keys { grid-row: 2; }
+  .round__seats { gap: 0.35rem; }
+  .seat { grid-template-rows: 2.1rem auto 1.3em 3.4rem; }
+  .player { width: min(100%, 5.4rem); }
+  .seat__name { font-size: 0.875rem; }
+  .seat__says { min-width: 1.9rem; min-height: 1.9rem; padding: 0.2rem 0.45rem; font-size: 0.875rem; }
+  .seat__card { min-width: 0; width: 100%; padding: 0.3rem 0.1rem; font-size: 0.8125rem; }
+  .seat__code { font-size: 0.8125rem; }
+  .round__dice span { width: 2.3rem; height: 2.3rem; font-size: 1.125rem; }
+  .round__board { grid-template-columns: 0.9rem repeat(4, minmax(0, 1fr)); gap: 0.25rem; }
+  .round__word { height: 3.5rem; padding: 0.1rem 0.05rem; font-size: 0.8125rem; letter-spacing: -0.01em; }
+  .round__word small { font-size: 0.8125rem; }
+  .round__keys .control { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .round *, .round *::before { animation: none !important; transition: none !important; } }

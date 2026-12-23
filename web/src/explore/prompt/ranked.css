@@ -1,0 +1,18 @@
+.ranked { position: relative; width: 100%; height: 100%; min-height: 21.6rem; }
+.ranked svg { position: absolute; inset: 0; }
+.fig svg .ranked__head { fill: var(--ink-2); }
+.fig .ranked svg text { font-size: 0.8125rem; }
+.ranked__hit { fill: transparent; }
+.ranked__row[data-lit] .ranked__hit { fill: color-mix(in oklab, var(--ink) 6%, transparent); }
+.fig svg .ranked__n { fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ranked__bar { fill: var(--part); }
+.ranked__was { fill: none; stroke: var(--ink); stroke-width: 1.25; stroke-dasharray: 3 2.5; }
+.ranked__line { fill: none; stroke: var(--rule-strong); stroke-width: 1.25; }
+.ranked__line:not([data-part="other"]) { stroke: var(--part); stroke-width: 2.25; }
+.fig svg .ranked__value { fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.fig svg [data-part="target"] :is(.ranked__name, .ranked__value), .fig svg [data-part="rival"] :is(.ranked__name, .ranked__value), .fig svg [data-part="third"] :is(.ranked__name, .ranked__value) { fill: var(--part); font-weight: 650; }
+.fig svg .ranked__row .ranked__value[data-inside] { fill: var(--ground); }
+[data-part="target"] { --part: var(--target); }
+[data-part="rival"] { --part: var(--rival); }
+[data-part="third"] { --part: var(--third); }
+[data-part="other"] { --part: var(--other); }

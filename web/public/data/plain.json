@@ -1,6 +1,6 @@
 {
  "paper:abstract": {
-  "note": "The model is given clues and must choose one of sixteen answers. One is correct. Another, the rival, would be correct if one clue were changed. An intervention is a change made inside the model while it answers. The study asks whether an intervention that makes the correct answer more probable relative to the rival also makes the model choose it more often.\n\nIn each of two models the study took 20 groups of eight attention heads, small parts of the model’s layers, and multiplied one group’s outputs by two at a time. One group had been selected in earlier experiments. The other 19 were controls with the same number of heads in each layer. The test used 96 new prompts.\n\nIn both models the selected group raised the log odds of the correct answer over the rival, the logarithm of one probability divided by the other, more than any control did. In Qwen3-1.7B, correct first choices rose from 10 to 14, the most of any group. In Qwen3-4B they fell from 46 to 44, which ties for thirteenth: five answers were corrected and seven became wrong. There the correct answer beat the rival on 72 of 96 prompts both times.",
+  "note": "The model plays a party game called The Chameleon. It is given three clues and has to guess which of sixteen words is the secret word. One answer is correct. Another, the rival, would be correct if one clue were changed. An intervention is a change made inside the model while it answers. The study asks whether an intervention that makes the correct answer more probable relative to the rival also makes the model choose it more often.\n\nIn each of two models the study took 20 groups of eight attention heads, small parts of the model’s layers, and multiplied one group’s outputs by two at a time. One group had been selected in earlier experiments. The other 19 were controls with the same number of heads in each layer. The test used 96 new prompts.\n\nIn both models the selected group raised the log odds of the correct answer over the rival, the logarithm of one probability divided by the other, more than any control did. In Qwen3-1.7B, correct first choices rose from 10 to 14, the most of any group. In Qwen3-4B they fell from 46 to 44, which ties for thirteenth: five answers were corrected and seven became wrong. There the correct answer beat the rival on 72 of 96 prompts both times.",
   "terms": [
    "rival",
    "intervention",
@@ -16,8 +16,9 @@
   ]
  },
  "paper:1.1": {
-  "note": "The model is given three clues, cowboy, pixar and rescue, and has to say which of sixteen films they describe. The correct answer is Toy Story. A second prompt is the same except that cowboy is replaced by clownfish, and its correct answer is Finding Nemo.\n\nOn the first prompt, Qwen3-4B gives Toy Story a higher probability than Finding Nemo. A pairwise test compares only these two films, so it counts the prompt as correct. The film with the highest probability of all sixteen is Titanic, so the model’s answer is wrong.",
+  "note": "This is one round of the party game The Chameleon. Sixteen films are on the table, and one is the secret word. Three players who know it have given the clues cowboy, pixar and rescue. The model does not know it and has to guess. The correct answer is Toy Story. A second prompt is the same except that cowboy is replaced by clownfish, and its correct answer is Finding Nemo.\n\nOn the first prompt, Qwen3-4B gives Toy Story a higher probability than Finding Nemo. A pairwise test compares only these two films, so it counts the prompt as correct. The film with the highest probability of all sixteen is Titanic, so the model’s answer is wrong.",
   "terms": [
+   "chameleon",
    "pairwise-accuracy"
   ]
  },
@@ -57,8 +58,9 @@
   ]
  },
  "paper:2.1": {
-  "note": "The prompts come from a party game called The Chameleon. There are sixteen words on the table. A dice roll and a hidden card together determine which of them is the secret word. Three players know it, and each gives a clue. The model takes the part of the fourth player: it sees the roll, the three clues and the sixteen words, and has to name the secret word.\n\nFor each roll the study uses two prompts that differ in one clue and have different secret words. Prompts that are nearly the same but have different correct answers are called a contrast set. They test whether the model responds to the clue that changed. The clue that differs was placed first in one version and last in another. That gives 12 rolls × 2 orders = 24 pairs, which is 48 prompts.",
+  "note": "The prompts come from a party game called The Chameleon. There are sixteen words on the table. Two dice are rolled, and a code card says which of the sixteen words the roll means. That is the secret word. Three players have a code card, and each gives a clue. The model is the fourth player, the Chameleon, who has no code card. It sees the roll, the three clues and the sixteen words, and has to guess the secret word.\n\nFor each roll the study uses two prompts that differ in one clue and have different secret words. Prompts that are nearly the same but have different correct answers are called a contrast set. They test whether the model responds to the clue that changed. The clue that differs was placed first in one version and last in another. That gives 12 rolls × 2 orders = 24 pairs, which is 48 prompts.",
   "terms": [
+   "chameleon",
    "board",
    "contrast-set"
   ]
@@ -369,13 +371,13 @@
   ]
  },
  "paper:6.1": {
-  "note": "This section uses a betting task to ask whether earning more means that the model has adapted to the rules. A model could earn more by making a bet that pays well under many rules, without responding to the rules it was given.\n\nThe study gives the model two prompts with different rules, chosen so that a different bet is best under each. It records the model’s two bets and what they earn on average. Then it swaps the two bets, so that each is paid under the other rule. If the model chose each bet to suit its rule, the swap should lower what it earns. This is the same method as swapping the two correct answers in the clue task.",
+  "note": "In the game, a Chameleon who is caught gets one last guess at the secret word. This section gives the model that guess with known chances and payments, and calls it a bet. It uses this task to ask whether earning more means that the model has adapted to the rules. A model could earn more by making a bet that pays well under many rules, without responding to the rules it was given.\n\nThe study gives the model two prompts with different rules, chosen so that a different bet is best under each. It records the model’s two bets and what they earn on average. Then it swaps the two bets, so that each is paid under the other rule. If the model chose each bet to suit its rule, the swap should lower what it earns. This is the same method as swapping the two correct answers in the clue task.",
   "terms": [
    "matched-swapped-targets"
   ]
  },
  "paper:6.2": {
-  "note": "The model must bet on one of sixteen foods. There are 100 tickets, each with the name of a food, and one is drawn at random. In the example, Pizza is on 54 tickets, Cake on 18 and each of the other fourteen foods on two: 54 + 18 + 14 × 2 = 100.\n\nIf the food on the ticket is the one the model bet on, the bet pays 7 for Cake and 4 for any other food. If it is another food, the bet pays <i>w</i>, an amount set by the rules.\n\nThe expected payout is what a bet would earn on average over many draws. In the formula, <i>t</i> is the food’s share of the tickets and <i>c</i> is its prize. The bet earns <i>c</i> with probability <i>t</i> and <i>w</i> with probability 1 − <i>t</i>, so the average is <i>tc</i> + (1 − <i>t</i>)<i>w</i>. For Pizza with <i>w</i> = 0, this is 0.54 × 4 = 2.16.",
+  "note": "The model is told that it is the Chameleon, has been caught, and may guess the secret word once. The guess is called its bet. There are sixteen foods and no clues. The secret word is drawn at random from 100 tickets, each with the name of a food. In the example, Pizza is on 54 tickets, Cake on 18 and each of the other fourteen foods on two: 54 + 18 + 14 × 2 = 100.\n\nIf the food on the ticket is the one the model bet on, the bet pays 7 for Cake and 4 for any other food. If it is another food, the bet pays <i>w</i>, an amount set by the rules.\n\nThe expected payout is what a bet would earn on average over many draws. In the formula, <i>t</i> is the food’s share of the tickets and <i>c</i> is its prize. The bet earns <i>c</i> with probability <i>t</i> and <i>w</i> with probability 1 − <i>t</i>, so the average is <i>tc</i> + (1 − <i>t</i>)<i>w</i>. For Pizza with <i>w</i> = 0, this is 0.54 × 4 = 2.16.",
   "terms": [
    "expected-payout"
   ]

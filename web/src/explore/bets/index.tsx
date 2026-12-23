@@ -26,23 +26,23 @@ type Figure = ReturnType<typeof useFigure>;
 function steps({ s, p, pairs, foods, tried }: Figure): Step[] {
   const { fav, other } = s, a = stakeOf(fav, fav), b = stakeOf(fav, other), more = a.prize - RULES[1];
   return [
-    { name: "The game", says: <>Each of a hundred tickets carries the name of a food: {a.tickets} say {fav}, {b.tickets} say {other}, and {TICKETS.rest} say each of {foods.length - 2} other foods, such as Fish. The model Qwen3-4B bets on one food. One ticket is drawn at random. If it carries that food, the bet is a match and pays {b.prize} for {other} or {a.prize} for any other food. If it does not, the bet is a miss. A miss pays {RULES[0]} under rule 1 and {RULES[1]} under rule 2.</> },
-    { name: "What is measured", says: <>The <b>expected payout</b> of a bet is what it would pay on average over many draws. Under rule 1 {fav} has the highest, because it matches most often. Under rule 2 a {fav} match pays only {more} more than a miss and {/^[AEIOU]/.test(other) ? "an" : "a"} {other} match pays {b.prize - RULES[1]} more, so {other} has the highest. A model that follows the rules has to change its bet, which is why each game is played under both.</> },
-    { name: "What was changed", says: <>An attention head is a unit of the model that reads the running result and adds its output to it. The study set the output of one head to zero, which is called <b>zeroing</b> or <b>ablating</b> the head. It is 32.0, head 0 of layer 32. Of {tried} heads zeroed one at a time on other prompts, this one raised the odds of the best bet most.</> },
-    { name: "What happened", says: <>The {pairs.length} pairs differ in which food has {TICKETS.favourite} tickets, the order of the foods, the order of the rows in the payout table, and the wording. Over all of them the mean expected payout rose from {fmt(p.before.mean, 3)} to {fmt(p.after.mean, 3)}. The model bet on Fish {p.before.totals.fish} times before and {p.after.totals.fish || "never"} after.</> },
+    { name: "The task", says: <>In <a href="#/">the party game The Chameleon</a>, a Chameleon who is caught gets one guess at the secret word. Here the language model Qwen3-4B makes that guess, called its bet. The secret word is drawn from a hundred tickets: {a.tickets} say {fav}, {b.tickets} say {other}, and {TICKETS.rest} say each of {foods.length - 2} other foods, such as Fish. If the model’s bet is the food drawn, the bet is a match and pays {b.prize} for {other} or {a.prize} for any other food. Otherwise it is a miss. A miss pays {RULES[0]} under rule 1 and {RULES[1]} under rule 2.</> },
+    { name: "What is measured", says: <>The <b>expected payout</b> of a bet is what it would pay on average over many draws. Under rule 1 {fav} has the highest, because it matches most often. Under rule 2 a {fav} match pays only {more} more than a miss and {/^[AEIOU]/.test(other) ? "an" : "a"} {other} match pays {b.prize - RULES[1]} more, so {other} has the highest. A model that follows the rules has to change its bet, which is why each case is given under both.</> },
+    { name: "What was changed", says: <>An attention head is a small unit of the model. The study set the output of one head to zero, called <b>zeroing</b> or <b>ablating</b> it. It is 32.0, head 0 of layer 32. Of the {tried} heads in layers 29 to 35, tried on other prompts, it raised the probability of the best bet most.</> },
+    { name: "What happened", says: <>The {pairs.length} pairs differ in which food has {TICKETS.favourite} tickets, the order of the foods and payouts, and the wording. Over all of them the mean expected payout rose from {fmt(p.before.mean, 3)} to {fmt(p.after.mean, 3)}. Bets on Fish went from {p.before.totals.fish} of {2 * pairs.length} to {p.after.totals.fish || "none"}.</> },
     { name: "What it means", says: <>The payout rose because the model stopped betting on Fish. It still made the same bet under both rules in {countKind(pairs, "target_1", "Repeats")} of {pairs.length} pairs, so the rise does not show that it used the rule.</> },
   ];
 }
 const two = ([x, y]: readonly [string, string] | string[]) => (x === y ? `${x} under both rules` : `${x} under rule 1 and ${y} under rule 2`);
 const gameTitle = ({ pair: { bets } }: State) => {
   const [a, b] = [two(bets.top), two(bets.target_1)];
-  return a === b ? `In this pair of games the model bet on ${a}. With head 32.0 set to zero it made the same bets` : `In this pair of games the model bet on ${a}. With head 32.0 set to zero it bet on ${b}`;
+  return a === b ? `In this pair the model bet on ${a}. With head 32.0 set to zero it made the same bets` : `In this pair the model bet on ${a}. With head 32.0 set to zero it bet on ${b}`;
 };
 const gameSub = ({ pair, at }: State, n: number) => `Pair ${at + 1} of ${n}. A model that followed the rules would bet on ${two(pair.optimal)}.`;
 const gameExplain = ({ pair }: State): Explanation => {
   const f = pair.favourite, { tickets, prize } = stakeOf(f, f);
   return {
-    shows: "One game played under two rules that differ only in what a miss pays. The table has the two foods with the most tickets and one of the fourteen foods with two tickets.",
+    shows: "One case given under two rules that differ only in what a miss pays. The table has the two foods with the most tickets and one of the fourteen foods with two tickets.",
     read: "Each cell on the right is the expected payout of a bet on that food under that rule. The highest in each column is blue. Each sum is the chance of a match times what it pays, plus the chance of a miss times what that pays. The labels show where the model placed its bets, before and after head 32.0 was set to zero.",
     example: `Under rule 1 a bet on ${f} matches with chance ${tickets}%, and a match pays ${prize}, so its expected payout is ${fmt(pays(f, f, 0))}. Under rule 2 the other ${100 - tickets}% of draws pay ${RULES[1]}, which gives ${fmt(pays(f, f, RULES[1]))}.`,
     care: "An expected payout is an average over many draws. A single draw pays either the amount for a match or the amount for a miss.",
@@ -62,10 +62,10 @@ const linesExplain = ({ fav, other, w }: State): Explanation => ({
 const countsTitle = ({ pairs }: Figure) => `After the change the model made the best bet under both rules in ${countKind(pairs, "target_1", "Optimal")} of ${pairs.length} pairs`;
 const countsSub = "Every pair falls in one of four groups. “Before” is the unedited model, and “after” is the model with head 32.0 set to zero.";
 const countsExplain = ({ pairs, s }: Figure): Explanation => ({
-  shows: `The ${pairs.length} pairs of games, sorted by the model’s two bets. The two rules have different best bets, so a model that follows the rules makes the best bet under both.`,
+  shows: `The ${pairs.length} pairs, sorted by the model’s two bets. The two rules have different best bets, so a model that follows the rules makes the best bet under both.`,
   read: <>{ORDER.map((k) => `${KIND[k].name}: ${KIND[k].says}.`).join(" ")}</>,
   example: `In pair ${s.at + 1}, shown above, the model bet on ${two(s.pair.bets.top)} before and on ${two(s.pair.bets.target_1)} after.`,
-  care: "The best bet in one of the two games does not show that the model used the rule. A model that always makes the same bet can have it too.",
+  care: "The best bet under one of the two rules does not show that the model used the rule. A model that always makes the same bet can have it too.",
 });
 function pairsTitle({ s: { arm, cell }, pairs }: Figure) {
   if (cell) { const n = pairs.filter((x) => cellOf(x) === cell.join("-")).length; return `${n} ${n === 1 ? "pair" : "pairs"}. Before: ${KIND[cell[0]].name.toLowerCase()}. After: ${KIND[cell[1]].name.toLowerCase()}`; }
@@ -104,7 +104,7 @@ function SwapPair(f: Figure) {
     <Fig className="bt__swap" title={`In pair ${f.pairs.indexOf(pair) + 1}, swapping the two bets changes the mean payout from ${fmt(mean)} to ${fmt(meanSwapped)}`}
       sub={`In this pair ${pair.favourite} has ${TICKETS.favourite} tickets. The bets are those made with head 32.0 set to zero.`}
       explain={{
-        shows: "One pair of games. The bet made under rule 1 is placed under rule 2, and the bet made under rule 2 is placed under rule 1.",
+        shows: "One pair. The bet made under rule 1 is placed under rule 2, and the bet made under rule 2 is placed under rule 1.",
         read: "Each amount is the expected payout of that bet under that rule, calculated as in the table above.",
         example: `As made, the two bets pay ${fmt(mean)} on average. Swapped, they pay ${fmt(meanSwapped)}.`,
         care: "A higher payout after swapping means that the model had its two bets under the wrong rules.",

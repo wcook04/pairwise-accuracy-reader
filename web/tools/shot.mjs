@@ -2,20 +2,17 @@
 // where <json> is a list of { name, hash, w, h, dark, full, do: [step, ...] } and a step is one of
 //   {click:"css"} {hover:"css"} {key:"ArrowRight"} {drag:["css",dx,dy]} {wait:ms} {shot:"name"} {eval:"js expression, printed"}
 // `css` may be any Playwright selector, for example "text=Doubled". Console errors are printed.
-import { mkdirSync, readdirSync, statSync } from "node:fs";
-import { homedir } from "node:os";
+import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { chromium } from "playwright-core";
+import { open, SITE } from "./browser.mjs";
 const [out, list] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
-const root = join(homedir(), "Library/Caches/ms-playwright/chromium_headless_shell-1255");
-const folder = readdirSync(root).map((d) => join(root, d)).find((d) => statSync(d).isDirectory() && readdirSync(d).some((f) => f.endsWith("headless-shell")));
-const browser = await chromium.launch({ executablePath: join(folder, readdirSync(folder).find((f) => f.endsWith("headless-shell"))) });
+const browser = await open();
 for (const { name, hash = "#/", w = 1440, h = 860, dark = false, full = false, do: steps = [] } of JSON.parse(list)) {
   const page = await browser.newPage({ viewport: { width: w, height: h }, colorScheme: dark ? "dark" : "light", hasTouch: w < 500, isMobile: w < 500 });
   page.on("console", (m) => m.type() === "error" && console.log(name, "console:", m.text().slice(0, 300)));
   page.on("pageerror", (e) => console.log(name, "error:", e.message.slice(0, 300)));
-  await page.goto(`${process.env.SITE ?? "http://127.0.0.1:5293/"}${hash}`, { waitUntil: "networkidle" });
+  await page.goto(`${SITE}${hash}`, { waitUntil: "networkidle" });
   await page.waitForTimeout(700);
   const save = async (as) => { await page.screenshot({ path: join(out, `${as}.png`), fullPage: full }); console.log(join(out, `${as}.png`)); };
   for (const s of steps) {

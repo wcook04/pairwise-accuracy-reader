@@ -23,6 +23,8 @@ const example = bets.pairs.find((p) => p.grid === "1" && p.table === "1" && p.fr
 
 const overview = {
   changed: { both: was.filter((r, i) => right(r) && right(now[i])).length, corrected: was.filter((r, i) => !right(r) && right(now[i])).length, errors: was.filter((r, i) => right(r) && !right(now[i])).length, prompts: was.length },
+  round: ["1-early-0", "1-early-1"].map((id) => { const row = rowsOf(original, "unedited").find((r) => r.prompt.id === id)!, { names, clues, target } = row.prompt; return { names, clues, target, p: softmax(row.z) }; }),
+  first: { before: hitsOf(rowsOf(original, "unedited")), after: hitsOf(rowsOf(original, "doubled")), prompts: original.prompts.length },
   prompt: { before: film("unedited"), after: film("doubled") },
   groups: { unedited: { D: marginOf(rowsOf(big, "unedited")), scaled: heldOut(rowsOf(big, "unedited")).D, hits: hitsOf(rowsOf(big, "unedited")) }, points: groupsOf(big).map((arm) => ({ arm, D: marginOf(rowsOf(big, arm)), scaled: heldOut(rowsOf(big, arm)).D, hits: hitsOf(rowsOf(big, arm)) })).sort((a, b) => b.D - a.D) },
   heads: { early: gain("10_E_2x"), late: gain("01_L_2x"), all: gain("doubled"), each: ["21.19", "22.11", "23.26", "24.29", "29.6", "29.11", "30.5", "35.25"].map((h) => ({ head: h, gain: gain(`${h}_2x`) })) },

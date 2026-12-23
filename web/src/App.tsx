@@ -21,7 +21,7 @@ export function App() {
     last.current = here;
   }, [here, route.view]);
   const name = route.view === "figure" ? FIGURE[route.id].name : route.view === "read" ? PAGE[route.doc] : route.view === "glossary" ? PAGE.glossary : "";
-  useEffect(() => { document.title = name ? `${name} | ${SITE_NAME}` : "What pairwise accuracy misses: an interactive reader"; }, [name]);
+  useEffect(() => { document.title = name ? `${name} | ${SITE_NAME}` : SITE_NAME; }, [name]);
   return (
     <div className="app">
       <div id="skips"><a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus({ preventScroll: true }); }}>Skip to the page</a></div>

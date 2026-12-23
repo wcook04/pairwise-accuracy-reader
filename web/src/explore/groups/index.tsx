@@ -111,7 +111,7 @@ function Method({ c }: { c: Chosen }) {
     <div className="gr__method">
       <section>
         <h3>The task</h3>
-        <p>The language model {MODEL[c.m]} was given {c.run.prompts.length} prompts. Each has three clues and sixteen possible answers. The model chooses the answer it scores highest. For the clues <i>{e.clues.join(", ")}</i> the correct answer, called the <b data-is="target">target</b>, is {e.target}. The <b data-is="rival">rival</b> is {e.rival}, which would be correct if <i>{e.clue}</i> were <i>{e.other}</i>.</p>
+        <p>The language model {MODEL[c.m]} played {c.run.prompts.length} rounds of <a href="#/">the party game The Chameleon</a>. In each it has to guess which of sixteen words is the secret word from three clues. Its answer is the word it scores highest. For the clues <i>{e.clues.join(", ")}</i> the correct answer, called the <b data-is="target">target</b>, is {e.target}. The <b data-is="rival">rival</b> is {e.rival}, which would be correct if <i>{e.clue}</i> were <i>{e.other}</i>.</p>
       </section>
       <section>
         <h3>The two measurements</h3>
@@ -119,7 +119,7 @@ function Method({ c }: { c: Chosen }) {
       </section>
       <section>
         <h3>The edit</h3>
-        <p>{MODEL[c.m]} works through the text in {layers} stages, called <b>layers</b>. Each layer has {heads} <b>attention heads</b>, units that carry information from earlier words to later ones. <b>Doubling</b> multiplies a head’s output by two. The study doubled eight heads at a time. The <b>selected group</b> is eight heads {c.m === "new4b" ? "with the largest effect in a separate task, where the model found a word from clues and used a code card to turn it into a letter" : "that raised the margin most when each was doubled alone, on 48 earlier prompts"}. The 19 <b>control groups</b> are eight heads picked at random from the same layers, for comparison.</p>
+        <p>{MODEL[c.m]} works through the text in {layers} stages, called <b>layers</b>. Each layer has {heads} <b>attention heads</b>, units that carry information from earlier words to later ones. <b>Doubling</b> multiplies a head’s output by two. The study doubled eight heads at a time. The <b>selected group</b> is eight heads {c.m === "new4b" ? "that had the largest effect on the model’s answers in an earlier test" : "that raised the margin most when each was doubled alone, on 48 earlier prompts"}. The 19 <b>control groups</b> are eight heads picked at random from the same layers, for comparison.</p>
       </section>
       <section>
         <h3>One prompt before and after the edit</h3>

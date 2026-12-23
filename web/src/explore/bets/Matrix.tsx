@@ -20,7 +20,7 @@ export function Matrix({ pairs, s, set }: { pairs: readonly BetPair[]; s: State;
     to.click();
   };
   return (
-    <div className="matrix" role="group" aria-label="72 pairs of games by the bets made before and after ablating head 32.0">
+    <div className="matrix" role="group" aria-label="72 pairs by the bets made before and after ablating head 32.0">
       <span className="matrix__corner">Before ↓<br />After →</span>
       {ORDER.map((k) => <span key={k} className="matrix__col">{KIND[k].name}: <b>{pairs.filter((p) => kindOf(p, "target_1") === k).length}</b></span>)}
       {ORDER.map((row) => [

@@ -14,7 +14,7 @@ Markets terminal: one lead chart to a page, a “?” that explains it, and char
 
 | Page | Address | What is on it |
 | --- | --- | --- |
-| Overview | `#/` | The study explained in eight steps for a reader who knows nothing about it. Each step has a drawing from the data and links to its figure and its section |
+| Overview | `#/` | The study explained in eight short steps for a reader who knows nothing about it. Step 1 is the game The Chameleon acted out by four players, one of them the model (`overview/Round.tsx`). Each other step has a drawing from the data and links to its figure and its section |
 | Figures | `#/figure/<id>?…` | One figure in full. What is chosen in it is in the address |
 | Paper, Supplement | `#/paper/<passage>` | The text, one passage lit, and beside it the live figure for that passage |
 | Glossary | `#/glossary` | The paper’s terms |
@@ -53,7 +53,7 @@ a passage of the paper can open its figure at the very prompt it talks about. Th
    prompt, `--third` any other answer that comes first, `--other` the rest. `--before` the unedited model, `--after` the edited one. **Amber (`--lit`,
    `--lit-line`) marks what the reader has chosen, and nothing else is amber.** `--tone` is the figure’s own colour, for its name, never data. Never colour alone: corrections carry `+`, new errors `−`, and the first choice says so.
 8. **Movement carries meaning.** When the model is changed, an answer moves from its old place to its new one, 300 to 600 ms, `--ease-move`.
-   Nothing moves by itself, nothing jumps, nothing goes empty on the way, and with `prefers-reduced-motion` nothing moves at all.
+   Nothing moves by itself except the round of the game on the overview, which plays once and can be paused. Nothing jumps, nothing goes empty on the way, and with `prefers-reduced-motion` nothing moves at all.
 9. **Every choice is in the address** through `set({ … })`. A default is left out of it. An unknown value falls back to the default.
 10. **Keys and touch.** Every mark that can be pressed is a button or has a role, a name and a focus outline. Arrow keys go along a row of marks.
     On a phone a control is at least 44 px high, and pressing does whatever pointing does.

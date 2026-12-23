@@ -42,7 +42,7 @@ function Method({ f: { c, show } }: { f: Figure }) {
     <div className="sw-method">
       <section>
         <h3>The task</h3>
-        <p>The language model {modelOf(set)} was given {n} prompts. Each has three clues and sixteen possible answers, and one answer, the <b data-is="target">target</b>, is correct. The prompts form {study.pairs.length} pairs. The two prompts of a pair differ in one clue. In the pair shown here, the target is {targets[0]} when the clue is <i>{a.prompt.clues[clue]}</i>, and {targets[1]} when it is <i>{b.prompt.clues[clue]}</i>.</p>
+        <p>The language model {modelOf(set)} played {n} rounds of <a href="#/">the party game The Chameleon</a>. In each it has to guess which of sixteen words is the secret word from three clues. The text of a round is called a prompt, and the secret word is called the <b data-is="target">target</b>. The prompts form {study.pairs.length} pairs. The two prompts of a pair differ in one clue. In the pair shown here, the target is {targets[0]} when the clue is <i>{a.prompt.clues[clue]}</i>, and {targets[1]} when it is <i>{b.prompt.clues[clue]}</i>.</p>
       </section>
       <section>
         <h3>Marking the answers twice</h3>
@@ -50,7 +50,7 @@ function Method({ f: { c, show } }: { f: Figure }) {
       </section>
       <section>
         <h3>Why the answers are marked twice</h3>
-        <p>A model can be correct without using the clue that changes. {twin && <>For the pair <button type="button" onClick={() => show(same)}>{twin.targets.join(" and ")}</button>, the clues are <i>{twin.a.prompt.clues.join(", ")}</i> and <i>{twin.b.prompt.clues.join(", ")}</i>. The model{c.arm === "doubled" ? " after doubling" : ""} answered {twin.answers[0]} to both prompts. One of these answers is correct, with matched or with swapped targets. </>}If the model gave one answer to both prompts of every pair, the two counts would be equal. Their difference therefore measures how far the answers depend on the clue that changes.</p>
+        <p>A model can be correct without using the clue that changes. {twin && <>For the pair <button type="button" onClick={() => show(same)}>{twin.targets.join(" and ")}</button>, the clues are <i>{twin.a.prompt.clues.join(", ")}</i> and <i>{twin.b.prompt.clues.join(", ")}</i>. The model{c.arm === "doubled" ? " after doubling" : ""} answered {twin.answers[0]} to both prompts. {twin.answers[0]} is the target of one of the two prompts, so one answer is correct, and one is still correct after the targets are swapped. </>}If the model gave one answer to both prompts of every pair, the two counts would be equal. The larger their difference, the more often the model changed its answer to fit the clue.</p>
       </section>
       <section>
         <h3>The edit</h3>

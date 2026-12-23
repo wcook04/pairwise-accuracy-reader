@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import type { Overview } from "../../scripts/overview";
+import { SQUARE, squareOf } from "./game";
 import { groupsOf, rowsOf, winsOf, hitsOf, heldOut, type Run } from "../study/score";
 
 const read = <T,>(file: string): T => JSON.parse(readFileSync(new URL(`../../public/data/${file}`, import.meta.url), "utf8")) as T;
@@ -20,8 +21,21 @@ test("pairwise accuracy is 72 of 96 both times", () => { for (const arm of ["une
 test("in 1.7B the selected group is first on both", () => {
   const all = groupsOf(small).map((arm) => ({ arm, D: heldOut(rowsOf(small, arm)).D, hits: hitsOf(rowsOf(small, arm)) })), it = all.find((g) => g.arm === "doubled")!;
   for (const g of all) if (g !== it) { expect(g.D).toBeLessThan(it.D); expect(g.hits).toBeLessThan(it.hits); }
+  expect([hitsOf(rowsOf(small, "unedited")), it.hits]).toEqual([10, 14]);
 });
 test("corrections and new errors", () => { expect(o.changed).toEqual({ both: 39, corrected: 5, errors: 7, prompts: 96 }); });
 test("the pair of games", () => { expect(o.bets.example).toEqual({ best: ["Pizza", "Cake"], before: ["Fish", "Fish"], after: ["Pizza", "Pizza"] }); expect([o.bets.before.fish, o.bets.after.fish]).toEqual([45, 0]); });
 test("a margin of 1 nat is about 2.7 times the probability, as for this prompt", () => { const p = (n: string) => o.prompt.before.find((f) => f.name === n)!.p; expect((p("Toy Story") / p("Finding Nemo")).toFixed(1)).toBe("2.7"); expect(Math.exp(2).toFixed(1)).toBe("7.4"); });
 test("after doubling, fewer correct answers and a larger difference between matched and swapped", () => { const { before: b, after: a } = o.swap; expect([b.matched, b.swapped, a.matched, a.swapped]).toEqual([46, 14, 44, 9]); });
+test("the round: the code card's square holds the secret word, the model's guess is Titanic, and the pair differs in the first clue", () => {
+  const [{ names, target, p }] = o.round;
+  expect([squareOf(names.indexOf(target)), names[p.indexOf(Math.max(...p))]]).toEqual([SQUARE, "Titanic"]);
+  expect(o.round.map((r) => [...r.clues, r.target])).toEqual([["cowboy", "pixar", "rescue", "Toy Story"], ["clownfish", "pixar", "rescue", "Finding Nemo"]]);
+});
+test("the first 48 prompts are on six topic cards and the 96 new ones on six others", () => {
+  const cards = (run: Run) => new Set(run.prompts.map((p) => p.names.join())), first = cards(read<Run>("run-original.json")), later = cards(big);
+  expect([first.size, later.size, [...first].filter((c) => later.has(c)).length]).toEqual([6, 6, 0]);
+  expect(o.first).toEqual({ before: 33, after: 38, prompts: 48 });
+});
+test("every fitted number is below 1", () => { for (const arm of ["unedited", ...groupsOf(big)]) for (const a of Object.values(heldOut(rowsOf(big, arm)).alpha)) expect(a).toBeLessThan(1); });
+test("one pair with the best guess for both payments, 61 with the same guess", () => { expect(["Optimal", "Repeats"].map((k) => o.bets.kinds.filter((x) => x === k).length)).toEqual([1, 61]); });
