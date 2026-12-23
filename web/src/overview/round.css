@@ -152,6 +152,8 @@
 .round__dice > span { display: flex; align-items: center; gap: 0.6rem; }
 .round__dice svg { width: 3.4rem; fill: #2b2410; } .round__dice rect { fill: #f2d45c; stroke: #a98a14; stroke-width: 1.4; }
 .round__dice [data-die="1"] svg { fill: #fff; } .round__dice [data-die="1"] rect { fill: #2f6fb5; stroke: #1f4f85; }
+/* No dice before the sentence that rolls them. Until then the card of words stands in the middle, and nothing under the scene moves. */
+.round__dice:not([data-rolled]) { visibility: hidden; } .round__board { transition: translate 500ms var(--ease-move); } .round__dice:not([data-rolled]) ~ .round__board { translate: 0 -2.1rem; }
 .round__table[data-waiting] > * { opacity: 0.18; } .round__table > * { transition: opacity 300ms; }
 .round__dice b { min-width: 6.2rem; font-size: 1.0625rem; font-weight: 600; }
 .round--game[data-beat="3"] .round__dice svg { animation: roll 1100ms cubic-bezier(0.2, 0.7, 0.3, 1); }
