@@ -19,7 +19,7 @@ from pathlib import Path
 PAPER = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else Path.home() / "src/pairwise-accuracy"
 WEB = Path(__file__).resolve().parents[1] / "web"
 OUT = WEB / "public/data"
-REPO = "https://github.com/wcook04/pairwise-accuracy/blob/v1.11.0/"
+REPO = "https://github.com/wcook04/pairwise-accuracy/blob/v1.11.1/"
 STUDY = "https://github.com/wcook04/chameleon-active-design/blob/v0.1.1/"
 DOCS = {"paper": ("report", ""), "supplement": ("supplement", "S")}
 NAMED = {"fig": "Figure", "tab": "Table", "sec": "Section", "app": "Section", "eq": "Eq."}

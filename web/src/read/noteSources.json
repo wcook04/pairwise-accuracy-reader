@@ -197,7 +197,7 @@
   "1.53": "head_anatomy.csv, clue_head 35.25, val1 (target) = 1.5254",
   "0.97": "head_anatomy.csv, clue_head 35.25, val2 (rival) = 0.9690"
  },
- "supplement:S8.8": {
+ "supplement:S8.9": {
   "1.94": "head_anatomy.csv, speaker_arm val2: E_2x −4.8846 minus clean −6.8281",
   "2.24": "head_anatomy.csv, speaker_arm val2: EL_2x −4.5831 minus clean −6.8281"
  },

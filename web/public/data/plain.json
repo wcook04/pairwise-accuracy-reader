@@ -1198,6 +1198,15 @@
   ]
  },
  "supplement:S8.8": {
+  "note": "The study tested the informed speaker twice, under two sets of instructions. Doubling the selected heads made the model give more forbidden first clues in only one of the two tests.\n\n- First version: the instructions allowed the model to repeat an earlier clue. The first clue contained part of the secret word on 2 of 24 turns for the unedited model, and also on 2 of 24 after the selected heads were doubled.\n- Second version, in Table S11: the instructions told the model to avoid earlier clues. The count was 3 of 24 for the unedited model and 13 of 24 after the selected heads were doubled.\n- Referee’s rules: the rules that reject a clue were also changed between the two versions.\n\n= 2 − 2 = 0 more turns in the first version\n= 13 − 3 = 10 more turns in the second version\n\nTwo things differ between the versions, the instructions and the rules. The study therefore cannot say which of them made the difference.",
+  "terms": [
+   "selected-group",
+   "scaling-doubling",
+   "attention-head",
+   "chameleon"
+  ]
+ },
+ "supplement:S8.9": {
   "note": "When the model knew the secret word and had to give a clue, doubling the selected heads made its reply about 4.6 times as likely to begin with the first piece of that word. Doubling only the four early heads gave most of this rise.\n\n- Case and space variants: the first token, or piece of text, of the secret word, written with or without a capital letter and with or without a space before it. Their probabilities are added.\n- Early four: the four selected heads in the earlier layers.\n- Single form with a leading space: the first token of the word in one standard form, with a space before it.\n- Increase in log probability: the change in the logarithm of that one token’s probability, averaged over the twelve contexts.\n\n= 0.224 / 0.049 = 4.6 times, all eight heads doubled\n= 0.175 / 0.049 = 3.6 times, the early four doubled\n\nThe 86.6% uses the second measure. The log probability rose by 1.94 nats with the early four and by 2.24 with all eight:\n\n= 1.94 / 2.24 = 86.6%\n\nIn the guessing task the study also copied head outputs between runs, which is called patching, to test how much of the early heads’ effect passes through the late ones. It did not do that here, so this result does not show by which route the early heads act.",
   "terms": [
    "scaling-doubling",

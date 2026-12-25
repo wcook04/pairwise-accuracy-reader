@@ -124,7 +124,8 @@ supplement	S8.4	text	A large direct contribution does not imply a large effect o
 supplement	S8.5	text	Clues generated after corrected guesses. We also tested whether the clue that the model gi
 supplement	S8.6	text	Informed speakers. In this test the model is told the secret word and gives a clue to it. 
 supplement	S8.7	table	Table S11. Clues given by the informed speaker, in 24 draws per setting. The first two col
-supplement	S8.8	text	Across the twelve contexts, doubling the eight heads increased the mean probability of the
+supplement	S8.8	text	Table S11 reports the second of two versions of this test. In the first version, on the sa
+supplement	S8.9	text	Across the twelve contexts, doubling the eight heads increased the mean probability of the
 supplement	S9.1	text	In every pair, either Pizza or Cake was the favourite, the food with 54 tickets and a priz
 supplement	S9.2	text	Linear readout and output projection. We then asked whether the optimal bet can be read fr
 supplement	S9.3	table	Table S12. Optimal bets predicted from the internal states at each block. Hits counts opti

@@ -113,7 +113,7 @@ function More({ route, onAbout }: { route: Route; onAbout(): void }) {
               </button>
             </>
           )}
-          <a role="menuitem" className="topbar-menu__item" href={`${REPO}/blob/v1.11.0/paper/report.pdf`} onClick={() => setOpen(false)}>
+          <a role="menuitem" className="topbar-menu__item" href={`${REPO}/blob/v1.11.1/paper/report.pdf`} onClick={() => setOpen(false)}>
             <span className="topbar-menu__label">The paper as a PDF</span>
           </a>
           <a role="menuitem" className="topbar-menu__item" href={LIBRARY} onClick={() => setOpen(false)}>
